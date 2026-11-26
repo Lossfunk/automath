@@ -1,0 +1,57 @@
+name = "FlintHillsTails"
+version = "0.1.0"
+defaultTargets = ["SineInterpretation", "SigmaInterpretation"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "GridTail"
+
+[[lean_lib]]
+name = "TailSumBound"
+
+[[lean_lib]]
+name = "TailTransfer"
+
+[[lean_lib]]
+name = "SineLocal"
+
+[[lean_lib]]
+name = "SineRemainder"
+
+[[lean_lib]]
+name = "FinitePoles"
+
+[[lean_lib]]
+name = "SinePrefixTail"
+
+[[lean_lib]]
+name = "SineInfiniteTail"
+
+[[lean_lib]]
+name = "SineArithmetic"
+
+[[lean_lib]]
+name = "SineInterpretation"
+
+[[lean_lib]]
+name = "SigmaApproximants"
+
+[[lean_lib]]
+name = "SigmaProxy"
+
+[[lean_lib]]
+name = "SigmaComparison"
+
+[[lean_lib]]
+name = "SigmaRemainder"
+
+[[lean_lib]]
+name = "SigmaInfinite"
+
+[[lean_lib]]
+name = "SigmaInterpretation"
+

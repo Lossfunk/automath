@@ -1,0 +1,142 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=1.06in,vmargin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Prob}{\mathbb P}
+\title{Exact upper tails for two generalized\\ Flint Hills series}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniformly distributed parameter on the unit interval and
+\(1<t<s\), we compute the leading upper-tail probability of the
+generalized Flint Hills sine series and its continued-fraction proxy.
+Both tails decay as \(u^{-1/t}\), with explicit positive arithmetic
+constants. The second formula answers the upper-tail part of the
+quantitative metric question in Dan's discussion for Lebesgue sampling.
+\end{abstract}
+
+\section{Result}
+Let \(x\) be sampled uniformly from \([0,1]\). Write \(p_k/q_k\)
+for its regular continued-fraction convergents, starting with \(k=0\).
+Rational inputs form a null set and values there do not affect the law.
+Let
+\[
+ F_{s,t}(x)=\sum_{n\ge1}n^{-s}|\sin(\pi nx)|^{-t},\qquad
+ \Sigma_{s,t}(x)=\sum_{k\ge0}q_{k+1}^t/q_k^{s},
+ \qquad T(v)=\sum_{q\ge1}\frac{\varphi(q)}{q^{1+v}},
+\]
+where \(\varphi(q)\) counts residues coprime to \(q\) and \(\varphi(1)=1\).
+\begin{theorem}
+For \(1<t<s\), the normalized upper tails satisfy
+\[
+ \lim_{u\to\infty}u^{1/t}\Prob(F_{s,t}>u)
+   =\frac{2}{\pi}\zeta(s+t)^{1/t}T(s/t),\qquad
+ \lim_{u\to\infty}u^{1/t}\Prob(\Sigma_{s,t}>u)=2T(s/t).
+\]
+\end{theorem}
+For example, at \(s=3,t=2\), multiplying a sufficiently high
+threshold by four asymptotically halves its exceedance probability.
+A standard Dirichlet-series identity writes \(T(v)\) as
+\(\zeta(v)/\zeta(1+v)\) for \(v>1\). The explicit totient-series
+form, not this additional simplification, is the formal statement.
+
+\section{Proof}
+A basic tail transfer principle is useful. Write \(p=1/t\in(0,1)\).
+If nonnegative functions \(f_j\) satisfy
+\(\Prob(f_j>u)\le c_j u^{-p}\), then
+\[
+ \Prob\!\left(\sum_j f_j>u\right)
+ \le \frac{u^{-p}}{1-p}\sum_j c_j .
+\]
+Indeed the event forces \(\sum_j\min(f_j,u)\ge u\).
+Markov's inequality and layer cake bound each truncated mean by
+\(c_j u^{1-p}/(1-p)\). This does not require independence.
+If finite prefixes have scaled-tail limits \(K_N\to K\) and the
+discarded tail has a bound \(e_N u^{-p}\) with \(e_N\to0\), then
+the full scaled-tail limit is \(K\). The prefix gives the lower
+bound. For the upper bound split the threshold into
+\((1-\eta)u\) for the prefix and \(\eta u\) for the rest, take
+first \(u\to\infty\), then \(N\to\infty\), then \(\eta\downarrow0\).
+The same argument works with matching lower and upper prefix
+models rather than a single prefix.
+
+For a finite prefix with distinct poles, near a pole \(r\) with
+coefficient \(B>0\), a local equivalence to
+\(B|x-r|^{-t}\) gives scaled mass \(B^p\) per available side.
+This follows by squeezing between intervals with radii
+\(((B\pm\epsilon)/u)^p\) then sending \(\epsilon\downarrow0\).
+Use disjoint neighborhoods and the bounded complement. Thus the
+scaled mass is additive across the finite set of distinct poles.
+There are two sides at any interior pole and one at each endpoint.
+
+\paragraph{Sine series.}
+For a reduced \(a/q\) in a prefix of index \(N\), precisely the terms
+at \(n=kq\le N\) are singular there. The local slope of the sine
+has absolute value \(\pi n\), so the coefficient is
+\[
+ B_{q,N}=\pi^{-t}q^{-(s+t)}
+     \sum_{k\le N/q} k^{-(s+t)}.
+\]
+For large \(u\), the \(n\)-th summand alone exceeds \(u\)
+only within distance \(O(n^{-1-s/t}u^{-1/t})\) of an \(n\)-th grid
+point, by the lower linear bound for sine versus distance to a zero.
+The total length is at most \(2n^{-s/t}u^{-1/t}\); the same bound
+holds for all \(u>0\). Since \(s/t>1\), the transfer principle
+applies. Grouping by reduced denominators and using monotone
+convergence gives the first constant: each \(q>1\) contributes
+\(\varphi(q)\) interior poles and \(q=1\) contributes the two
+one-sided endpoints.
+
+\paragraph{Continued-fraction series.}
+For a convergent \(r=a/q\) write \(d=|x-r|\) and \(q'\) for the
+next denominator. The continued-fraction error estimates give
+\[
+ (d^{-1}-2q^2)_+ \le q'q \le d^{-1}.
+\]
+For an irrational \(x\), every reduced \(r\) with
+\(d<1/(2q^2)\) is a convergent by Legendre's theorem.
+Consequently the contribution \(q'^t/q^s\), taken as zero
+when \(r\) is not a convergent, is between
+\(q^{-s-t}(d^{-1}-2q^2)_+^t\) and \(q^{-s-t}d^{-t}\).
+These continuous-away lower and upper models have the same local
+pole coefficient \(q^{-s-t}\), even though the actual
+convergent index depends discontinuously on \(x\).
+All convergents on the open unit interval of inputs are in
+\([0,1]\) and are distinct as reduced rationals;
+the two denominator-one endpoints are counted separately.
+Truncation by \(q\le N\) therefore has the same scaled-tail limit
+from both finite models. For \(q>N\), the upper models have
+length bounds \(2q^{-1-s/t}u^{-1/t}\) each. Their sum is finite,
+because \(\varphi(q)\le q\) and \(s/t>1\).
+Transfer and the same side count give \(2T(s/t)\).
+
+\section{Scope and verification}
+Dan~\cite{dan} gives convergence comparisons and Hausdorff estimates;
+Section 9 asks for quantitative tail information about \(\Sigma_{s,t}\).
+The limits here concern a uniform random parameter, not the
+individual input \(x=1/\pi\) in the classical Flint Hills problem.
+They determine the leading upper tail but not the full distribution.
+The finite partial-sum stable limits of Borda, Fr\"uhwirth and
+Hauke~\cite{borda} involve a growing cutoff at the critical exponents,
+not the high-threshold limit of a fixed infinite sum here.
+
+The Lean development checks the geometric squeeze, the weak-tail
+remainder, the exact reindexing of continued-fraction convergents,
+and both totient-series limits in native Lean 4.19.0 with Mathlib
+v4.19.0. The shipped exact-limit declarations have only the standard
+Lean axioms.
+\begin{thebibliography}{9}
+\bibitem{dan}
+Y. Dan, \emph{Critical convergence and Hausdorff measures for generalized
+Flint Hills series}, 2026.
+\href{https://arxiv.org/abs/2609.12338}{arXiv:2609.12338}.
+\bibitem{borda}
+B. Borda, L. Fr\"uhwirth and M. Hauke,
+\emph{Limit laws for cotangent and Diophantine sums},
+Selecta Mathematica, 2025.
+\href{https://arxiv.org/abs/2308.12085}{arXiv:2308.12085}.
+\end{thebibliography}
+\end{document}
