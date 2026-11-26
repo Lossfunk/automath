@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.04in,vmargin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Exact worst-case variance for\\ Big Stick randomization}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For balanced-start Big Stick randomization at any positive
+imbalance limit and any fixed sample size, assignment covariances
+off the diagonal are nonpositive and their row sums are
+nonnegative. This gives exact weighted MaxCut formulas for the
+worst variance of two Horvitz--Thompson estimators over binary
+potential outcomes, with and without a fixed half-unit baseline.
+\end{abstract}
+
+\section{Model and covariance theorem}
+Let \(b\ge1\), \(D_0=0\), and let \(D_i\) be the reflecting
+nearest-neighbor walk on the integers \([-b,b]\). Each step is
+fair at an interior site and forced inward at a boundary.
+This is the two-arm Big Stick design of Soares and Wu~\cite{soares},
+with signed assignment \(X_i=D_i-D_{i-1}\in\{-1,1\}\).
+Fix \(n\ge1\). Reflection gives \(\E X_i=0\);
+write \(C_{ij}=\E[X_iX_j]\), and \(r_i=\sum_{j=1}^n C_{ij}\).
+
+\begin{theorem}
+For all \(b,n\ge1\), \(C_{ii}=1\), \(C_{ij}\le0\) for \(i\ne j\),
+and \(r_i\ge0\) for each \(i\).
+\end{theorem}
+
+\begin{proof}
+Let \(P\) be the step operator and take reversible weights
+\(\pi(y)=1\) at interior sites and \(1/2\) at the two ends.
+Each directed edge has unnormalized flow \(1/2\). Reversibility
+gives \(a_k=P^k a_0\) for \(a_k(y)=\Pr(D_k=y)/\pi(y)\).
+This density is even and nonincreasing in absolute value on each
+parity class. Indeed, for the absolute-value walk the next-state
+support from a smaller radius lies at or below that from a radius
+at least two larger. This holds also at radius zero and the
+boundary. Thus the absolute-value step preserves the paritywise
+monotonicity of the even density initially supported at zero.
+
+Set \(Q_i(y)=\E[X_i\mathbf{1}_{\{D_i=y\}}]\). For \(0<y<b\),
+reversibility gives
+\[
+Q_i(y)=\tfrac12\pi(y)\bigl(a_{i-1}(y-1)-a_{i-1}(y+1)\bigr)\ge0.
+\]
+At \(y=b\) the incoming increment is positive. Also \(Q_i\) is
+odd, by reflection. Let \(d(y)\) be the one-step conditional
+mean increment: \(+1\) at \(-b\), \(-1\) at \(b\), zero elsewhere.
+The operator \(P\) on signed states preserves oddness and either
+monotonicity direction on each parity class by the same ordered
+support argument. For \(i<j\), \(g=P^{j-i-1}d\) is odd and
+nonincreasing on each parity class. Comparing \(y\) and \(-y\)
+shows \(g(y)\le0\) for \(y>0\). Therefore,
+\[
+C_{ij}=\sum_y Q_i(y)g(y)\le0.
+\]
+The diagonal is one because \(X_i^2=1\). For the row sum replace
+\(g\) by \(P^{n-i}\mathrm{id}\), which is odd and nondecreasing
+on each parity class. Then
+\(r_i=\E[X_iD_n]=\sum_y Q_i(y)(P^{n-i}\mathrm{id})(y)\ge0\).
+\end{proof}
+
+\section{Exact binary-outcome variance}
+Set \(w_{ij}=-C_{ij}\) for \(i<j\).
+For \(S\subseteq\{1,\ldots,n\}\), let \(w(S,S^c)\) denote the sum
+of weights across the cut. For fixed binary potential outcomes
+\(Y_i(1),Y_i(0)\), use the signed contribution form of
+Horvitz--Thompson with marginal assignment probability \(1/2\).
+If \(h/2\) is subtracted from both potential outcomes before
+estimation, the individual treatment difference is unchanged.
+Subtracting the sample average treatment effect from this estimator
+gives the exact error
+\[
+  n^{-1}\sum_i X_i z_i,\qquad z_i=Y_i(1)+Y_i(0)-h,
+\]
+by expanding \(W_i=(1+X_i)/2\). Its mean is zero and its variance is
+\(n^{-2}z^\mathsf{T}Cz\). The cases \(h=1\) and \(h=0\) are the
+centered and raw estimators, respectively.
+
+\begin{theorem}
+The exact maximum over all binary potential-outcome schedules is
+\[
+\begin{array}{ll}
+h=1:&
+n^{-2}\bigl(\Var(D_n)+4\max_S w(S,S^c)\bigr),\\[3pt]
+h=0:&
+4n^{-2}\max_S\bigl(\sum_{i\in S}r_i+w(S,S^c)\bigr).
+\end{array}
+\]
+The centered maximum is at most \((2n-\Var(D_n))/n^2\).
+\end{theorem}
+
+\begin{proof}
+The identity
+\(z^\mathsf{T}Cz=\sum_i r_i z_i^2+\sum_{i<j}w_{ij}(z_i-z_j)^2\)
+follows by expansion. At any coordinate taking the middle value
+of its three allowed values, the average of the two endpoint
+quadratic forms exceeds the original form by \(C_{ii}=1\).
+Therefore the maximum is attained with every coordinate at an
+endpoint, achievable by taking \(Y_i(1)=Y_i(0)\) for every \(i\).
+For \(h=1\) use signs \(\pm1\); the vertex sum is \(\sum_i r_i=\Var(D_n)\).
+For \(h=0\) use \(2\mathbf{1}_S\). The bounds follow because the
+total edge weight is \((n-\Var(D_n))/2\), and the weights are
+nonnegative. The raw objective is also an ordinary weighted cut:
+add a vertex on the complement side with edge weights \(r_i\).
+\end{proof}
+
+\section{Scope and verification}
+Soares and Wu already compute finite covariance entries from imbalance
+correlations, and discuss accidental bias and an upper bound of two.
+The distinction here is the entrywise finite sign and row-sum theorem
+and the exact binary cut optima. The cut characterization by itself
+asserts no hardness or efficient algorithm. This is a statement about
+fixed horizons and the original symmetric rule from balance; it does
+not propose clinical practice or settle ANOVA adjustment under
+maximum-tolerated-imbalance designs~\cite{chipman}.
+
+The Lean development uses the actual finite transition kernel, a
+recursive expectation over finite paths, and an explicit identity for
+the estimator error. The declarations \texttt{centered\_optimum} and
+\texttt{raw\_optimum} exhibit attaining schedules and universal upper
+bounds. The compilation and axiom audit use Lean 4.19.0 and Mathlib
+v4.19.0 with only standard axioms.
+
+\begin{thebibliography}{9}
+\bibitem{soares}
+J.~F. Soares and C.~F.~J. Wu, Some restricted randomization rules in
+sequential designs, \emph{Communications in Statistics: Theory and
+Methods} 12 (1983), 2017--2034.
+\href{https://doi.org/10.1080/03610928308828586}{DOI: 10.1080/03610928308828586}.
+\bibitem{chipman}
+J.~J. Chipman, O.~Sverdlov, and D.~Uschner, Randomization restrictions:
+their impact on Type I error when experimenting with finite populations,
+2025. \href{https://arxiv.org/abs/2510.07153}{arXiv:2510.07153}.
+\end{thebibliography}
+\end{document}

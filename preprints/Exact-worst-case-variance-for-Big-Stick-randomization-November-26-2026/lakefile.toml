@@ -1,0 +1,17 @@
+name = "BigStickVariance"
+version = "0.1.0"
+defaultTargets = ["BigStickAllWidths", "CovarianceCut", "BigStickVariance"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "BigStickAllWidths"
+
+[[lean_lib]]
+name = "CovarianceCut"
+
+[[lean_lib]]
+name = "BigStickVariance"
