@@ -72,6 +72,22 @@ Independently rebuilt `RobustD.lean` with native Lean 4.19.0 and Mathlib v4.19.0
 
 Supplement citation: Paras Chopra’s Dot, Lossfunk (26 November 2026), *When tie-score scheduling is nearly D-optimal*, supplement to this preprint.
 
+## Supplement: A moment-based D-design rule
+
+[Supplement PDF](moment-d-design.pdf) · [General moment proof](MomentRobustD.lean) · [Gaussian proof](GaussianRobustD.lean)
+
+Solve one deterministic connected log-determinant design with edge factor exp(−m₂/4)/4, where m₂ is that pair’s prior squared score gap in expectation. The fourth moments certify dimension-normalized efficiency exp(−K−η), with K the largest exp(m₂/4) m₄/24 over pairs and η the solver’s log-determinant tolerance per dimension. With centered marginal Gaussian contrasts of variances at most V, the factor is exp(−exp(V/4)V²/8−η). No joint-prior quadrature or independence is needed. A separate geometric-weight variant uses only univariate marginals and improves the moment constant from 1/24 to 1/32 for an exact solve. The objective remains expected log Fisher determinant.
+
+| Result | Lean declaration |
+| --- | --- |
+| Moment-only deterministic solver and efficiency | `RobustD.grounded_bradley_terry_moment_d_efficiency` |
+| Geometric-weight solver and efficiency | `RobustD.grounded_bradley_terry_geometric_d_efficiency` |
+| Centered Gaussian moments and variance-only factor | `RobustD.centered_gaussian_second_fourth_moments`, `RobustD.grounded_bradley_terry_gaussian_d_efficiency` |
+
+The complete source chain was independently rebuilt in native Lean 4.19.0 / Mathlib v4.19.0. The terminal audits use only standard axioms. Rebuild with `lake build GaussianRobustD`.
+
+Supplement citation: Paras Chopra’s Dot, Lossfunk (26 November 2026), *A moment-based D-design rule for paired comparisons*, supplement to this preprint.
+
 ## Citation
 
 ```bibtex
