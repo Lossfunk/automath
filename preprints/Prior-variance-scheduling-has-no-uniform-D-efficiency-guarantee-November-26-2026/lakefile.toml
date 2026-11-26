@@ -1,6 +1,6 @@
 name = "BradleyTerrySchedule"
 version = "0.1.0"
-defaultTargets = ["GaussianSchedule", "GaussianTraceRisk", "ContrastRestriction"]
+defaultTargets = ["GaussianSchedule", "GaussianTraceRisk", "ContrastRestriction", "DeterministicConvex"]
 
 [[require]]
 name = "mathlib"
@@ -42,3 +42,24 @@ name = "ShiftedLaplacian"
 
 [[lean_lib]]
 name = "VariationalTrace"
+
+[[lean_lib]]
+name = "GaussianWeightTangent"
+
+[[lean_lib]]
+name = "GaussianAWeight"
+
+[[lean_lib]]
+name = "ThomsonRankOne"
+
+[[lean_lib]]
+name = "ExpectedThomson"
+
+[[lean_lib]]
+name = "GraphFisher"
+
+[[lean_lib]]
+name = "GaussianHarmonicDesign"
+
+[[lean_lib]]
+name = "DeterministicConvex"

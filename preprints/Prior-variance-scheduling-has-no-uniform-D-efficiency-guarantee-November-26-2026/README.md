@@ -42,6 +42,20 @@ For the expected trace of inverse Fisher information on the Euclidean sum-zero s
 
 Native Lean audited the supplement with only the standard axioms.
 
+## Supplement: A certified harmonic design rule
+
+[Supplement PDF](harmonic-a-design.pdf) · [Gaussian guarantee](GaussianHarmonicDesign.lean) · [Trace sandwich](GraphFisher.lean)
+
+For static Bradley–Terry comparisons, replace each random Fisher weight by its harmonic mean under the prior and solve the resulting deterministic weighted Laplacian design. If a solver is η-competitive for this deterministic objective, it is η exp(V)-competitive for expected inverse Fisher trace against a rival whose Gaussian comparison contrasts have variance at most V. The bound does not depend on the number of items, and does not require independent contrasts or identical connected supports. It is not a posterior-variance or finite-sample estimator guarantee.
+
+| Result | Lean declaration |
+| --- | --- |
+| Arithmetic and harmonic bounds around expected centered trace, and integrability | `ConstructiveA.expected_trace_sandwich` |
+| Explicit Gaussian harmonic weights and factor | `ConstructiveA.gaussian_harmonic_sandwich`, `gaussian_harmonic_solver_factor` |
+| Deterministic trace convexity on a fixed support | `ConstructiveA.trace_mix_le` |
+
+Native Lean 4.19.0 and Mathlib v4.19.0 verify the full chain; the terminal audits use only standard axioms.
+
 ## Citation
 
 ```bibtex
