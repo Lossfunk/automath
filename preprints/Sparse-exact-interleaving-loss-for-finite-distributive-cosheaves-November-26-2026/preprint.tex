@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.07in,vmargin=0.85in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Set}{\mathbf{Set}}
+\title{Sparse exact interleaving loss for\\ finite distributive cosheaves}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Set-valued cosheaves on a finite distributive lattice, the full loss of
+an arbitrary fixed interleaving assignment can be evaluated exactly using
+at most two incoming Hasse squares per element in each direction, with
+the original triangle tests unchanged. The reduction preserves the loss
+even if a pointwise merging infimum is not attained. On a Boolean lattice
+the number of diagram checks falls by a factor proportional to its rank.
+\end{abstract}
+
+\section{Setting and claim}
+Olave and Munch~\cite{olave} bound interleaving distance by a loss evaluated
+on a fixed pair of assignments. Their Corollary 4.7 replaces the square
+tests for all comparable pairs by tests for all Hasse edges. Their
+discussion asks about optimization for other indexing posets, including
+distributive lattices. We give an exact reduction in this finite
+Set-valued case. The result neither solves the general lattice problem
+nor searches for an optimal assignment.
+
+Let \(L\) be a finite distributive lattice, and let \(F,G:L\to\Set\) be
+covariant diagrams. Write \(F_{p,q}:F(p)\to F(q)\) for the structure maps.
+The only cosheaf property needed is that, for every \(a,b\), each element
+of \(F(a\vee b)\) comes from \(F(a)\) or \(F(b)\), and likewise for \(G\).
+For a cosheaf with respect to join covers this follows because the two
+legs of a pushout of sets are jointly surjective.
+
+Let \(T:L\to L\) be monotone, and let
+\(\phi_p:F(p)\to G(Tp)\) and \(\psi_p:G(p)\to F(Tp)\)
+be arbitrary maps. Given a delay \(d\), let \(D_d:L\to L\) be monotone,
+with \(u\le D_d u\), and assume \(D_d u\) increases with \(d\).
+For \(p\le q\) and \(x\in F(p)\), the square passes at delay \(d\)
+if the two elements \(\phi_q(F_{p,q}x)\) and \(G_{Tp,Tq}\phi_p(x)\)
+have the same image in \(G(D_d Tq)\). Define a pointwise loss as the
+infimum of passing delays, with value \(+\infty\) if no finite delay
+passes. The square loss is the supremum of these infima over the
+specified pairs and all inputs; there is a second square loss for
+\(\psi\). In the assignment loss the maximum of these is taken together
+with the two original triangle losses.
+
+\begin{theorem}
+There is a choice of at most two incoming Hasse edges at each \(q\)
+for which restricting both sets of square tests to these same edges
+leaves the assignment loss unchanged.
+At every delay, all selected squares pass if and only if all comparable
+squares pass.
+\end{theorem}
+
+\section{Proof}
+In a finite distributive lattice, a join-irreducible element is
+join-prime: \(j\le a\vee b\) implies \(j\le a\) or \(j\le b\), since
+\(j=(j\wedge a)\vee(j\wedge b)\). Include the bottom as an additional
+generator. By induction on \(p\), every \(x\in F(p)\) lifts to some such
+generator \(j\le p\): if \(p\) is neither bottom nor join-irreducible,
+write it as a join of two strictly smaller elements and use joint
+surjectivity. This applies to \(G\) as well.
+
+Select no edges where there are none, the unique edge where there is
+one, and two distinct incoming edges otherwise. For any generator
+\(j\le q\), there is an upward path of selected edges from \(j\) to \(q\). Induct on \(q\). The case \(j=q\) is immediate.
+If \(q\) has only one lower cover it contains every element strictly
+below \(q\). If \(q\) has at least two lower covers, any two distinct
+ones have join \(q\), because their join is above each and cannot equal
+either. Join-primality puts \(j\) below one of the selected parents;
+for the bottom this is automatic. This proves the path assertion.
+
+Suppose all selected squares pass at \(d\) for \(\phi\). The passing
+equations along a selected path imply its composite square passes at
+the same \(d\): postcompose each equality with the structure map from
+its delayed target to the delayed endpoint. Monotonicity of \(D_d\)
+makes these maps available, and functoriality cancels intermediate
+expressions. In particular, delays do not add along a path.
+
+Now take \(p\le q\) and \(x=F_{j,p}(y)\) from a generator. Use the
+selected paths \(j\to p\) and \(j\to q\). The first, postcomposed to
+\(G(D_d Tq)\), identifies the lower-route output with the image
+of \(\phi_j(y)\). The second identifies the upper-route output with
+that same image. This proves the square for \(p\le q\) and \(x\).
+The argument for \(\psi\) is identical. The reverse implication is
+inclusion of test families.
+
+For a family of upward-closed sets of passing delays with worst
+individual infimum \(m\), the infimum of simultaneously passing delays
+is also \(m\). One inequality follows from taking the infimum of an
+intersection; for the other, any finite delay strictly above \(m\)
+passes every test, regardless of attainment at \(m\). The cases
+\(m=+\infty\) and an empty family follow from the conventions for
+extended nonnegative reals. Thus the threshold equivalence preserves the
+two numeric square losses. Adjoining the unchanged triangle losses
+preserves the full assignment loss.
+
+\section{Diagram counts and scope}
+If \(N=|L|\), the number of selected edges is
+\(\sum_{q\in L}\min(2,\operatorname{indeg}q)\le 2(N-1)\).
+On the Boolean lattice of subsets of \(k\) generators, the all-Hasse
+count is \(k2^{k-1}\), whereas the selection has
+\(k+2(2^k-1-k)=2^{k+1}-k-2\) edges. Each count applies per direction,
+with \(2N\) triangles in either method. This gives a factor of order
+\(k\) in the total number of diagrams. It is not a wall-clock claim or
+a positive-loss benchmark; the cost of constructing the input and
+evaluating each selected test is separate.
+
+The closest related work on Mapper graphs builds and extends assignments
+from a basis~\cite{chambers}. Our statement is about evaluating arbitrary
+supplied component maps, with exact preservation of the loss, not about
+extending natural maps from a basis. The local generation facts are
+standard. We found no prior statement of this particular sparse
+loss identity in the sources checked.
+
+\paragraph{Lean verification.}
+The file \texttt{CosheafLoss.lean} proves the exact-delay reduction and
+full numeric assignment-loss equality in Lean 4.19.0 with Mathlib
+v4.19.0. The main declaration is
+\texttt{SparseLoss.cosheaf\_sparse\_assignmentLoss}; it has only Lean's
+standard axioms. The proof uses joint surjectivity explicitly, with no
+additional assumptions on the supplied assignment maps.
+\begin{thebibliography}{9}
+\bibitem{olave}
+A.~A. Olave and E.~Munch, \emph{Bounding the interleaving distance on
+concrete categories using a loss function}, 2026.
+\href{https://arxiv.org/abs/2601.09034}{arXiv:2601.09034}.
+\bibitem{chambers}
+E.~Chambers, E.~Munch, S.~Percival and B.~Wang, \emph{Bounding the
+interleaving distance for Mapper graphs with a loss function}, Journal of
+Applied and Computational Topology, 2025.
+\href{https://doi.org/10.1007/s41468-025-00215-x}{doi:10.1007/s41468-025-00215-x}.
+\end{thebibliography}
+\end{document}
