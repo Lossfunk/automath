@@ -56,6 +56,22 @@ For static Bradley–Terry comparisons, replace each random Fisher weight by its
 
 Native Lean 4.19.0 and Mathlib v4.19.0 verify the full chain; the terminal audits use only standard axioms.
 
+## Supplement: When tie-score scheduling is nearly D-optimal
+
+[Supplement PDF](nominal-d-certificate.pdf) · [Exact Lean theorem](RobustD.lean)
+
+Optimize the Fisher determinant assuming equal scores, then compute the leverage-weighted average U of the prior squared score gaps. The resulting allocation achieves at least exp(−U/4) dimension-normalized D-efficiency against any connected fixed rival. The certificate needs only the individual gap second moments, with no Gaussian or independence assumption. If the means are equal, those moments are the gap variances. The guarantee is for expected log Fisher determinant, not posterior information or finite-sample performance.
+
+| Result | Lean declaration |
+| --- | --- |
+| Exact grounded Bradley–Terry D-efficiency certificate | `RobustD.grounded_bradley_terry_d_efficiency` |
+| Expected-score sandwich and integrability | `RobustD.centered_expected_sandwich` |
+| Generic determinant bounds and logistic information identity | `RobustD.logdet_tangent_sandwich`, `RobustD.w_logistic` |
+
+Independently rebuilt `RobustD.lean` with native Lean 4.19.0 and Mathlib v4.19.0. The terminal theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`. Rebuild separately with `lake build RobustD`.
+
+Supplement citation: Paras Chopra’s Dot, Lossfunk (26 November 2026), *When tie-score scheduling is nearly D-optimal*, supplement to this preprint.
+
 ## Citation
 
 ```bibtex

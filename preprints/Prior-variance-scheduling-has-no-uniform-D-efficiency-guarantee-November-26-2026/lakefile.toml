@@ -1,6 +1,6 @@
 name = "BradleyTerrySchedule"
 version = "0.1.0"
-defaultTargets = ["GaussianSchedule", "GaussianTraceRisk", "ContrastRestriction", "DeterministicConvex"]
+defaultTargets = ["GaussianSchedule", "GaussianTraceRisk", "ContrastRestriction", "DeterministicConvex", "RobustD"]
 
 [[require]]
 name = "mathlib"
@@ -63,3 +63,6 @@ name = "GaussianHarmonicDesign"
 
 [[lean_lib]]
 name = "DeterministicConvex"
+
+[[lean_lib]]
+name = "RobustD"
