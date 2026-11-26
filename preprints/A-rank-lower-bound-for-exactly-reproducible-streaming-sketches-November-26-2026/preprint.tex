@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title{A Rank Lower Bound for Exactly Reproducible\\Streaming Sketches}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exactly reproducible deterministic streaming sketch assigns the same
+internal state to a histogram regardless of insertion or merge order.
+We show that if such a sketch answers linear counting queries at all stream
+lengths, its state growth is bounded below by the entrywise approximate rank
+of the query matrix. The conclusion holds for arbitrary nonlinear state
+representations and decoders, and counts distinct states at each individual
+length. The reduction is verified in Lean. For integer prefix ranks,
+a known matrix lower bound then implies a logarithmic-in-universe penalty
+beyond unrestricted streaming.
+\end{abstract}
+
+\section{State growth from matrix rank}
+Let $G:\N^U\to S$ assign a deterministic state to each histogram.
+Assume
+\[
+   G(x)=G(y)\ \Longrightarrow\ G(x+z)=G(y+z)
+   \qquad(x,y,z\in\N^U).
+\]
+In particular, the identity $G(x+y)=\mathrm{merge}(G(x),G(y))$ for a
+deterministic merge implies this property. It is more restrictive than usual
+mergeability, which allows different valid states for the same data.
+A deterministic streaming implementation that is invariant under every
+permutation, with its full mutable state counted, also has the property.
+Assume that for every $x$ the reported estimate for each row $q$ of a
+real query matrix $Q$ differs from $q\cdot x$ by at most
+$\varepsilon\|x\|_1$. The decoder may know the length exactly for free.
+
+\paragraph{Theorem.}
+There is an integer $r$ and a matrix $\widehat Q$ of rank at most $r$
+with $|Q_{ji}-\widehat Q_{ji}|\le\varepsilon$ in every entry such that,
+for every $n$, at least $\binom{n+r-1}{n}$ different sketch states
+are reachable at length $n$.
+The natural-number convention for the bound at $r=0$ is $1$ if $n=0$ and
+$0$ otherwise. Thus $r$ is at least the entrywise $\varepsilon$-approximate
+rank of $Q$. The proof applies without assuming a vector space, group law,
+or cancellation on $S$.
+
+\paragraph{Proof.}
+Let $L\subseteq\Z^U$ be all $x-y$ with $G(x)=G(y)$ and $\|x\|_1=\|y\|_1$.
+It is an additive subgroup: swap witnesses for negation, and add the two
+pairs of witnesses using the merge congruence for addition.
+For $v=x-y\in L$, cancel the shared coordinatewise minimum $c$ on paper:
+$x=c+a$, $y=c+b$, where $a,b$ are disjointly supported.
+We do not cancel in the state space. Rather the congruence gives
+$G(c+t a)=G(c+t b)$ for every integer $t\ge0$, by replacing one copy at
+a time while retaining $c$. These two histograms still have the same length.
+For each row $q$, comparing their estimates gives
+\[
+  t\,|q\cdot v|
+    \le\varepsilon\bigl(2\|c\|_1+t\|v\|_1\bigr).
+\]
+Taking arbitrarily large $t$ yields $|q\cdot v|\le\varepsilon\|v\|_1$.
+The same inequality holds on $W=\operatorname{span}_{\R} L$ by clearing
+denominators for rational combinations and then continuity.
+
+By the dominated Hahn--Banach extension theorem, each row $q$ restricted
+to $W$ has an extension $g$ with
+$|g(z)|\le\varepsilon\|z\|_1$ on all of $\R^U$.
+The row $q-g$ vanishes on $W$ and differs from $q$ in each coordinate by
+at most $\varepsilon$ (apply the bound to a coordinate vector).
+The rows $q-g$ define $\widehat Q$. Its linear map factors through
+$\R^U/W$, so its rank is at most $r=\dim(\R^U/W)$.
+The images of the coordinate vectors span the quotient; choose $r$ whose
+images form a basis. Distinct length-$n$ histograms supported on these
+coordinates cannot share state. Indeed their difference would be a
+nonzero coordinate combination whose quotient image vanished.
+There are $\binom{n+r-1}{n}$ such histograms by stars and bars. \hfill$\square$
+
+\section{Integer prefix ranks}
+On an ordered alphabet of $U$ keys, $Q_{ij}=\mathbf{1}_{j\le i}$.
+The known approximate-rank bound for the sign version $2Q-J$ of the
+greater-than matrix is $\Omega(\log^2 U)$ at any fixed
+entrywise error up to $0.98$; here $J$ is the all-ones matrix.
+Since $2\widehat Q-J$ increases rank by at most one and has error at
+most $2\varepsilon$, it follows that $r=\Omega(\log^2 U)$
+for fixed $0\le\varepsilon\le0.49$. This matrix estimate is due to
+earlier work; see \href{https://eccc.weizmann.ac.il/report/2012/169/revision/1/download/#page=9}{Alon, Lee, Shraibman and Vempala, Section 2}.
+For $n\ge (\log U)^4$, taking logs of the state count gives a worst-case
+$\Omega(\log^2 U\,\log n)$ bits at length $n$.
+Indeed with $s=\lfloor c\log^2 U\rfloor$ sufficiently small,
+$\binom{n+r-1}{n}\ge\binom{n+s}{s}\ge(n/s)^s$.
+If variable-length encodings are permitted, their maximum length through
+a set of $B$ distinct states is at least $\log_2 B-1$.
+
+\paragraph{Median-only sketches.}
+The same lower bound applies to sketches that return only a median, at
+fixed $\varepsilon\le0.24$. An answer $v$ is valid when its tie interval
+$[\#\{x_i<v\},\#\{x_i\le v\}]$ intersects
+$[(1/2-\varepsilon)n,(1/2+\varepsilon)n]$.
+For colliding length-$n$ inputs with prefix counts $a$ and $b$ at a threshold,
+add a common $L$ low keys and $H$ high keys with $H-L=a+b-n$ and $L+H\le n$.
+The padded halfway rank equals $(a+b)/2+L$. If $|a-b|>4\varepsilon n$,
+their valid median outputs must lie on opposite sides of the threshold,
+contradicting the common state. (A largest threshold cannot have a count gap.)
+Consequently the possible prefix counts at each state and length have
+diameter at most $4\varepsilon n$; their midpoint gives a prefix decoder
+at error $2\varepsilon n$. Apply the same theorem. The padding and induced
+decoder are also verified in Lean.
+
+\paragraph{Scope and priority.}
+Gupta, Singhal and Wu's \href{https://arxiv.org/html/2404.03847#S6}{optimal finite-universe sketch}
+leaves ordinary full mergeability as a future direction. The theorem here
+only rules out matching that space under exact deterministic state
+reproducibility at all lengths. It does not rule out randomized sketches,
+tree-dependent valid summaries, or designs specialized to a finite horizon.
+\href{https://www.cse.iitk.ac.in/users/sganguly/csr-full.pdf}{Ganguly, Lemmas 3--4}, already uses a quotient kernel to count states
+of path-independent signed-stream automata on a box. Here the proof needs
+only positive inserts and counts states on each fixed-mass simplex.
+\href{https://arxiv.org/abs/2611.28583}{Hu, Jiang, Liu and Yu} study randomized
+turnstile rank estimation and use stronger linear structure in their proofs;
+their model and error guarantees differ. The contribution here is the
+general approximate-rank-to-state-growth transfer, not the greater-than rank
+estimate or a bound for arbitrary mergeability.
+
+\paragraph{Verification.}
+Lean 4.19.0 and mathlib v4.19.0 verify the general theorem, including
+amplification, passage to the real span, extension and rank, state counting,
+and the public-length version. The prefix application above invokes the
+published matrix estimate; that prior theorem and asymptotic arithmetic
+are not mechanized here.
+\end{document}

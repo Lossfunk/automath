@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'CanonicalSketch.amplify_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalSketch.real_span_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalSketch.sketch_forces_approx_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalSketch.canonical_numeric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalSketch.canonical_rank_state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalSketch.fixed_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalSketch.canonical_numeric_bound_public_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalSketch.median_prefix_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalSketch.median_forces_rank_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
