@@ -1,0 +1,10 @@
+name = "CatalyticReplayBarrier"
+defaultTargets = ["SignRank"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "SignRank"

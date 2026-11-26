@@ -1,0 +1,147 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=0.88in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf{1}}
+\title{A two-versus-three-pass memory gap\\ for affine catalytic streams}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In catalytic streaming, scratch memory starts in an unknown state and must be restored. We prove that two same-order passes for the exact second frequency moment of an \(m\)-item stream over \(n\) symbols require \(\lceil\lfloor m/2\rfloor(n-1)/2\rceil\) catalytic field registers if writes translate the tape and reads contribute affine functions to an accumulator. Both coefficients may depend on pass, position and current symbol. The known tree algorithm uses \(O(nm)\) registers in this model; three passes suffice with \(n\). The lower bound is a rank argument and does not apply to adaptive writes or nonlinear observations.
+\end{abstract}
+
+\section{Model and theorem}
+Let \(x=(x_0,\ldots,x_{m-1})\in\{0,\ldots,n-1\}^m\), and put
+\(F_2(x)=\sum_{a=0}^{n-1}|\{i:x_i=a\}|^2\). The catalytic tape \(r\) is in
+\(\F^d\); its initial state \(\tau\) is arbitrary. A pass visits
+positions in ascending order. One event first adds an affine function of
+\(r\) to a clean scalar accumulator and then translates \(r\) by a
+vector. The event coefficients may depend arbitrarily on its position,
+pass, and symbol, but not on tape or accumulator contents. Reading after a
+write changes only a symbol-dependent constant. We permit arbitrary
+unary contributions; the final reported value is obtained from the
+accumulated value as \(m+2A\), with \(A\) the accumulator.
+This normalization is without loss for a fixed affine readout: division
+by \(2\) is allowed and the constant can be absorbed. We use \(m\ge1\)
+for that observation; the empty case of the lower bound is immediate.
+
+\begin{theorem}
+Suppose \(2\ne0\) and \(n\ne0\) as elements of \(\F\).
+If such a two-pass algorithm restores its tape and returns \(F_2(x)\)
+in \(\F\) for every \(x\) and \(\tau\), then
+\[
+2d\ \ge\ \lfloor m/2\rfloor(n-1).
+\]
+A three-pass algorithm in the model uses \(n\) catalytic registers,
+one scalar accumulator and only the counter for the current symbol
+per event. If the field is prime of order greater than
+\(\max(n,m^2)\), the reported residue determines the integer \(F_2(x)\).
+\end{theorem}
+
+For example, the lower bound at \(m=65{,}536\), \(n=1{,}024\) is
+\(16{,}760{,}832\) catalytic registers; the three-pass routine uses \(1{,}024\).
+Both routines retain the same fixed, single-accumulator restriction.
+The comparison does not include ordinary clean memory that stores past items.
+
+\section{Two-pass lower bound}
+Let \(u_i(a)\) and \(v_i(a)\) be the pass-one and pass-two translations,
+and \(\ell_i(a)\) and \(h_i(a)\) the corresponding linear read vectors.
+Restoration says \(\sum_i(u_i(x_i)+v_i(x_i))=0\) on all streams. Changing
+one coordinate shows \(u_i(a)+v_i(a)=g_i\) is independent of \(a\).
+The coefficient of \(\tau\) in the final output must vanish, so similarly
+\(\ell_i(a)+h_i(a)=b_i\) is independent of \(a\).
+Thus \(v_i=g_i-u_i\) and \(h_i=b_i-\ell_i\).
+On substituting these expressions, all terms involving \(g_i\) or
+\(b_i\) contribute only a constant or a sum of unary terms: each is
+a fixed vector contracted with a sum of individual writes or with one
+individual read. We may absorb them into those unary terms.
+
+In the resulting paired form, at position \(i\) the first observation sees
+\(\tau+\sum_{j<i}u_j(x_j)\). The second sees
+\(\tau+\sum_j u_j(x_j)-\sum_{j<i}u_j(x_j)\).
+The difference between the observations removes \(\tau\).
+The contribution involving positions \(s<t\) is exactly
+\[
+\omega\big((u_s(x_s),\ell_s(x_s)),(u_t(x_t),\ell_t(x_t))\big),\qquad
+\omega((u,\ell),(v,h))=u\cdot h-v\cdot\ell.
+\]
+The diagonal contributions are unary. Correctness requires the accumulator
+to equal the number of equal-symbol position pairs, since
+\(F_2(x)=m+2\sum_{s<t}\one_{x_s=x_t}\).
+
+Take the mixed finite difference obtained by changing \(s\) from
+the baseline symbol \(0\) to \(a\), and \(t\) from \(0\) to \(b\)
+(\(a,b\ne0\)). This means subtracting the outputs for the two
+single-coordinate changes from the output for both, then adding the
+baseline output. It deletes all other pair and unary terms.
+Writing \(w_{i,a}=(u_i(a)-u_i(0),\ell_i(a)-\ell_i(0))\), we get
+\[
+\omega(w_{s,a},w_{t,b})=
+\begin{cases}
+1+\one_{a=b}&s<t,\\
+-(1+\one_{a=b})&s>t.
+\end{cases}
+\]
+Use rows \(s=2i\) and columns \(t=2j+1\), for
+\(0\le i,j<p=\lfloor m/2\rfloor\). The rectangular selection gives
+the square block matrix \(S\otimes C\), with \(S_{ij}=1\) if
+\(i\le j\) and \(-1\) otherwise, and \(C=I+J\) of size \(n-1\).
+Subtracting each subsequent row from the preceding row of \(S\)
+isolates twice the corresponding diagonal coordinate; the final row
+then gives the final coordinate. Hence \(S\) is invertible.
+If \(Cy=0\), then \(y_a=-\sum_b y_b\) for every \(a\), whence
+\(n\sum_b y_b=0\) and \(y=0\). So \(C\) is invertible.
+The selected matrix therefore has rank \(p(n-1)\); its factorization
+through the \(2d\)-dimensional space of vectors \(w\) proves the bound.
+
+\section{Upper bounds and limits}
+The two-pass dyadic-block algorithm of Kaplan, Kaplan, and Kaplan
+\cite{kaplan} lies within this model and uses \(O(nm)\) catalytic
+registers. Each internal tree node and symbol has a register;
+the pass-one counts in the left subtree and observations in the
+right subtree are canceled against the initial register values in
+pass two. This makes the two-pass lower bound order-tight.
+The independently proposed Algorithm 2 of Becker et al.\ \cite{becker}
+also explicitly addresses counters by dyadic block and symbol.
+
+For three passes, allocate one register per symbol. In pass one,
+subtract the current symbol's register from the accumulator, then
+increment that register. In pass two, add its register as it stands
+without changing it. The difference is the number of occurrences
+of the same symbol at or after the current position. Subtract \(m\)
+once to remove the diagonal, then convert the pair count to \(F_2\).
+In pass three, decrement the corresponding register at each event,
+restoring the initial tape.
+
+Kaplan et al.\ also give a three-pass bound with \(O(n)\) registers,
+using polynomial observations at pass boundaries. Their restricted
+two-pass lower bound concerns clean space in a different model. Here
+the lower bound is on the catalytic tape, and the three-pass
+comparison uses only affine event reads. We do not rule out improved
+two-pass algorithms that go outside the stated model, and make no
+claim about exact heavy hitters.
+
+\paragraph{Formal verification.}
+The accompanying Lean 4.19.0 development checks both pass-order
+formulas, the normalization from distinct read and write vectors,
+the mixed finite differences, the rank lower bound, and restoration
+and exactness for three passes. The proof audits use only
+the standard Lean axioms. The terminal declarations are:
+\begin{itemize}
+\item[$\circ$] \texttt{Catalytic.generalReplay\_register\_lower}
+\item[$\circ$] \texttt{Catalytic.three\_pass\_exact}
+\item[$\circ$] \texttt{Catalytic.three\_pass\_restores}
+\end{itemize}
+
+\begin{thebibliography}{2}
+\bibitem{kaplan} T. Kaplan, N. Kaplan, and H. Kaplan.
+\emph{Streaming with Catalytic Memory}. arXiv:2607.09475v1, 2026.
+\bibitem{becker} R. Becker, S. Chakraborty, D. Chanda, A. Pavan,
+and N. V. Vinodchandran.
+\emph{Computing over Data Streams using Catalytic Space}.
+arXiv:2607.08559v1, 2026.
+\end{thebibliography}
+\end{document}
