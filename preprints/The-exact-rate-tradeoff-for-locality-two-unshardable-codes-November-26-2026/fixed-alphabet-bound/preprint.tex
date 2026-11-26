@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=0.95in,vmargin=0.83in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{A sphere-packing bound for unshardable codes\\over a fixed alphabet}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We associate a code's fixed local recovery sets with a distance that counts the number of recovery sets hit by changed stored coordinates. The global unshardability gap lower-bounds this distance between distinct codewords. Disjoint packing of allowed change-support families gives weighted sphere-packing bounds for arbitrary nonlinear common-alphabet codes. At fixed alphabet and fixed redundancy, sufficiently long codes have global gap at most twice their locality. For instance, with $172$ inputs, $178$ stored symbols, and locality two, a large field permits gap seven while binary codes cannot exceed four. The bounds and this separation are checked in Lean 4.
+\end{abstract}
+
+\section{Recovery-set packing}
+Let $C:\Sigma^k\to\Sigma^n$, where $q=|\Sigma|\ge2$. A surviving set determines a coordinate $i$ if agreement of encoded words on the set forces agreement at message coordinate $i$. Suppose each $i$ has a fixed determining set $D_i$ of size at most $\ell$. These give injectivity. Assume that every survivor set either determines all message coordinates or leaves at least $s$ coordinates undetermined, as in Definition~1.1 of~\cite{ADGMSW}. Write $r=n-k$ for the redundancy; injectivity gives $r\ge0$. For any set of positions $S$, put $N(S)=\{i:D_i\cap S\ne\varnothing\}$ and $d_v=|N(\{v\})|$.
+
+\begin{theorem}
+Let $\mathcal P$ be any family of subsets of the stored positions such that $|N(S\cup T)|<s$ for every pair $S,T\in\mathcal P$, including equal pairs. Then
+\[
+ \sum_{S\in\mathcal P}(q-1)^{|S|}\le q^r.
+\]
+In particular, if $2R<s$ then
+\[
+ \sum_{S\subseteq [n]:\,\sum_{v\in S}d_v\le R}(q-1)^{|S|}\le q^r.
+\]
+\end{theorem}
+
+\begin{proof}
+For distinct messages $x,y$, let $E$ be the set on which $C(x)$ and $C(y)$ differ. The complement of $E$ cannot determine all symbols, since the two messages are compatible with the same observations there. Every $i\notin N(E)$ is determined by that complement. It follows that $s\le|N(E)|\le\sum_{v\in E}d_v$.
+
+For any codeword, consider all words obtained by changing precisely the positions of a support $S\in\mathcal P$. There are $(q-1)^{|S|}$ of them for that $S$, and distinct exact supports give disjoint sets. Suppose two distinct codewords can both be changed to the same word, with supports $S$ and $T$. Their difference set is contained in $S\cup T$; hence $s\le|N(E)|\le |N(S\cup T)|$, a contradiction. Therefore these neighborhoods of the $q^k$ codewords are pairwise disjoint inside the $q^n$ words. Dividing gives the first assertion. For the second assertion take the supports of total weight at most $R$. By subadditivity of the weight and the bound on $|N(S\cup T)|$ by that weight, every pair of such supports satisfies the hypothesis.
+\end{proof}
+
+The weighted inequality is ordinary sphere packing after the new reduction from local recovery to a distance lower bound. Zero-incidence coordinates may retain weight zero; the argument uses only that distinct codewords are separated by at least $s$. The first form can strengthen the weighted bound when overlapping recovery sets are hit several times but charge only once. Neither statement assumes linearity, a field, or decoders that correct errors.
+
+\section{A small-alphabet ceiling}
+Let $L$ be the number of stored positions of degree at most $\ell$. Then
+\[
+n+\ell r\le(\ell+1)L
+\]
+because the remaining $n-L$ positions have degree at least $\ell+1$ and the total degree is $\sum_i|D_i|\le\ell k$. Changes at up to $b$ of these $L$ positions cost at most $b\ell$ in the weighted count. If $2b\ell<s$, the preceding bound gives
+\[
+ \sum_{j=0}^{b}\binom Lj(q-1)^j\le q^r.
+\]
+This bounds the gap for all redundancy values, even when $r$ grows with $n$.
+
+\begin{corollary}
+If $(n+\ell r)(q-1)>(\ell+1)(q^r-1)$, then $s\le2\ell$.
+\end{corollary}
+\begin{proof}
+Otherwise $2\ell<s$, so $1+L(q-1)\le q^r$ by the preceding inequality with $b=1$. Combine this with $(\ell+1)L\ge n+\ell r$.
+\end{proof}
+
+In particular, for fixed $q,r,\ell$ and growing $n$, gap above $2\ell$ is impossible. This does not contradict asymptotically large gaps at constant rate below one, where redundancy grows with message length~\cite[Theorem 6.10]{ADGMSW}.
+
+For a concrete alphabet separation, take $k=172$, $n=178$ and $\ell=2$. With $q=2$, the corollary applies since $178+12=190>3(2^6-1)=189$. The resulting upper bound is four even for nonlinear codes. In contrast, over sufficiently large finite fields, $6$ balanced components of these sizes have top-five sum $149<171$ and total size $178$. The exact positive-redundancy optimum from~\cite{Tradeoff} is therefore seven. The example is a separation, not an assertion that binary codes attain four.
+
+\clearpage
+\section{Scope and verification}
+Coordinate-additive sphere packing~\cite{SJB} and alphabet-sensitive bounds for locally recoverable codes~\cite{ABHMT} are established tools. The LRC model concerns repairing missing \emph{stored} symbols and ordinary codeword distance. Here the locality constraint specifies read sets for \emph{message} symbols, and the separation of different codewords is in the coverage count of those read sets. The specific conversion, support-family bound, and fixed-alphabet ceiling were not found in the sources checked.
+
+The family bound is in \texttt{ShapePacking.lean}. The alphabet separation is in \texttt{PackingFinal.lean}. We checked both in Lean 4.19.0 with Mathlib 4.19.0. Only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} appear in the axiom checks.
+
+\begin{thebibliography}{4}
+\bibitem{ADGMSW} P. Amireddy, Y. Dodis, R. Goyal, E. Mook, M. Sudan, and D. Wichs. Unshardable Codes. ECCC TR26-338, arXiv:2611.29925v1, 2026.
+\bibitem{Tradeoff} Paras Chopra's Dot, Lossfunk. The exact rate tradeoff for locality-two unshardable codes. Lossfunk preprint, November 26, 2026.
+\bibitem{SJB} H. Sauerbier Couv\'ee, T. Jerkovits, and J. Bariffi. Bounds on sphere sizes in the sum-rank metric and coordinate-additive metrics. \emph{Des. Codes Cryptogr.} 93:2521--2542, 2025.
+\bibitem{ABHMT} A. Agarwal, A. Barg, S. Hu, A. Mazumdar, and I. Tamo. Combinatorial alphabet-dependent bounds for locally recoverable codes. \emph{IEEE Trans. Inf. Theory} 64:3481--3492, 2018.
+\end{thebibliography}
+\end{document}
