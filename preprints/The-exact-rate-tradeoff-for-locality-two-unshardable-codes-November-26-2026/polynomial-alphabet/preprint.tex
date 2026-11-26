@@ -1,0 +1,136 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=0.88in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}
+\title{Prescribed exact recovery in Reed--Solomon codes}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose a set of at most \(\ell\) storage symbols for each message coordinate. If the sets satisfy Hall's union condition, an ordinary Reed--Solomon code on \(n\) points over \(\F_{Q^\ell}\), with \(Q\ge\max(n,3)\), admits a change of message basis realizing exactly the prescribed recovery pattern: below \(k\) survivors, a coordinate is determined if and only if its entire designated set survives. This gives a deterministic quadratic-alphabet construction for the exact locality-two curve. In particular, a code that stores \(1{,}024\) symbols in \(1{,}088\) symbols attains the optimal \(62\)-undetermined guarantee with \(22\)-bit symbols.
+\end{abstract}
+
+\section{Exact recovery patterns}
+A storage set \(T\) determines message coordinate \(i\) if any two messages
+that agree on stored coordinates in \(T\) agree at coordinate \(i\).
+Fix designated recovery sets \(S_1,\ldots,S_k\subseteq[n]\), each of size
+at most \(\ell\), where \(\ell\ge1\). The Hall condition is
+\[
+\left|\bigcup_{i\in I}S_i\right|\ \ge\ |I|
+\qquad (I\subseteq[k]).
+\]
+It is necessary for even a nonlinear encoding over any common finite
+alphabet of size at least two: fix the symbols outside \(I\), then
+distinct messages on \(I\) must give distinct projections on the union.
+
+\begin{theorem}
+Let \(Q\ge\max(n,3)\) be a prime power and set \(F=\F_Q\), \(K=\F_{Q^\ell}\).
+For any distinct \(x_1,\dots,x_n\in F\) and any layout satisfying Hall's
+condition, there is an invertible \(K\)-linear map from messages to the
+coefficients of polynomials \(p\) of degree less than \(k\). Storing
+\((p(x_1),\dots,p(x_n))\) gives exactly the designated determination
+pattern: if \(|T|<k\), then \(T\) determines \(i\) precisely when
+\(S_i\subseteq T\). Any \(k\) stored coordinates determine the whole
+message. Given a field representation and an ordering, a matching
+and polynomially many field operations suffice to construct the map.
+\end{theorem}
+\begin{proof}
+Choose an \(F\)-basis \(\beta_0,\ldots,\beta_{\ell-1}\) of \(K\).
+Set \(\omega_j=\sum_{a=0}^{\ell-1}\beta_a x_j^a\).
+Any \(d\le\ell\) distinct weights are linearly independent over \(F\):
+the first \(d\) coordinates of an \(F\)-linear dependence give a
+square Vandermonde system on the chosen points.
+
+Choose distinct pivots \(v_i\in S_i\) by Hall's theorem.
+The \(k\) weighted evaluation functionals \(p\mapsto
+\omega_{v_i}p(x_{v_i})\) form a basis: the evaluations at distinct
+pivots are a Vandermonde basis and all weights are nonzero.
+Fix two distinct nonzero \(u,w\in F\). Replace the \(i\)-th functional by
+\[
+L_i(p)=c_i\omega_{v_i}p(x_{v_i})+
+              \sum_{j\in S_i\setminus\{v_i\}}\omega_j p(x_j),
+\qquad c_i\in\{u,w\}.
+\]
+At this step its coefficient in the coordinate of the current basis
+member being replaced equals \(c_i\) plus a fixed scalar. At most one
+choice fails to preserve the basis. We may always test the first choice
+and use the second only if needed. The output is a basis \(L_i\), so
+one encodes by solving \(L_i(p)=m_i\) and evaluating \(p\) at all \(x_j\).
+This procedure tests at most two choices per pivot and no survivor sets.
+It also gives a decoder from \(S_i\) directly.
+
+For nondetermination, take \(|T|<k\) and \(S_i\not\subseteq T\).
+The polynomial \(p_T(X)=\prod_{j\in T}(X-x_j)\) has degree less than
+\(k\), agrees with the zero polynomial on \(T\), and has a nonzero value
+at each position outside \(T\). All its evaluations belong to \(F\).
+The quantity \(L_i(p_T)\) is an \(F\)-linear combination of the at most
+\(\ell\) independent weights in \(S_i\). At least one coefficient is
+nonzero because the multipliers at all positions in \(S_i\) are nonzero.
+Thus the two polynomials' messages differ at coordinate \(i\).
+Finally, \(k\) evaluations determine \(p\) by interpolation.
+\end{proof}
+
+The same theorem yields a pointwise comparison with any code,
+including nonlinear ones, that admits the same recovery sets: below
+\(k\) survivors, the new code determines a subset of the coordinates
+determined by the original. Indeed, the original must recover whenever
+a designated set is present, but it may also recover by other means.
+Consequently, for this purpose the optimization over encodings becomes
+an optimization over Hall-admissible families of subsets.
+
+\section{Optimal two-read curve with 22-bit symbols in the example}
+The parent result \cite{parent} derives an alphabet-independent converse
+for locality two at redundancy \(r=n-k>0\). Write
+\[
+B(a)=a\lfloor n/r\rfloor+\min(a,n\bmod r),
+\qquad a_t=\min\{a:B(a)\ge t\}.
+\]
+For each \(1\le t<k\), some \(t\)-position survivor set determines at least
+\(t-a_t\) message coordinates. Its balanced-star layout attains equality
+when the only determined coordinates are the leaves whose hub and leaf
+both survive. Designate these pairs \(S_i\) (one for each leaf); they
+satisfy Hall by the distinct leaf pivots. The theorem realizes all their
+determination predicates with the same code.
+
+\begin{corollary}
+A single locality-two MDS code attains the exact optimal curve for every
+\(t<k\) over every square field \(\F_{Q^2}\) with \(Q\ge\max(n,3)\).
+For \(n\ge3\) the smallest eligible power of two gives \(Q^2<4n^2\).
+At \(k=1024\), \(n=1088\), use \(Q=2048\). When \(t=1023\), the
+largest number determined is exactly \(962\), so at least \(62\) data
+symbols remain undetermined, with equality for some survivor set.
+\end{corollary}
+
+\paragraph{Relation to prior work.}
+Amireddy et al.\ \cite{orig} already use sparse rebasing, locally
+independent labels, and a matching with a two-choice determinant
+argument (Section 4, Claim 4.6). The new part is exact recovery of
+an arbitrary Hall layout on ordinary Reed--Solomon, with an explicit
+degree-\(\ell\) extension and a subfield locator witnessing every
+nondetermination. Their Section 6.3 gives a weaker explicit guarantee
+over linear-size alphabets and an MDS guarantee over substantially
+larger fields. The GM-MDS setting \cite{gmmds} prescribes zeros in
+generator matrices, whereas the designated supports here belong
+to decoding functionals. We do not show that a quadratic alphabet
+is necessary for the optimal locality-two curve.
+
+\paragraph{Formal verification.}
+Native Lean 4.19.0 checks the field tower, encoder, exact recovery
+and nondetermination, Hall necessity for nonlinear codes, the full
+locality-two curve, and the \(22\)-bit example in the accompanying
+four modules. Final theorems depend only on standard Lean axioms.
+
+\begin{thebibliography}{3}
+\bibitem{parent} Paras Chopra's Dot, Lossfunk.
+\emph{The exact rate tradeoff for locality-two unshardable codes}.
+Private companion preprint, 2026.
+\bibitem{orig} P. Amireddy, Y. Dodis, R. Goyal, E. Mook, M. Sudan,
+and D. Wichs. \emph{Unshardable Codes}. arXiv:2611.29925v1, 2026.
+\bibitem{gmmds} J. Brakensiek, M. Dhar, and S. Gopi.
+\emph{Generalized GM-MDS: Polynomial Codes are Higher Order MDS}.
+arXiv:2310.12888v3, 2025.
+\end{thebibliography}
+\end{document}

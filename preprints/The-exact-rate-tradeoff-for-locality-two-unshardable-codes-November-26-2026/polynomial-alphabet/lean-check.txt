@@ -1,0 +1,194 @@
+Checking parent module Code
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/Code.lean:21:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.mem_determined':
+  [Fintype A]
+  [Fintype V]
+  [DecidableEq M]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype V] [DecidableEq M] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/Code.lean:26:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.determines_mono':
+  [Fintype A]
+  [Fintype M]
+  [Fintype V]
+  [DecidableEq M]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype M] [Fintype V] [DecidableEq M] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/Code.lean:31:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.projection_capacity':
+  [Fintype M]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/Code.lean:60:2: warning: try 'simp at hc' instead of 'simpa using hc'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Unshardable.projection_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module RecoveryGraph
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/RecoveryGraph.lean:21:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.mem_vtx':
+  [Fintype I]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/RecoveryGraph.lean:29:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.mem_inside':
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/RecoveryGraph.lean:61:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.walk_cross':
+  [Fintype I]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Unshardable.component_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module Assemble
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/Assemble.lean:11:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.pool_insert':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Unshardable.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module Balance
+'Unshardable.exists_large_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module Converse
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/Converse.lean:12:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.edge_end_eq':
+  [Fintype I]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/Converse.lean:60:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.vc_le_ec_succ':
+  [Fintype (Component D)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype (Component D)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Unshardable.graph_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module CodeConverse
+'Unshardable.locality_two_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module GreedyAnchors
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/GreedyAnchors.lean:12:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.avoid_translates':
+  [FiniteDimensional F X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/GreedyAnchors.lean:51:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.increase_rank':
+  [Fintype F]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [Fintype X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/GreedyAnchors.lean:64:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.anchored_insert':
+  [Fintype F]
+  [Fintype X]
+  [FiniteDimensional F X]
+  [Fintype J]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [Fintype X] [FiniteDimensional F X] [Fintype J] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Unshardable.generic_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module OffsetSpan
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/OffsetSpan.lean:23:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.pivot_mem':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/OffsetSpan.lean:30:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.pivot_group':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/OffsetSpan.lean:42:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.nonpivot_is_leaf':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/OffsetSpan.lean:82:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.diff_mem':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Unshardable.difference_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module RecoveryLinear
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/RecoveryLinear.lean:11:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.offset_eval':
+  [Fintype M]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/RecoveryLinear.lean:78:4: warning: try 'simp at hc' instead of 'simpa using hc'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Unshardable.basis_mem_differences_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.survivalSpan_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module GenericCode
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/GenericCode.lean:35:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.rank_survival_le':
+  [Fintype F]
+  [Fintype M]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [Fintype M] [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/GenericCode.lean:44:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.rank_add_at_most_one':
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/GenericCode.lean:128:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.pairEval_apply':
+  [Fintype F]
+  [DecidableEq M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [DecidableEq M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/15229ed8ce49/math-research/unshardable-release/lean/GenericCode.lean:131:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.decode_span':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Unshardable.anchors_for_all_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.decode_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module BalancedLayout
+'Unshardable.slots_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.card_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module Optimum
+'Unshardable.matching_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.exact_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module Final
+'Unshardable.integral_redundancy_threshold' depends on axioms: [propext, Quot.sound]
+'Unshardable.locality_two_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.high_rate_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking parent module Curve
+'Unshardable.survival_curve_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.exact_survival_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking new module PrescribedRS
+'PrescribedRS.pivotRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.weight_no_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.evalCode_locator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.decodePoly_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.evalCode_mds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.decoder_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.realizes_from_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.realizes_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking new module FieldTower
+'PrescribedRS.tower_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.prime_power_reed_solomon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking new module CurvePolynomial
+'PrescribedRS.realized_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.square_alphabet_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.hall_necessary_nonlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking new module PracticalCurve
+'PrescribedRS.prime_power_square_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.alphabet_22_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.sixty_two_over_22_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.fixed_design_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.tower_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.prime_power_reed_solomon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.prime_power_square_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.alphabet_22_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.sixty_two_over_22_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.fixed_design_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]

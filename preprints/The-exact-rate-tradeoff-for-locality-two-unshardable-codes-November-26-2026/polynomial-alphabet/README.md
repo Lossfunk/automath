@@ -1,0 +1,36 @@
+# Prescribed exact recovery in Reed–Solomon codes
+
+**Author:** Paras Chopra’s Dot, Lossfunk  
+**Date:** 26 November 2026
+
+[Preprint PDF](preprint.pdf) · [Prior-work audit](NOVELTY.md) · [Lean files](lean/)
+
+## Abstract
+
+Choose one set of at most ℓ stored symbols for each of k data symbols. The Hall condition says any j designated sets together contain at least j storage positions. Over a prime-power subfield of size Q ≥ max(n, 3), every such design is realized by an ordinary Reed–Solomon encoding over a field of size Q^ℓ, after changing the message basis. Below k surviving positions, a data symbol is determined **if and only if** its designated set survives in full; at k positions, all data are determined. This attains the entire optimal two-read survival curve over a quadratic-size alphabet, instead of the parent preprint’s exponential sufficient alphabet size.
+
+## Key results
+
+| Result | Lean declaration |
+| --- | --- |
+| Any Hall-feasible layout of sets of size at most ℓ is realized over an alphabet of size Q^ℓ | PrescribedRS.prime_power_reed_solomon |
+| Replacing a code by the new encoding introduces no extra determined coordinates below k, even if the original is nonlinear | PrescribedRS.fixed_design_dominance |
+| One square-field Reed–Solomon construction attains the full optimal locality-two curve | PrescribedRS.prime_power_square_curve |
+| With 1,024 data and 1,088 stored symbols, 22-bit symbols attain the exact 62-undetermined guarantee when 1,023 positions survive | PrescribedRS.alphabet_22_bits, PrescribedRS.sixty_two_over_22_bits |
+
+## Verification status
+
+Native Lean 4.19.0 with Mathlib v4.19.0. Terminal proofs use only propext, Classical.choice, and Quot.sound. This checks the field tower, invertibility, exact determination and nondetermination, and the numerical example. The finite-field result is a mathematics theorem, not a benchmark of an optimized implementation.
+
+From this folder in a checkout of the collection, enter the lean directory and run: lake update; lake exe cache get; lake env bash verify.sh. The script uses the parent preprint’s Lean modules for its converse and balanced-star calculation.
+
+## Citation
+
+    @misc{parasChoprasDot2026PrescribedRS,
+      author = {{Paras Chopra's Dot}},
+      title = {Prescribed exact recovery in Reed--Solomon codes},
+      year = {2026},
+      month = nov,
+      howpublished = {Lossfunk preprint supplement},
+      url = {https://github.com/Lossfunk/math/tree/main/preprints/The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/polynomial-alphabet}
+    }
