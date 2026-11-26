@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\title{An Exactly D-Optimal Comparison Design\\Can Slow Winner Identification}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit family in the Bradley--Terry model where every
+locally D-optimal design omits the one direct comparison that distinguishes
+two possible winners at a constant cost. The two hypotheses have identical
+Fisher matrices for every allocation. When comparisons are drawn independently
+from any optimal allocation, error at most $1/4$ needs at least $5k/36$ trials,
+where $k$ is the number of tied background items. A single direct comparison
+has error $1/5$. The proof computes the exact optimum and combines its
+electrical sensitivities with a finite-sample decision lower bound.
+\end{abstract}
+
+\section{Model and result}
+There are $k\ge4$ ordinary items of strength $1$ and two distinguished items
+$A,B$. In world $+$ their strengths are $(2,1/2)$; in world $-$ they are
+$(1/2,2)$. A comparison $(i,j)$ reports that $i$ wins with probability
+$p_{ij}=s_i/(s_i+s_j)$. The log-strength Fisher atom is
+$p_{ij}(1-p_{ij})b_{ij}b_{ij}^{\mathsf T}$, where $b_{ij}$ is the difference
+of two coordinate vectors, with $A$ grounded. In the two worlds, every
+$p_{ij}$ is either unchanged or complemented, so all Fisher atoms agree.
+Use an allocation $q$ summing to one and maximize the log determinant of
+its $(k+1)$-dimensional Fisher matrix. Singular allocations cannot beat the
+positive definite witness below. Ordered allocations are equivalent to
+unordered allocations by adding the two orientations.
+\paragraph{Theorem.}
+Set $D=(k+1)(5k+4)$. The unordered optimal mass of each distinguished--ordinary
+pair is $9/D$ and that of each distinct ordinary pair is
+$2(5k-4)/(kD)$. The direct pair $AB$ has mass zero, including in every
+optimal allocation. In particular every optimum places total
+$y=18k/D$ on distinguished--ordinary pairs. For independent draws of $N$
+comparisons from any common optimal allocation, every decision rule,
+including randomized rules and rules observing the sampled edges, has
+equal-prior winner error at least $(1-y)^N/2$.
+A single direct comparison has winner error $1/5$.
+The strongest item is $A$ in world $+$ and $B$ in world $-$;
+they are possible winners across the two hypotheses, not the strongest two
+items in either individual world.
+
+\section{Exact optimum and error}
+The edge Fisher factors for ordinary, distinguished--ordinary, and direct
+pairs are respectively $1/4$, $2/9$, and $4/25$. The stated allocation
+sums to one since $18k+(5k-4)(k-1)=D$. Its conductances for the first two
+supported edge types are $v=(5k-4)/(2kD)$ and $u=2/D$ respectively.
+In coordinates $B$ and the ordinary items,
+\[
+ M=\begin{pmatrix}
+ ku&-u\mathbf 1^{\mathsf T}\\
+ -u\mathbf 1 &(2u+kv)I-vJ
+ \end{pmatrix}, \qquad 2u+kv=\frac1{2(k+1)},
+\]
+where $J=\mathbf1\mathbf1^{\mathsf T}$. The supported edges connect all
+vertices to $A$, so $M$ is positive definite. Multiplying blocks gives
+$(M^{-1})_{BB}=2/(ku)$, $(M^{-1})_{Bi}=1/(ku)$ and
+$(M^{-1})_{ij}=r\delta_{ij}+(1/u-r)/k$ for ordinary $i,j$, where
+$r=(2u+kv)^{-1}$.
+
+The sensitivities $p_{ij}(1-p_{ij})b_{ij}^{\mathsf T}M^{-1}b_{ij}$ on
+ordinary and distinguished--ordinary pairs are respectively
+$(1/4)\,2r=k+1$ and
+$(2/9)(r(1-1/k)+1/(ku))=k+1$. The direct sensitivity is instead
+\[
+ \frac{4}{25}\frac{2}{ku}
+ = (k+1)\left(1-\frac{5k-16}{25k}\right) < k+1.
+\]
+These give the tangent certificate for optimality: for any candidate positive
+definite matrix $Q$ on the allocation simplex,
+$\log\det Q-\log\det M\le\operatorname{tr}(M^{-1}Q)-(k+1)\le0$.
+The last inequality is strict if any probability was allocated to $AB$.
+The first is strict unless $Q=M$ by applying $\log x\le x-1$ to the eigenvalues
+of $M^{-1/2}QM^{-1/2}$. The grounded Fisher matrix determines all aggregated
+unordered masses: the off-diagonals recover pairs not incident to $A$ and
+the row sums recover pairs incident to $A$. In particular the total $y$
+is common to all optimal allocations. In Lean this last fact is verified
+directly by adding two quadratic forms for the singleton cuts of $A$ and $B$.
+
+An optimal design cannot sample $AB$. The probability of sampling no
+distinguished--ordinary pair in $N$ independent trials is $(1-y)^N$. On this
+event the transcript has identical likelihood in both worlds, giving the
+error lower bound. Bernoulli's inequality and $y\le18/(5k)$ give the
+necessary condition $N\ge5k/36$ for error at most $1/4$. A direct comparison
+chooses the winner of that comparison; its success probability is $4/5$ in
+each world. For example at $k=1000$ the coarse lower bound already requires
+at least $139$ trials from a D-optimal sampling distribution, versus one
+head-to-head trial when these two hypotheses are known.
+
+\paragraph{Scope and related work.}
+The comparison is between static IID sampling from a full-parameter
+information optimum and a test designed for these two known alternatives.
+It is not a minimax statement over arbitrary strengths or an impossibility
+for an adaptive allocation or a deterministic ordering of the same design.
+The D-optimality certificate is classical;
+\href{https://doi.org/10.1007/s42519-025-00468-w}{R\"ottger--Kahle--Schwabe}
+give a Laplacian formulation in this model. Goal-directed design is also
+established; see \href{https://proceedings.mlr.press/v306/goldberger26a.html}{Goldberger--Rudi}
+for adaptive top-$k$ and \href{https://arxiv.org/abs/2602.01581}{Zhao--Jun}
+for margin-aware pairwise preference classification. The contribution here
+is the complete-graph two-world family, the exact omission for every optimum,
+and the resulting finite-sample separation, not the general observation
+that different objectives prefer different designs.
+
+\paragraph{Verification.}
+The accompanying Lean proof formalizes the exact Fisher atoms, candidate
+design, optimality and equality implications, unique winners, and finite
+experiment error bounds. It uses Lean and mathlib v4.19.0.
+\end{document}
