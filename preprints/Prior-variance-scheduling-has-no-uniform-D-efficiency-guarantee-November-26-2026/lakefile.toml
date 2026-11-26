@@ -1,6 +1,6 @@
 name = "BradleyTerrySchedule"
 version = "0.1.0"
-defaultTargets = ["GaussianSchedule"]
+defaultTargets = ["GaussianSchedule", "GaussianTraceRisk", "ContrastRestriction"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,33 @@ name = "BradleyTerryVarianceSchedule"
 
 [[lean_lib]]
 name = "GaussianSchedule"
+
+[[lean_lib]]
+name = "ARisk"
+
+[[lean_lib]]
+name = "CenteredTrace"
+
+[[lean_lib]]
+name = "ContrastRestriction"
+
+[[lean_lib]]
+name = "DesignEnergy"
+
+[[lean_lib]]
+name = "FisherTrace"
+
+[[lean_lib]]
+name = "GaussianMoments"
+
+[[lean_lib]]
+name = "GaussianTraceRisk"
+
+[[lean_lib]]
+name = "ResistanceBounds"
+
+[[lean_lib]]
+name = "ShiftedLaplacian"
+
+[[lean_lib]]
+name = "VariationalTrace"

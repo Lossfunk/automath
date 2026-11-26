@@ -27,6 +27,21 @@ lake exe cache get
 lake build
 ```
 
+## Supplement: No uniform A-efficiency guarantee
+
+[A-optimality supplement PDF](a-optimality-supplement.pdf) · [Exact Fisher trace theorem](GaussianTraceRisk.lean) · [Centered inverse identification](ContrastRestriction.lean)
+
+For the expected trace of inverse Fisher information on the Euclidean sum-zero score subspace, a different Gaussian family gives an unbounded risk ratio. Take k⁴ standard-normal items, one independent item with standard deviation k, and a connected star that allocates half of its comparisons to the exceptional item. The variance schedule has at least k²/C times the risk of the star for a positive absolute constant C. This does not assert that the star is optimal, that the same ratio is unbounded at fixed dimension, or anything about posterior variance loss.
+
+| Result | Lean declaration |
+| --- | --- |
+| Arbitrarily large ratio of expected centered Fisher inverse traces | `BradleyTerryA.arbitrarily_bad_centered_fisher_A_risk` |
+| Explicit k²/C lower bound and positive benchmark | `BradleyTerryA.explicit_unbounded_fisher_trace_ratio` |
+| Integrability of both centered Fisher inverse traces | `BradleyTerryA.fisher_traces_integrable` |
+| Exact inverse on the sum-zero subspace and resistance-trace identity | `CenteredTrace.centeredInverse_spec`, `CenteredTrace.trace_eq_resistance` |
+
+Native Lean audited the supplement with only the standard axioms.
+
 ## Citation
 
 ```bibtex
