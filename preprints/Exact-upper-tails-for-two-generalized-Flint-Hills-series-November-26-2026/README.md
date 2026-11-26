@@ -54,6 +54,12 @@ For either series, the absolute error in approximating the upper-tail probabilit
 
 For the continued-fraction series under the normalized Gauss law, the tail has absolute error O(u^(−1/t−β)) with the same exponent β as above, now around the Gauss-weighted leading constant. In particular the error is O(u^(−7/12)) at (3,2). Native Lean verifies `FlintHills.gauss_real_tail_power_saving` and `FlintHills.gauss_real_tail_absolute_error`, with only the standard axioms. This does not assert the Gauss rate for the sine series or optimality of β.
 
+## Supplement: Improved uniform rate for the continued-fraction series
+
+[Supplement PDF](sigma-improved-rate.pdf) · [Lean theorem](SharpReal.lean)
+
+For uniform input, the continued-fraction series has absolute error O(u^(−1/t−β′)), with β′ = min{1/t, (s−t)/(t(t+1))}. At (s,t) = (3,2), this improves O(u^(−7/12)) to O(u^(−2/3)). The Gauss and sine-series rate statements above are unchanged. Lean verifies `FlintHills.sigma_sharp_real_tail_power_saving`, `sigma_sharp_real_tail_absolute_error`, and `classical_sigma_sharp_absolute_error`. No optimality claim is made.
+
 ## Citation
 
 ```bibtex

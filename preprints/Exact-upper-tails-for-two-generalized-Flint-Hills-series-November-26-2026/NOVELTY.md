@@ -19,3 +19,7 @@ The pointwise classical convergence at 1/π is a different question. The [irrati
 ## Quantitative Gauss supplement
 
 The search combined Dan’s paper identifier, Gauss measure, denominator-ratio sums, exact tail constants, quantitative errors, and continued-fraction sum level sets. The [Kessböhmer–Stratmann level-set analysis](https://doi.org/10.3934/dcds.2012.32.2437) concerns digit-sum and growth level sets rather than the high-threshold tail of Dan’s infinite denominator-ratio sum. The existing references on single partial quotients and on critical finite sums address different observables or limits. No matching quantitative Gauss tail for the complete series was found in the sources checked. This is an extension of the main result, not a separate open-problem claim.
+
+## Improved uniform continued-fraction rate
+
+Follow-up searches used the paper identifier and alternate terms including denominator-ratio sums, variable Farey isolation, rational pole cutoffs, weighted singular series and quantitative high level sets. No matching improved rate for Dan’s full denominator sum appeared in the primary sources checked. The use of Farey separation is standard; the new calculation is the denominator-dependent prefix bound and the resulting error exponent for this particular series. No claim of optimality or exhaustive priority.
