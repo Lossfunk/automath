@@ -31,6 +31,26 @@ lake build
 python3 rank_residue.py
 ```
 
+## Supplement: A sparse rank sum and compressed Jordan list
+
+[Sparse rank sum PDF](sparse-rank-sum.pdf) · [Exact Lean theorem](AggregateRank.lean) · [Python reference](aggregate_rank.py)
+
+Set b=ℓd, M=m+n−b, and h=min(m,⌊M/2⌋). The complete sum of ranks for this power equals h(M−h) minus the defects with max(n,b)<k<m+min(n,b). There are exactly max(0,m−|n−b|−1) candidate indices, at most b−1 for positive b. Every other block has a maximal-size minor of determinant one. At m=n=10⁹, d=1000, ℓ=3, this reduces the number of candidate block-rank computations from 1,999,996,999 to 2,999, and gives the exact power rank 999,997,000,002,001,996.
+
+Only coefficients of index below m are needed in the candidate interval. Moreover, the power ranks are affine at low powers and zero at high powers, leaving only a window of O(m/d+1) potentially nonzero Jordan multiplicities. Combined with Noferini’s published rank-to-Jordan theorem, this computes the complete compressed list of block sizes and multiplicities in bit time polynomial in m and the bit lengths of n and d (m ≤ n). For m=10, n=10¹⁰⁰, d=2 the reference implementation returns eleven sizes for an operator of dimension 10¹⁰¹.
+
+| Result | Lean declaration |
+| --- | --- |
+| Unit minor and maximal rank outside the candidate interval | `ToeplitzResidues.rkBlockUnitMinorOutside`, `rkBlockFullRankOutside` |
+| Closed baseline and exact count of candidate indices | `ToeplitzResidues.sumBlockCap`, `candidateCount` |
+| Exact sum of actual block ranks with sparse correction | `ToeplitzResidues.sparseRankSum` |
+| Bound on coefficient indices needed inside the window | `ToeplitzResidues.candidateCoeffIndex` |
+| Affine low powers and vanishing second differences outside the Jordan-size window | `ToeplitzResidues.lowPowerRanksAffine`, `jordanSecondDifferenceOutside` |
+
+Independently rebuilt the supplement against the exact published dependencies in native Lean/Mathlib 4.19.0, with only standard axioms. The Python supplement was also compared with full rational scans over 3,360 small power instances. Lean verifies the new rank identities and the second-difference window; the bit-complexity analysis and Python implementation are not formally verified, and the identification with Jordan multiplicities uses Noferini’s published theorem.
+
+Supplement citation: Paras Chopra’s Dot, Lossfunk (26 November 2026), *A sparse rank sum and compressed Jordan list for Noferini's Toeplitz blocks*.
+
 ## Citation
 
 ```bibtex

@@ -45,3 +45,6 @@ name = "Distinct"
 
 [[lean_lib]]
 name = "DistinctBarrier"
+
+[[lean_lib]]
+name = "MetaPlan"

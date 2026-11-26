@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.35in}
+\setlength{\oddsidemargin}{0.075in}
+\setlength{\textheight}{9.25in}
+\setlength{\topmargin}{-0.5in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\title{Metadata-only parity does not remove\\ the anytime quantile barrier}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\small
+\textbf{Abstract.} Deterministic alternation is a natural attempt to cancel compaction errors in a distributed quantile sketch. For fixed positive divisible capacities, we prove that even arbitrary deterministic parity choices based only on key-independent information cannot restore quadratic-log space in the unknown-horizon model. The proof uses legal binary merges of distinct keys and is checked in Lean.
+
+\textbf{Model and result.} At level $h$ a compaction sorts $2B_h$ keys of weight $2^h$ and promotes either all left or all right members of adjacent pairs. Assume $B_h\mid B_{h+1}$. Suppose one deterministic rule picks the whole-block parity, without using key ranks or comparisons, and achieves absolute rank error at most $\varepsilon N$ for every merge tree, input and query, where $0\le\varepsilon<1/4$. For every constant $C>0$ and every $N_0$, some legal binary merge of $N\ge N_0$ distinct keys reaches a normalized summary with more than $C(1+\log N)^2$ records.
+
+\textbf{Finite-window witness.} Fix the pure-level merge shape and a window $[a,b)$ with $\sum_{h=a}^{b-1} B_h^{-1}\le1$. On that shape the metadata rule determines a parity tape. In the hypothetical all-active window, group compactions by parity, weighting each by $2^h$. One group has at least half the total weight. Choose the orientation of the query cut to make odd input rank at precisely those compactions lose in the same direction; use even input rank at all other compactions. Divisibility allows each required rank to be allocated among the child pieces. The reciprocal budget leaves sufficient room for these allocations. Relabeling keys gives a realization with distinct natural numbers and the same query counts. On the resulting legal tree the absolute error is at least
+\[
+\frac{N}{4}\sum_{h=a}^{b-1}\frac1{B_h}.
+\]
+
+\textbf{From error to space.} Uniform accuracy therefore forbids windows near reciprocal mass one; divisibility and positivity imply reciprocal summability. Separately, for arbitrarily large heights $H$, a distinct-key merge can realize the packed counts with $B_h$ records at each $h<H$, irrespective of parity. These counts total $\sum_{h<H}B_h$, for an input of size $\sum_{h<H}2^hB_h$. The reciprocal-summability obstruction rules out a quadratic-log bound relating these quantities.
+
+\textbf{Scope and verification.} This is not a lower bound for key-dependent parity, probabilistic guarantees, nondivisible or adaptive capacities, or general deterministic summaries. Lean 4.19.0 with Mathlib v4.19.0 checks the rank witness, binary replay with distinct keys, packed reachability, and final space theorem in \texttt{MetaPlan.lean}. Prior randomized anti-correlation, as in Ivkin et al., addresses a different guarantee.
+\end{document}

@@ -42,6 +42,20 @@ For fixed positive divisible capacities Bₕ ∣ Bₕ₊₁ and a compactor that
 
 The final theorem, replays and analytic steps were rebuilt under native Lean 4.19.0 and Mathlib v4.19.0; only standard Lean axioms.
 
+## Supplement: A barrier even with metadata-dependent parity
+
+[Supplement PDF](metadata-parity-barrier.pdf) · [Lean proof](MetaPlan.lean)
+
+Keeping the left or right item in each pair can vary across compactions according to key-independent metadata, including deterministic alternation. This still cannot give an anytime quadratic-log record bound with uniform relative-to-stream-size rank error below 1/4 for fixed positive divisible capacities. For each finite window with reciprocal capacity sum at most one, a legal binary merge on distinct keys concentrates at least a quarter of that sum (times the input size) as absolute rank error at one query. The storage witnesses are reachable independently of the parity choices. Randomized parity with probabilistic guarantees, key-dependent choices, nondivisible capacities, and other sketch designs remain outside this lower bound.
+
+| Result | Lean declaration |
+| --- | --- |
+| Finite-window loss on distinct keys, via binary replay | `CompatibleCompactor.MetaPlan.distinct_window` |
+| Packed state reachable for every parity oracle | `CompatibleCompactor.metadata_distinct_packed_reachable` |
+| No eventual quadratic-log storage guarantee | `CompatibleCompactor.compatible_metadata_distinct_no_log_square` |
+
+Independently rebuilt in native Lean 4.19.0 and Mathlib v4.19.0; only standard axioms. The formal model specifies a parity tape on the canonical merge shape; any deterministic rule choosing from the shape, counts, and other key-independent data induces such a tape there.
+
 ## Citation
 
 ```bibtex

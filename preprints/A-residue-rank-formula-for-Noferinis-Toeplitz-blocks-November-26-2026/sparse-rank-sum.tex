@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.35in}
+\setlength{\oddsidemargin}{0.075in}
+\setlength{\textheight}{9.25in}
+\setlength{\topmargin}{-0.5in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\rank}{\operatorname{rank}}
+\title{A sparse rank sum for Noferini's Toeplitz blocks}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.25em}
+\begin{abstract}
+We show that only a short, explicitly specified interval of blocks can contribute rank defects in Noferini's Fr\'echet--Jordan calculation. An elementary closed baseline accounts for all other blocks. The exact sparse sum is verified in Lean.
+\end{abstract}
+
+\textbf{Theorem.} Let \(m\leq n\), \(b=\ell d<m+n\), \(M=m+n-b\), and \(h=\min(m,\lfloor M/2\rfloor)\). For each block \(R_k\) of Definition 4.10, let \(\delta_k=\min(u_k,u_{k-b})-\rank R_k\) be its defect. Then
+\[
+ \sum_{k=b+1}^{m+n-1}\rank R_k
+   =h(M-h)-\sum_{\max(n,b)<k<m+\min(n,b)}\delta_k .
+\]
+The correction has exactly \(\max(0,m-|n-b|-1)\) candidate indices, in particular at most \(b-1\) when \(b\geq1\). Every block outside the window has a maximal-size minor of determinant one. This part works over every field; combine it with the characteristic-zero residue-rank formula to compute the remaining defects.
+
+\textbf{Proof.} The matrix is \(\gamma_{j-i+c}\) where \(c=\min(b,\max(0,k-n))\). At \(c=0\) or \(c=b\), the leading maximal square submatrix is unit triangular since the end coefficients of the symbol are one and the coefficients outside \([0,b]\) vanish. At an interior offset, \(n<k<n+b\), one has \(c=k-n\) and \(C=u_k=m+n-k\). If \(k\geq m+b\), then \(u_{k-b}=m=c+C\). Shifting the selected rows by \(c\) again gives a unit upper triangular minor. Thus any potentially deficient interior block satisfies \(k<m+b\), giving the stated window after intersecting with the admissible range.
+
+For the baseline, the smaller dimension is \(\min(m,k-b,m+n-k)\). At each integer height \(j\) between 1 and \(h\), exactly \(M-2j+1\) blocks have smaller dimension at least \(j\); summing gives \(h(M-h)\). Subtracting the surviving defects proves the identity.
+
+\textbf{Example.} At \(m=n=10^9,d=1000,\ell=3\), only 2,999 of the 1,999,996,999 blocks need testing. The reference implementation returns a total rank of 999,997,000,002,001,996. Noferini's Theorem 4.12 uses these rank sums to recover the relevant nullities and Jordan multiplicities. This is an aggregation improvement, not a closed classification of the defects inside the remaining window.
+
+\textbf{Verification.} \texttt{AggregateRank.lean} checks the unit minor, full rank outside the window, closed baseline, and exact sparse sum in Lean 4.19.0 / Mathlib 4.19.0. The Python implementation was independently compared with full exact rational scans. See Noferini, arXiv:2512.08399v5, Definition 4.10 and Theorem 4.12. The baseline consists of those already identified maximal-rank terms; the new reduction isolates exactly where rank computations might be needed.
+\newpage
+\section*{From a sparse sum to a short Jordan list}
+
+There is a complementary algorithm when the smaller input block size \(m\), rather than the symbol power \(\ell\), is small. For any candidate index \(k\), the window gives \(n<k<n+b\), \(c=k-n\), and \(C=m-c\). Thus every entry with nonnegative coefficient index has
+\[
+ 0\leq j-i+c\leq C-1+c=m-1 .
+\]
+We can compute \(H^\ell\) modulo \(z^m\) by binary powering and then use exact elimination on the remaining blocks, each of dimension at most \(m\). There are at most \(m-1\) such blocks per power. Each coefficient of index \(j<m\) is bounded by the number of weak compositions of \(j\) into \(\ell\) terms, so its bit length is \(O(m\log(\ell+m))\) for \(\ell\geq1\).
+
+Write \(\rho_\ell\) for the whole-power rank, with \(\rho_0=mn\), and \(\rho_\ell=0\) if \(\ell d\geq m+n-1\). If \(\ell d\leq n-m+1\), the defect window is empty and the sum becomes \(\rho_\ell=m(n-\ell d)\). By the rank-to-multiplicity identity in Noferini's Theorem 4.12, the multiplicity of size \(L\geq1\) is \(\rho_{L-1}-2\rho_L+\rho_{L+1}\). It vanishes when \((L+1)d\leq n-m+1\) or \((L-1)d\geq m+n-1\). Thus a sparse list of all sizes with positive multiplicity can be computed by testing only
+\[
+ \max\left(1,\left\lfloor\frac{n-m+1}{d}\right\rfloor\right)
+ \leq L\leq
+ \left\lfloor\frac{m+n-2}{d}\right\rfloor+1 .
+\]
+
+The interval has \(O(m/d+1)\) integers. With truncated powering and exact elimination, the whole list can be computed in bit time polynomial in \(m,\log n,\log d\), in particular polynomial in the bit length of \(n\) for fixed \(m,d\). This is a sparse output of sizes and multiplicities, not a printing of a Jordan matrix or a change of basis. For example, the reference implementation returns only 11 distinct sizes for \(m=10,n=10^{100},d=2\), for a matrix of order \(10^{101}\).
+
+\textbf{Verification scope.} Lean proves the coefficient-index cap, the affine power-rank range, and the vanishing second difference outside the stated window, for the exact block rank sums. We use Noferini's established identification of those sums with the powers and multiplicities of the nilpotent matrix. The supplied Python implementations are tested references, not extracted Lean code.
+\end{document}

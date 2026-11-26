@@ -1,6 +1,6 @@
 name = "ToeplitzResidues"
 version = "0.1.0"
-defaultTargets = ["QuotientPatterns"]
+defaultTargets = ["QuotientPatterns", "AggregateRank"]
 
 [[require]]
 name = "mathlib"
@@ -63,3 +63,6 @@ name = "ToeplitzKernel"
 
 [[lean_lib]]
 name = "TranslateSpan"
+
+[[lean_lib]]
+name = "AggregateRank"
