@@ -28,6 +28,14 @@ lake exe cache get
 lake env lean GeneralDerangementPeriod.lean
 ```
 
+### Comments
+
+Wadim Zudilin, commenting by email on the derangement-period proof (26 November 2026):
+
+> the proof is sound and the characterisation of the period for general q looks cute (but not too much surprising).
+
+He also said he was not aware of prior work on the result.
+
 ## Citation
 
 ```bibtex
