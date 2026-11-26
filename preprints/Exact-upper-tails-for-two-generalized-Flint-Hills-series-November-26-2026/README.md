@@ -7,7 +7,9 @@
 
 ## Abstract
 
-For x uniform on [0,1] and 1 < t < s, the generalized Flint Hills sine series and the continued-fraction series Σ of [Dan, §9](https://arxiv.org/html/2609.12338v1#S9) both have upper tails proportional to u^(−1/t), with explicit positive constants. Write T(v) = ∑_{q≥1} φ(q)q^(−1−v), where φ is Euler's totient. The sine series constant is (2/π)ζ(s+t)^(1/t) T(s/t), and the continued-fraction constant is 2T(s/t). The latter answers the leading upper-tail question for uniform input. It does not decide convergence at x=1/π or give the full distribution.
+For x uniform on [0,1] and 1 < t < s, the generalized Flint Hills sine series and the continued-fraction series Σ of [Dan, §9](https://arxiv.org/html/2609.12338v1#S9) both have upper tails proportional to u^(−1/t), with explicit positive constants. Write T(v) = ∑_{q≥1} φ(q)q^(−1−v), where φ is Euler's totient. The sine series constant is (2/π)ζ(s+t)^(1/t) T(s/t), and the continued-fraction constant is 2T(s/t). The latter answers the leading upper-tail question for uniform input. The tail laws neither assert a result at the single input x=1/π nor give the full distribution.
+
+**Relation to classical convergence.** For s=3 and t=2, substituting x=1/π in the sine series gives the classical Flint Hills series. OpenAI’s [September 2026 preprint on the irrationality exponent of π](https://github.com/openai/math/tree/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026) separately proves its convergence. The result here instead concerns how frequently the sum is large when x is sampled from a distribution.
 
 ## Key results
 
