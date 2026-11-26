@@ -28,6 +28,20 @@ lake exe cache get
 lake build
 ```
 
+## Supplement: A space barrier for fixed-parity compactors
+
+[Supplement PDF](fixed-parity-barrier.pdf) · [Distinct-key Lean theorem](DistinctBarrier.lean)
+
+For fixed positive divisible capacities Bₕ ∣ Bₕ₊₁ and a compactor that always retains the right key of each sorted pair, the error contributions from a finite window can all occur at one query in a legal binary merge tree. If every tree has uniform rank error below half the input size, the reciprocal capacities must be summable. The executable sketch cannot then have worst-case O((1+log n)²) records, even on distinct keys. This is not a lower bound for adaptive capacities, adaptive parity, or all deterministic mergeable summaries, nor a direct lower bound for the nondivisible schedule in the original preprint.
+
+| Result | Lean declaration |
+| --- | --- |
+| Exact finite-window loss on distinct keys | `CompatibleCompactor.distinct_executable_window` |
+| Packed reachable summaries on distinct keys | `CompatibleCompactor.distinct_packed_reachable` |
+| Eventual quadratic-log storage is impossible with uniform accurate ranks | `CompatibleCompactor.fixed_compatible_compactor_distinct_no_log_square` |
+
+The final theorem, replays and analytic steps were rebuilt under native Lean 4.19.0 and Mathlib v4.19.0; only standard Lean axioms.
+
 ## Citation
 
 ```bibtex
