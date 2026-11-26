@@ -40,3 +40,23 @@ lake env lean CarterRamsey.lean
   url          = {https://github.com/Lossfunk/math/tree/main/preprints/A-nine-vertex-odd-hole-free-graph-that-forces-a-monochromatic-triangle-November-26-2026}
 }
 ```
+
+## Supplement: two induced-minimal ten-vertex witnesses
+
+[Supplement PDF](supplement.pdf) · [Witnesses in Lean](CarterExtra.lean) · [Distance-two boundary in Lean](CarterDistanceTwo.lean)
+
+Two nonisomorphic ten-vertex examples satisfy the same forbidden-subgraph and edge Ramsey properties. Each single-vertex deletion admits a two-edge-coloring with no monochromatic triangle. In the same family, the remaining cyclic distance gives an induced five-cycle and does not force a monochromatic triangle. These are not claimed to exhaust all ten-vertex examples.
+
+| Supplement result | Lean declaration |
+| --- | --- |
+| Both witnesses and all single-vertex deletion certificates | `CarterExtra.induced_minimal_witness` |
+| The two witnesses are not isomorphic | `CarterExtra.nonisomorphic` |
+| Induced five-cycle and non-Ramsey edge-coloring certificate at distance two | `CarterDistanceTwo.distance_two_boundary` |
+
+Both files were independently checked with Lean and Mathlib 4.19.0. To verify:
+
+```sh
+ulimit -s 32768
+lake env lean -s 32768 CarterExtra.lean
+lake env lean CarterDistanceTwo.lean
+```
