@@ -1,6 +1,6 @@
 name = "edit_barrier"
 version = "0.1.0"
-defaultTargets = ["MatchingComponent", "SharpThreshold"]
+defaultTargets = ["MatchingComponent", "SharpThreshold", "EditGraphProduct", "ForbiddenWedge"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,9 @@ name = "MatchingComponent"
 
 [[lean_lib]]
 name = "SharpThreshold"
+
+[[lean_lib]]
+name = "EditGraphProduct"
+
+[[lean_lib]]
+name = "ForbiddenWedge"

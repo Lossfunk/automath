@@ -39,3 +39,17 @@ lake build
   url          = {https://github.com/Lossfunk/math/tree/main/preprints/A-sharp-reconfiguration-barrier-for-paths-with-isolated-vertices-November-26-2026}
 }
 ```
+
+## Supplement: a product law for labeled edit components
+
+[Supplement PDF](supplement.pdf) · [Product law in Lean](EditGraphProduct.lean) · [Exact forbidden-copy bridge](ForbiddenWedge.lean)
+
+For any finite forbidden induced graph $H$, the number $c_H(n)$ of components in the labeled single-edge edit graph satisfies $c_H(m+n)\ge c_H(m)c_H(n)$. If $H$ has at least two vertices, disconnection at any order persists at all larger orders. More sharply, if $c_H(m)\ge2$ for a positive order $m$, then $c_H(n)\ge2^{\lfloor n/m\rfloor}$. This reduces but does not solve the classification in [Problem 8.2 of Bonamy et al.](https://doi.org/10.4153/S0008414X26102132).
+
+| Supplement result | Lean declaration |
+| --- | --- |
+| Injective map of component pairs and supermultiplicative count | `EditGraphProduct.embeds_component_product`, `EditGraphProduct.component_count_supermultiplicative` |
+| Exponential lower bound and eventual disconnection iff there is one disconnected order | `EditGraphProduct.component_count_exponential`, `EditGraphProduct.eventual_disconnection_iff` |
+| Exact generic forbidden-induced-copy correspondence for $P_3\sqcup tK_1$ | `EditGraphProduct.contains_wedge_iff`, `EditGraphProduct.wedge_has_multiple_components` |
+
+The supplement was independently checked with Lean and Mathlib 4.19.0 and builds with the commands above. All audits use only the three standard axioms. The product law is for labeled graphs; no claim is made about unlabeled component counts.
