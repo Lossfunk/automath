@@ -34,6 +34,20 @@ lake build
 
 For the same continued-fraction series Σ and exponent range, the normalized tail under a continuous nonnegative density on [0,1] is the sum of the rational pole constants weighted by the density at each pole. In particular this gives the exact leading tail under the normalized Gauss probability measure, not just the uniform measure. Lean verifies `FlintHills.density_sigma_infinite_real_tail`, `FlintHills.gaussMeasure_univ`, and `FlintHills.gauss_sigma_infinite_real_tail` with only the standard axioms.
 
+## Supplement: Power-saving error under uniform sampling
+
+[Supplement PDF](rate-supplement.pdf) · [Sine proof](SinePowerSaving.lean) · [Continued-fraction proof](SigmaPowerSaving.lean)
+
+For either series, the absolute error in approximating the upper-tail probability by its leading term is bounded by a constant times u^(−1/t−β) for all sufficiently large u, where β = min{1/t, 1/2, (s−t)/(2t(t+1))}. At (s,t) = (3,2), the leading tail scales as u^(−1/2) and the absolute error is O(u^(−7/12)). This specifies the asymptotic exponent, not an optimal rate or a numerical threshold. The Gauss supplement gives the leading term only.
+
+| Result | Lean declaration |
+| --- | --- |
+| Normalized sine-series error | `FlintHills.sine_real_tail_power_saving` |
+| Absolute sine-series error | `FlintHills.sine_real_tail_absolute_error` |
+| Normalized continued-fraction error | `FlintHills.sigma_real_tail_power_saving` |
+| Absolute continued-fraction error | `FlintHills.sigma_real_tail_absolute_error` |
+| Classical-parameter exponent β = 1/12 | `FlintHills.sine_rate_exponent_classical` |
+
 ## Citation
 
 ```bibtex
