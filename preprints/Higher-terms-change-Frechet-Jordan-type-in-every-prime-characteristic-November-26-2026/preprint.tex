@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.3in}
+\setlength{\oddsidemargin}{0.1in}
+\setlength{\textheight}{9.2in}
+\setlength{\topmargin}{-0.55in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\title{Higher terms change Fr\'echet--Jordan type\\ in every prime characteristic}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\small
+\textbf{Abstract.}
+Let $F$ have prime characteristic $p$ and let $J$ be a single nilpotent Jordan block of side $p^3$. The formal Fr\'echet derivatives at $J$ of $z^{p^2}$ and $z^{p^2}+z^{p^2+p}$ have largest Jordan blocks of sizes $p+1$ and $p+2$, respectively. Both scalar derivatives vanish, and the divided differences have the same leading homogeneous term. Thus the leading-term invariant in Noferini's characteristic-zero theorem cannot extend unchanged to any prime characteristic. Lean checks the exact index identities on the matrix operators, including the passage to and from the truncated polynomial model.
+
+\textbf{From matrices to polynomials.}
+Put $P=p^2$, $N=pP$, $R=F[x,y]/(x^N,y^N)$, $D=x-y$, and $H_d=\sum_{i=0}^d x^iy^{d-i}$. Let $J$ be the subdiagonal shift. The map $x^iy^j\mapsto E_{i,N-1-j}$ identifies multiplication by $x,y$ with left and right multiplication by $J$, respectively (matrix indices start at zero). The coefficient of $t$ in $(J+tE)^{d+1}$ is $\sum_{i=0}^d J^i E J^{d-i}$; hence the two derivatives are modeled by multiplication by $A=H_{P-1}$ and $A+B$, $B=H_{P+p-1}$. The power of a multiplication operator vanishes exactly when the corresponding power of its multiplier vanishes (evaluate at $1$).
+
+\textbf{The first nonzero difference.}
+The identity $DH_d=x^{d+1}-y^{d+1}$ and Frobenius give $A=D^{P-1}$ and $D^N=0$ in $R$; thus $A^{p+1}=0$. But $A^p$ contains $y^{p(P-1)}$ with coefficient one, so $A^p\ne0$. In $(A+B)^{p+1}=(A^p+B^p)(A+B)$ the coefficient of $x^Py^{N-1}$ comes only from $A^pB$, by total degree. Its coefficient is $p+1=1$ in $F$: in $A^p$ the $x$-exponents $0,p,\ldots,P$ each give one partner in $B$. This monomial survives truncation, so $(A+B)^{p+1}\ne0$.
+
+\textbf{The next power vanishes.}
+In the polynomial ring $B=D^{p-1}H_p^p$. Consequently $S=A+B$ is divisible by $D^{p-1}$ and $S^{p+2}=(A^p+B^p)S^2$. The $A^p$ term is divisible by $D^{p(P-1)+2(p-1)}$, an exponent at least $N$. The $B^p$ term is divisible by $(D H_p)^P$: its explicit powers of $D$ total at least $(p-1)(p+2)\ge P$ and it contains $H_p^P$. Yet $(D H_p)^P=x^{P(p+1)}-y^{P(p+1)}=0$ in $R$. This gives exact indices, including $3$ versus $4$ for the $8\times8$ input in characteristic two.
+
+\textbf{Scope.}
+This is a counterexample to leading-term invariance, not a classification of modular Fr\'echet--Jordan forms. Noferini already observed that the formal root step fails in prime characteristic (after Lemma 4.8). The exact different indices show that failure of the intended conclusion, not only of the proof, can occur. See V. Noferini, \emph{Linear Algebra and its Applications} 747 (2026), 48--76, Theorem 4.9 and Section~5; arXiv:2512.08399v5.
+\end{document}
