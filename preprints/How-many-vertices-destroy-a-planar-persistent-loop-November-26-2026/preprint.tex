@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.35in}
+\setlength{\oddsidemargin}{0.06in}
+\setlength{\textheight}{9.35in}
+\setlength{\topmargin}{-0.55in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\title{How many vertices destroy a planar persistent loop?}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\small
+\textbf{Abstract.}
+For a straight-line embedded planar simplicial complex, a minimum homological vertex cut for a given $H_1$ class is half a shortest distance between differently labeled complementary regions in a radial incidence graph. A single class can be scored in $O(N\log N)$ time from the embedding, or linear time once an ambient triangulation is supplied. For a fixed simplexwise planar filtration, every finite $H_1$ bar can be scored in $O(N^{3/2})$ time with $O(N)$ live workspace. The core reductions are verified in Lean in the finite face-incidence model.
+
+\textbf{Problem.}
+A vertex deletion removes that vertex and all simplices containing it. It cuts a class if no representative of the original class survives in the resulting subcomplex. Let $K$ be a finite straight-line planar simplicial complex, together with an explicit $1$-cycle representing a class $\gamma$ over a field. Let $N$ be the number of simplices. The ambient triangulation below has $O(N)$ size. All running times count graph or geometric arithmetic operations, not coordinate bit complexity.
+
+\textbf{Complement labels.}
+Complete the embedded $1$-skeleton to a constrained triangulation of a disk and attach a formal exterior face. A cycle on the disk has a unique filling $2$-chain normalized to zero on the exterior. Across each oriented edge, its boundary coefficient is the difference of the two face values. Thus the filling is found by propagating the input coefficients through the connected ambient dual. On each initial void (a component of the complement of $K$) it takes one constant value. A homologous representative is obtained by adding the boundary of a chain supported on the filled triangles. Such a representative avoids all deleted edges precisely when its face values extend the original void labels while agreeing across every newly open dual edge. A conflict therefore occurs exactly when the newly opened dual paths join two differently labeled voids. A removed isolated vertex creates no merger. These are the planar face-chain statements underlying the Alexander-duality argument in Roos Hoefgeest--Slot, SoCG 2026, Section 4.3.
+
+\textbf{The radial reduction.}
+Contract dual adjacencies through initially missing edges. Between the resulting face or void nodes and the vertices of $K$, build a bipartite graph of incidence. At each vertex the dual edges that a deletion opens run through its cyclic list of incident sectors. The contracted list may repeat nodes, but is connected. Thus deleting a vertex has exactly the connectivity effect of adding the vertex's hub and all incident links. Unions of deletions give unions of these bundles. A shortest unlike-label path never repeats a hub and costs one deletion for each hub, or one half its ordinary edge count. Conversely, any deletion set causing a label conflict yields such a path using no more than its number of vertices. The proof also yields a witness set; a zero class gives no unequal-label pair and no cut.
+
+Use one multi-source breadth-first search seeded at all voids. Label each reached node by one nearest seed and keep its distance. The answer is the minimum of $d(u)+1+d(v)$ across edges on which the two owners have different labels, divided by two. Each candidate is a walk between differently labeled seeds. Conversely, a shortest such path must change owner label somewhere, and the distances at that crossing are no greater than the corresponding prefix and suffix lengths. This works with arbitrary ties. The graph, label propagation, contractions and search take linear time for a supplied ambient triangulation. A constrained triangulation can be constructed from the straight-line input in $O(N\log N)$ time (Chew, 1989).
+\newpage
+\textbf{Every finite bar, one static graph.}
+Fix a simplexwise filtration and use one ambient triangulation of the final embedded complex. Consider a triangle $\tau$ at a finite bar's death. Roos Hoefgeest--Slot, Proposition 1.4, identifies loss of the matched bar with a cut for $[\partial\tau]$ immediately before its death. At that time all edges of $\tau$ are present. Its open interior is a separate void with label $1$, and every other initial void has label $0$. Other voids consist of faces inserted strictly after $\tau$, ambient faces that are never inserted, or the exterior.
+
+Let $G$ be the static radial graph of the entire ambient triangulation, including the exterior and its hull incidences. Then
+\[
+  \mathrm{score}(\tau)=\frac12\min_{t\in\mathcal L(\tau)}\operatorname{dist}_G(\tau,t),
+\]
+where $\mathcal L(\tau)$ is the set of later or permanently unfilled faces, including the exterior. Before hitting its first such face, a radial path visits only $\tau$ and earlier filled faces. Every hub it visits is therefore a vertex present in the pre-death complex. Also, a free dual connection through a missing edge can start only at a later or permanently unfilled face: no such edge is on an earlier filled face or on $\tau$. This proves both directions of the static formula without reconstructing a new quotient for each bar. The bar is robust against all sets of at most $k$ vertex deletions exactly when its score exceeds $k$.
+
+\textbf{Offline complexity.}
+Use balanced planar separators on $G$. At each induced region of size $M$, run BFS from each of its $O(\sqrt M)$ separator vertices $s$. In descending insertion order, retain the least distance from $s$ to any strictly later target, seeded by the permanent targets in that region. For each query face $q$, update its answer with the sum of its distance to $s$ and that least distance. Each candidate is a legal walk in the static graph. A shortest path either meets a separator, where its length is attained, or is entirely in a child region. Recurse on the components after removing the separator. The per-region cost is $O(M^{3/2})$, and the balanced recursion sums to $O(N^{3/2})$. Processing one separator BFS at a time and traversing the recursion depth-first gives $O(N)$ live workspace, including the inherited order lists. Compare the related dynamic nearest-marked-vertex method of Eppstein, Goodrich and Mamano (2020), which stores separator distances; here only an offline scan is needed.
+
+\textbf{Scope and checks.}
+The input is a fixed embedded filtration and a fixed simplexwise ordering. Deleting vertices and then recomputing a Delaunay or alpha complex is a different problem. The result does not cover nonplanar Rips complexes or claim independence of tie refinements. Lean verifies the face-chain criterion, contracting dual connections, cyclic sector reduction, exact radial budget formulas and nearest-owner identity once finite incidence data are supplied. The geometric triangulation, the existing barcode matching theorem, and the separator implementation and complexity analysis are not formalized. The standalone tests compare both radial formulas with exhaustive vertex deletion, and the offline scan with independent BFS.
+
+\textbf{References.}
+P. Roos Hoefgeest and L. Slot, \emph{Robustness of Persistent Topological Features and Minimum Homological Cuts}, SoCG 2026, article 87 (arXiv:2602.23154).
+L. P. Chew, \emph{Constrained Delaunay triangulations}, Algorithmica 4 (1989), 97--108.
+D. Eppstein, M. T. Goodrich and N. Mamano, \emph{Reactive Proximity Data Structures for Graphs}, arXiv:1803.04555v2.
+R. J. Lipton and R. E. Tarjan, \emph{A Separator Theorem for Planar Graphs}, SIAM J. Appl. Math. 36 (1979), 177--189.
+\end{document}
