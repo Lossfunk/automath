@@ -38,7 +38,7 @@ For the same continued-fraction series Σ and exponent range, the normalized tai
 
 [Supplement PDF](rate-supplement.pdf) · [Sine proof](SinePowerSaving.lean) · [Continued-fraction proof](SigmaPowerSaving.lean)
 
-For either series, the absolute error in approximating the upper-tail probability by its leading term is bounded by a constant times u^(−1/t−β) for all sufficiently large u, where β = min{1/t, 1/2, (s−t)/(2t(t+1))}. At (s,t) = (3,2), the leading tail scales as u^(−1/2) and the absolute error is O(u^(−7/12)). This specifies the asymptotic exponent, not an optimal rate or a numerical threshold. The Gauss supplement gives the leading term only.
+For either series, the absolute error in approximating the upper-tail probability by its leading term is bounded by a constant times u^(−1/t−β) for all sufficiently large u, where β = min{1/t, 1/2, (s−t)/(2t(t+1))}. At (s,t) = (3,2), the leading tail scales as u^(−1/2) and the absolute error is O(u^(−7/12)). This specifies the asymptotic exponent, not an optimal rate or a numerical threshold. For a power-saving error bound under Gauss sampling, see the next supplement.
 
 | Result | Lean declaration |
 | --- | --- |
@@ -47,6 +47,12 @@ For either series, the absolute error in approximating the upper-tail probabilit
 | Normalized continued-fraction error | `FlintHills.sigma_real_tail_power_saving` |
 | Absolute continued-fraction error | `FlintHills.sigma_real_tail_absolute_error` |
 | Classical-parameter exponent β = 1/12 | `FlintHills.sine_rate_exponent_classical` |
+
+## Supplement: Power-saving error under Gauss sampling
+
+[Supplement PDF](gauss-rate-supplement.pdf) · [Gauss rate proof](GaussRateReal.lean)
+
+For the continued-fraction series under the normalized Gauss law, the tail has absolute error O(u^(−1/t−β)) with the same exponent β as above, now around the Gauss-weighted leading constant. In particular the error is O(u^(−7/12)) at (3,2). Native Lean verifies `FlintHills.gauss_real_tail_power_saving` and `FlintHills.gauss_real_tail_absolute_error`, with only the standard axioms. This does not assert the Gauss rate for the sine series or optimality of β.
 
 ## Citation
 

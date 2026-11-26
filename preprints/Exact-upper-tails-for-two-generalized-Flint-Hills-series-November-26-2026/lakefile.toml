@@ -1,6 +1,6 @@
 name = "FlintHillsTails"
 version = "0.1.0"
-defaultTargets = ["SineInterpretation", "SigmaInterpretation", "GaussTail", "SinePowerSaving", "SigmaPowerSaving"]
+defaultTargets = ["SineInterpretation", "SigmaInterpretation", "GaussTail", "SinePowerSaving", "SigmaPowerSaving", "GaussRateReal"]
 
 [[require]]
 name = "mathlib"
@@ -122,3 +122,21 @@ name = "SigmaRateUniform"
 
 [[lean_lib]]
 name = "SinePowerSaving"
+
+[[lean_lib]]
+name = "DensityRateIntervals"
+
+[[lean_lib]]
+name = "GaussRateAssemble"
+
+[[lean_lib]]
+name = "GaussRateFinite"
+
+[[lean_lib]]
+name = "GaussRateReal"
+
+[[lean_lib]]
+name = "GaussRateTransfer"
+
+[[lean_lib]]
+name = "GaussRateUniform"
