@@ -28,6 +28,12 @@ lake exe cache get
 lake build
 ```
 
+## Supplement: Gauss sampling and continuous densities
+
+[Supplement PDF](gauss-supplement.pdf) · [Gauss proof](GaussTail.lean) · [General density proof](DensitySigma.lean)
+
+For the same continued-fraction series Σ and exponent range, the normalized tail under a continuous nonnegative density on [0,1] is the sum of the rational pole constants weighted by the density at each pole. In particular this gives the exact leading tail under the normalized Gauss probability measure, not just the uniform measure. Lean verifies `FlintHills.density_sigma_infinite_real_tail`, `FlintHills.gaussMeasure_univ`, and `FlintHills.gauss_sigma_infinite_real_tail` with only the standard axioms.
+
 ## Citation
 
 ```bibtex

@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{A Gauss-measure tail for the continued-fraction Flint Hills series}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\noindent
+This supplements \emph{Exact upper tails for two generalized Flint Hills
+series}. We retain \(1<t<s\), and write
+\(\Sigma_{s,t}(x)=\sum_{k\ge0}q_{k+1}(x)^t/q_k(x)^s\), with \(q_k\)
+the denominators of the regular continued-fraction convergents.
+
+\paragraph{Density theorem.}
+Let \(g\) be a nonnegative continuous function on \([0,1]\), with
+\(d\mu_g=g(x)\,dx\) there. No normalization is needed. Then
+\[
+\lim_{u\to\infty}u^{1/t}\mu_g\{x:\Sigma_{s,t}(x)>u\}
+ =g(0)+g(1)+2\sum_{q\ge2}q^{-1-s/t}
+     \sum_{\substack{1\le a<q\\\gcd(a,q)=1}}g(a/q).
+\]
+In particular, the Gauss density \(g(x)=1/[(1+x)\log 2]\) has mass
+one. For Gauss sampling the two endpoint contributions sum to
+\(3/(2\log 2)\); each interior reduced fraction \(a/q\) contributes
+\(2q^{-1-s/t}/[(1+a/q)\log 2]\).
+
+\paragraph{Proof.}
+For the denominator-\(N\) prefix, use the same upper and lower
+rational-pole models as in the uniform proof. Each pole \(r=a/q\)
+has leading coefficient \(q^{-s-t}\) in both models. On a shrinking
+interval at that pole, continuity gives mass \(g(r)\) times its
+length, up to an error little-oh of the length. Thus the normalized
+prefix limit acquires a factor \(g(r)\) at each pole, with one side
+at the endpoints and two sides elsewhere. The remainder estimate
+is bounded by \(\sup_{[0,1]}g\) times the unweighted one. The same
+threshold split and passage to the limit apply. The constant
+converges absolutely by \(\varphi(q)\le q\) and \(s/t>1\).
+The Gauss normalization follows by integrating \(1/(1+x)\)
+from zero to one.
+
+\paragraph{Verification and scope.}
+In Lean 4.19.0 with Mathlib v4.19.0, \texttt{DensitySigma.lean} proves
+the general formula as a sum over reduced rationals, modeling
+\(g\) by a globally continuous extension;
+\texttt{GaussTail.lean} proves normalization and the exact Gauss
+tail for the actual real-valued \(\Sigma_{s,t}\). The axiom audits
+contain only Lean's standard axioms. This addresses the leading
+tail for Dan's continued-fraction observable under its natural
+Gauss sampling law, not the full distribution, an error rate, or
+convergence at \(x=1/\pi\).
+\href{https://arxiv.org/html/2609.12338v1#S9}{Dan, arXiv:2609.12338, Section 9}.
+\end{document}

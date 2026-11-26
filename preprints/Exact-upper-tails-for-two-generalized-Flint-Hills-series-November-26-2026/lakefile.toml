@@ -1,6 +1,6 @@
 name = "FlintHillsTails"
 version = "0.1.0"
-defaultTargets = ["SineInterpretation", "SigmaInterpretation"]
+defaultTargets = ["SineInterpretation", "SigmaInterpretation", "GaussTail"]
 
 [[require]]
 name = "mathlib"
@@ -54,4 +54,20 @@ name = "SigmaInfinite"
 
 [[lean_lib]]
 name = "SigmaInterpretation"
+
+
+[[lean_lib]]
+name = "DensityPoles"
+
+[[lean_lib]]
+name = "DensityFinite"
+
+[[lean_lib]]
+name = "DensityProxy"
+
+[[lean_lib]]
+name = "DensitySigma"
+
+[[lean_lib]]
+name = "GaussTail"
 
