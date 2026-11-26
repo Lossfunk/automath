@@ -1,0 +1,16 @@
+# Literature check | November 26, 2026
+
+## Claim and scope
+
+The exact rate-dependent optimum for Definition 1.1 of Amireddy et al. when locality is at most two and the blocklength n exceeds the message length k≥2; a finite common alphabet for the converse, sufficiently large finite fields for attainment. Alongside the optimum, one MDS code minimizes the worst-case number of completely determined message coordinates simultaneously at each survival size below k. Neither the underlying notion of unshardability, its order-of-magnitude rate dependence, nor the shared-anchor matrix is claimed as new.
+
+## Coverage and closest results
+
+Looked up the primary source in arXiv and ECCC, including its revision status, cited constructions, alternative local-local definition, and abstract results. Searched scholarly and general indexes by title, arXiv ID, author groups, theorem number, exact and sharp rate/locality-two tradeoffs, recovery pairs and pseudoforests, information locality, nongeneric MDS support constraints, partially decodable secure erasure codes, worst-case individual-symbol exposure, and group decodability. Looked for forward citations and discussion by exact title and ID. This preprint was only three days old on the search date; citation and text indexing are limited.
+
+- [Amireddy–Dodis–Goyal–Mook–Sudan–Wichs, *Unshardable Codes*, 2026](https://arxiv.org/html/2611.29925v1) ([ECCC](https://eccc.weizmann.ac.il/report/2026/338/)). Definition 1.1 is the model studied. Theorem 1.2 gives a locality-based bound without rate dependence for linear codes. Theorem 6.1 gives the exact locality-two value at n=2k without the MDS requirement. Proposition 6.6 and Theorem 6.7 use the shared-anchor layout and establish order-optimal high-rate unshardability, with the displayed guarantee (k−1)/(2c+2). The present paper proves the exact optimum (not just its asymptotic order), a matching bound for nonlinear codes, exact generic recovery at all proper survival sizes, and the all-rate MDS construction. The explicit small-field Proposition 6.6 and error-tolerant results address other requirements.
+- [Gopalan–Huang–Simitci–Yekhanin, *On the locality of codeword symbols*](https://arxiv.org/abs/1106.3625). Their locality/distance tradeoff and support-graph counting concern local repair and conventional erasure distance, rather than how many individual information symbols can simultaneously be determined by arbitrary incomplete surviving sets.
+- [Dau–Song–Yuen, *Secure erasure codes with partial decodability*](https://arxiv.org/pdf/1410.3214), properties P1–P3: MDS, thresholds for secrecy, and predetermined groups of accessible information under a different encoding model with random symbols. Does not optimize the survivor-size curve under two-symbol locality.
+- [Song–Dau–Yuen, *Erasure codes with symbol locality and group decodability for distributed storage*](https://arxiv.org/pdf/1502.00842), definition and distance bounds: bucketed code-symbol recovery and group decodability, rather than the exact global surviving-set guarantee above.
+
+No matching earlier formula or exact curve was found in these sources. That is a bounded search, not a priority guarantee. The main comparison is to Theorem 6.7's stated bound, not a claim that its generator fails to meet the new optimum.

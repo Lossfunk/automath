@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=0.95in,vmargin=0.83in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\spn}{\operatorname{span}}
+\title{The exact rate tradeoff for\\locality-two unshardable codes}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the optimum global unshardability of locality-two codes at every positive redundancy. The converse covers nonlinear codes over any common finite alphabet. A balanced shared-anchor MDS construction attains the bound over every sufficiently large field and simultaneously minimizes the worst-case number of determined message symbols at every survival size below the message length. At lengths $n=k+k/c$, the exact parameter is $1+\lceil(k-1)/(c+1)\rceil$, improving the stated high-rate MDS guarantee in Amireddy et al. The converse, construction, field bound and full survival curve are verified in Lean 4.
+\end{abstract}
+
+\section{Definitions and main result}
+Let $k\ge2$ and $n>k$. A code is a map $C:\Sigma^k\to\Sigma^n$ for a finite alphabet $|\Sigma|\ge2$. A surviving coordinate set $T$ determines message coordinate $i$ if any two messages whose codewords agree on $T$ agree at $i$. Let $d_C(T)$ count such coordinates. Locality two means that every $i$ has a fixed determining set of size at most two. A code has global unshardability at least $s$ if each $T$ satisfies $d_C(T)=k$ or $k-d_C(T)\ge s$. This is the noiseless notion in Definition~1.1 of Amireddy et al.~\cite{ADGMSW}. Locality already implies injectivity.
+
+Let $r=n-k$. The $r$ balanced positive sizes summing to $n$ have top-$a$ sum
+\[
+B(a)=a\lfloor n/r\rfloor+\min(a,n\bmod r),\qquad 0\le a\le r.
+\]
+For $1\le t<k$, let $a_t$ be the smallest $a$ with $B(a)\ge t$.
+\begin{theorem}
+For every locality-two code and every $1\le t<k$,
+\[
+\max_{|T|=t}d_C(T)\ge t-a_t.
+\]
+If a finite field $\F_q$ has $q>\binom nk+k\binom n{k-1}$, one linear locality-two MDS code attains equality simultaneously for all these $t$. In particular the largest possible global unshardability over such a field is $1+a_{k-1}$, and no code over any common finite alphabet can exceed this value.
+\end{theorem}
+
+If $n=k+k/c$ and $c$ divides $k$, then all balanced sizes equal $c+1$, so the exact value is $1+\lceil(k-1)/(c+1)\rceil$. For example, with $k=1024$ and $n=1088$, the optimum is $62$ over sufficiently large fields. Theorem~6.7 of~\cite{ADGMSW} gives $(k-1)/(2c+2)$ at these lengths, about $30.1$ in this example. That is a prior guarantee, not an upper bound or the performance limit of their construction. Proposition~6.6 gives a smaller-field explicit construction; the present result is not a replacement for that guarantee.
+
+\section{Converse without linearity}
+Choose a determining set of size one or two for each message coordinate. None is empty because $|\Sigma|\ge2$. Regard each chosen set as an indexed edge on the $n$ stored symbols, with loops for singletons and distinct labels for parallel edges. If $T$ is any vertex set and $e(T)$ counts edges entirely in $T$, then $e(T)\le|T|$. In fact, holding the remaining message coordinates fixed, the map from the message symbols of those edges to the stored symbols in $T$ must be injective. This gives $|\Sigma|^{e(T)}\le|\Sigma|^{|T|}$.
+
+In any connected component with $v$ vertices there are at least $v-1$ edges: start at one vertex and successively add a neighboring vertex, gaining an indexed edge at each step. The same procedure shows that a piece of any prescribed size $s$ from that component can be chosen to reveal at least $s-1$ edges. The full component has either $v-1$ or $v$ edges by the preceding capacity argument. Call the first type deficient and the second type full. The number of deficient components is exactly $n-k=r$, counting isolated vertices, since the sum of all deficits is $n-k$. Let $u$ be the total number of vertices in full components.
+
+Set $a=a_t$. If $u\ge t$, choose whole full components and at most one connected piece of another until there are $t$ vertices. At least $t-1\ge t-a$ edges survive. If $u<t$, take all of the full components. There are $a$ deficient components with total size at least $B(a)-u$. To see this, put $b=\lfloor n/r\rfloor$. If at least $a$ deficient components have size greater than $b$, choose $a$ of those; their total is at least $a(b+1)\ge B(a)$. Otherwise choose all of those components and pad to $a$; the unchosen deficient components have at most $(r-a)b$ vertices, so the chosen components together with the $u$ vertices have size at least $n-(r-a)b\ge B(a)$. Complete the set of $t$ vertices from these $a$ components, taking whole components and at most one connected piece. Each chosen deficient component costs at most one edge, so $e(T)\ge t-a$. Since every such edge determines its own distinct coordinate, this proves the lower bound.
+
+For $t=k-1$, cardinality implies no such surviving set determines the whole message. The bound on $d_C(T)$ therefore gives $s\le1+a_{k-1}$.
+
+\section{A single matching code}
+Partition the $k$ message coordinates into $r$ groups by taking each balanced component size minus one. For group $j$, choose an anchor $A_j\in\F_q^k$. The stored columns in this group are the hub $A_j$ and one leaf $A_j+e_i$ per assigned coordinate, where $e_i$ is the $i$th standard basis vector. The code encodes by pairing the message with these columns. A leaf and its hub determine that message coordinate by subtraction. At equal group sizes this is the shared-anchor family used in~\cite[Proposition 6.6 and Theorem 6.7]{ADGMSW}; the new ingredients are the exact analysis and the matching universal converse.
+
+For a survivor set $T$ with $t$ columns and $h$ active groups, designate one surviving representative per active group, preferring the hub. Subtract the representative from all other columns in its group. Let $W_T$ be the span of the resulting differences. There are $t-h$ differences, all independent, since the coordinate of each nonrepresentative leaf appears in only that leaf's difference with coefficient one. The span of the original surviving columns is $W_T$ plus the span of the $h$ surviving representatives.
+
+The basis vector $e_i$ belongs to $W_T$ exactly when its leaf and its hub both survive. If the leaf is absent, all differences have zero $i$th coordinate. If the hub is absent but the leaf survives, the sum over the group's message coordinates is zero for all differences, but is one for $e_i$. If both are present their difference is $e_i$.
+
+\paragraph{Choosing the anchors.}
+Make one constraint per $k$-set $T$, with base subspace $W_T$; and one per pair $(T,i)$ for $|T|=k-1$, with base $W_T+\F_q e_i$. In each constraint require the representative columns to increase the dimension of the base by $h$. This is feasible dimensionally, since the base dimension is at most $k-h$ in both cases. As anchor values are chosen sequentially, in every constraint with the current group active the anchor must avoid a translate of the current span, a proper subspace: at least this one further increase remains. A proper affine subspace of $\F_q^k$ has at most $q^{k-1}$ points. There are fewer than $q$ constraints, so their forbidden translates cannot cover $\F_q^k$. This proves existence by induction, with no polynomial-degree factor in the field bound.
+
+Every $k$ surviving columns now span $\F_q^k$, giving MDS. A message coordinate is determined by a surviving set if and only if its basis vector lies in the span of the surviving columns. For the nontrivial direction, a basis vector outside the span admits a separating linear functional that vanishes on the span; it is pairing with a message difference that witnesses nondetermination.
+
+For each $(k-1)$-set, if $e_i$ is outside $W_T$, the corresponding constraint forces the span with $e_i$ adjoined to have dimension $k$. The surviving columns alone have dimension at most $k-1$, so $e_i$ cannot be determined. Thus below size $k$ the only determined coordinates are paired leaves, first for size $k-1$ and then for smaller sets: if a required position is missing, enlarge to a $(k-1)$-set still avoiding that position, and use monotonicity of determination.
+
+\paragraph{Worst-case count.}
+Suppose $T$ has size $t<k$ and contains $j$ hubs. If $j\ge a_t$, at most $t-j\le t-a_t$ leaves survive, hence at most that many paired leaves. If $j<a_t$, those hubs cover at most the total leaf capacity of the $a_t-1$ largest groups. This is $B(a_t-1)-(a_t-1)\le t-a_t$, since $B(a_t-1)<t$. Equality of the worst-case count follows from the converse. At least $k$ survivors determine everything by MDS; for fewer survivors the determined count is monotone under enlarging the survivor set. Its largest value short of full recovery occurs at size $k-1$, proving the unshardability claim.
+
+\section{Scope and verification}
+The theorem covers exact recovery from authentic surviving symbols, not recovery with corrupted symbols or equal performance over small fields. The surviving-set criterion asks about individual coordinates that are fully determined, not how much joint information survives. This is different from information-locality/distance tradeoffs~\cite{GHSY}, partial-decodability and secrecy thresholds~\cite{DSY}, and bucketed group decodability~\cite{SDY}.
+
+We checked the proofs in Lean 4.19.0 with Mathlib 4.19.0. See \texttt{Final.lean} for the optimum and \texttt{Curve.lean} for the survival curve. The only axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. We found no matching exact rate-dependent formula in the literature checked. The original shared-anchor construction and order-of-magnitude rate dependence are due to Amireddy et al.
+
+\begin{thebibliography}{4}
+\bibitem{ADGMSW} P. Amireddy, Y. Dodis, R. Goyal, E. Mook, M. Sudan, and D. Wichs. Unshardable Codes. ECCC TR26-338, arXiv:2611.29925v1, November 23, 2026.
+\bibitem{GHSY} P. Gopalan, C. Huang, H. Simitci, and S. Yekhanin. On the locality of codeword symbols. \emph{IEEE Trans. Inf. Theory}, 58(11):6925--6934, 2012.
+\bibitem{DSY} S. H. Dau, W. Song, and C. Yuen. Secure erasure codes with partial decodability. arXiv:1410.3214, 2014.
+\bibitem{SDY} W. Song, S. H. Dau, and C. Yuen. Erasure codes with symbol locality and group decodability for distributed storage. arXiv:1502.00842v2, 2015.
+\end{thebibliography}
+\end{document}
