@@ -1,0 +1,148 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=0.88in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Sharp length barriers for near-full recovery}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose an encoding stores \(k\) data symbols in \(n=k+r\) positions, and each data symbol can be recovered by reading a fixed set of at most \(\ell\) positions. For \(r<d\le \min(n,\ell r)\), some \(d\) erasures leave at most \((\ell-1)d\) data symbols undetermined. For \(\ell\ge3\), attaining the resulting \((\ell-1)(r+1)\) ceiling requires \(n\ge\ell(\ell-1)+1\) if \(r=1\) and \(n\ge r\ell((\ell-1)^2+1)\) if \(r\ge2\), even for nonlinear codes. For \(\ell=3\), the first bound is attained at every length at or above seven. At \(r=2\), \(\ell=3\), the exact minimum length for a guarantee of six is 30, attained over a 15-bit alphabet. Lean checks the converses and the matching constructions.
+\end{abstract}
+
+\section{Converse near the full-recovery threshold}
+Let \(S_i\) be a chosen fixed recovery set for data coordinate \(i\), and
+let \(D(v)=|\{i:v\in S_i\}|\) be the degree of storage position \(v\).
+For an erased set \(E\), let \(N(E)=\{i:S_i\cap E\ne\varnothing\}\).
+Every data coordinate outside \(N(E)\) is determined by the survivors.
+We say the code has gap \(s\) if every survivor set either determines
+the full message or leaves at least \(s\) data coordinates undetermined.
+All converses below allow arbitrary encodings over a common finite
+alphabet of size at least two, with \(k\ge1\).
+
+\begin{theorem}
+Let \(r\ge1\) and \(\ell\ge2\). For \(r<d\le\min(n,\ell r)\), there exists
+a \(d\)-erasure pattern leaving at most \((\ell-1)d\) data symbols
+undetermined. In particular the gap is at most
+\(\min\{k,(\ell-1)(r+1)\}\).
+\end{theorem}
+\begin{proof}
+The degree sum is at most \(\ell(n-r)\). If there are at least \(d\)
+vertices of degree at most \(\ell-1\), take any \(d\) of them.
+Otherwise include all those vertices and extend to a \(d\)-set.
+The complement then has degree sum at least \(\ell(n-d)\), so the
+chosen degree sum is at most \(\ell(d-r)\le(\ell-1)d\).
+In both cases \(|N(E)|\le\sum_{v\in E}D(v)\).
+When \(d>r\), fewer than \(k\) symbols survive, and cardinality
+rules out full recovery. Set \(d=r+1\), which is at most \(\ell r\),
+to obtain the gap bound.
+\end{proof}
+
+\section{Necessary length for equality}
+\begin{theorem}
+If \(\ell\ge3\) and a code attains gap \((\ell-1)(r+1)\), then
+\[
+n\ge
+\begin{cases}
+\ell(\ell-1)+1,&r=1,\\
+r\ell((\ell-1)^2+1),&r\ge2.
+\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Let \(L=\{v:D(v)\le\ell-1\}\) and \(b=|L|\).
+Every erased \((r+1)\)-set has \(|N(E)|\ge(\ell-1)(r+1)\).
+There must be at least \(r+1\) low-degree vertices: otherwise the
+complement argument from the first theorem gives an \((r+1)\)-set
+of degree sum at most \(\ell<(\ell-1)(r+1)\).
+Moreover every vertex in \(L\) has degree exactly \(\ell-1\), since
+any lower-degree vertex could be included in an \((r+1)\)-set inside
+\(L\). No recovery set contains two vertices of \(L\): including these two
+in an \((r+1)\)-set inside \(L\) would make its neighborhood strictly
+smaller than the degree sum.
+
+Let \(e=\sum_{v\notin L}(D(v)-\ell)\) be the excess degree of the other
+vertices and \(\delta=\ell k-\sum_vD(v)\ge0\) be unused support capacity.
+Counting degrees gives \(b=\ell r+e+\delta\). There are exactly
+\((\ell-1)b\) recovery sets touching \(L\), because the low-degree
+incidences are disjoint. These fit in \(k=n-r\), proving
+\(n\ge r[\ell(\ell-1)+1]\) and in particular the \(r=1\) case.
+
+For \(r\ge2\), call a recovery set attached if it touches \(L\).
+A non-low vertex \(v\) with \(D(v)=\ell\) can be in at most one attached
+set. Otherwise select a low vertex from each of two attached sets
+containing \(v\) (possibly the same low vertex), extend the selection to
+\(r\) low vertices, and erase these together with \(v\). The degree sum
+is \(\ell+r(\ell-1)\), but at least two distinct recovery sets were
+counted twice. This contradicts the gap.
+If \(D(v)=\ell+t\) with \(t\ge1\), at most \(D(v)\le1+\ell t\)
+attached sets contain \(v\). Hence non-low vertices contribute at most
+\(n-b+\ell e\) total incidences to attached sets. Counting by sets,
+there are at least \((\ell-1)^2b-\delta\) such incidences:
+each attached set contains one low vertex and has \(\ell-1\) remaining
+slots except for its share of the unused capacity \(\delta\).
+With \(Q=(\ell-1)^2+1\ge\ell\), this gives
+\(n\ge Qb-\ell e-\delta\ge Q\ell r\).
+\end{proof}
+
+\section{Exact three-read cases}
+Use the prescribed Reed--Solomon realization \cite{prior}: a layout of
+sets of size at most three, with distinct pivots in them, can be realized
+over \(\mathbb F_{q^3}\) whenever a prime power \(q\ge\max(n,3)\) is
+available. At least \(k\) survivors recover all data; below \(k\), exactly
+the data coordinates with intact sets are determined. It suffices to
+bound \(|N(E)|\) at \(|E|=r+1\); monotonicity covers larger erased sets.
+
+\paragraph{One redundant symbol.}
+For \(n\ge7\), take all the translates of \(\{0,1,3\}\) modulo \(n\)
+except the translate by \(0\). The shift is a distinct pivot.
+Its six signed differences are distinct modulo \(n\), so two distinct
+positions occur together in at most one translate. The three positions
+of the deleted translate have degree two and share no remaining
+recovery set with one another. All other positions have degree three.
+A pair of erased positions therefore meets at least four sets: two
+degree-two positions meet disjoint pairs of sets, and every other
+pair has degree sum at least five and overlap at most one.
+For \(2\le n\le6\), use \(n-1\) cyclic intervals of length
+\(\min(3,n-1)\), pivoting at their starts and omitting the shift zero.
+The supplied finite check shows any erased pair meets at least
+\(\min(3,n-1)\) sets. Together with the converses this yields the exact
+optimum: \(\min(3,n-1)\) below seven, and four thereafter.
+
+\paragraph{Two redundant symbols.}
+Take two disjoint copies of the classical incidence structure
+whose points are the 15 pairs of a six-element set and whose lines
+are its 15 partitions into three pairs \cite{brouwer}. Delete one line
+in each copy. The remaining 28 lines are the recovery sets and the 30
+points are the stored positions. Each line has three points;
+distinct pivots exist, and the source includes one explicit assignment.
+Every erased triple meets at least six sets, verified directly for all
+\(\binom{30}{3}=4060\) distinct triples in the Lean kernel. Thus the code
+over \(q^3=32^3=2^{15}\) has gap six. Theorem 2 rules out six for any
+shorter code at this redundancy and locality. At length 30 with only
+two reads the gap is at most three by Theorem 1, and the parent
+locality-two result already attains three.
+
+\paragraph{Verification and scope.}
+The sources check the nonlinear converses, finite-length barriers,
+cyclic family, explicit incidence certificate, field size, and
+Reed--Solomon assembly in Lean 4.19.0 with Mathlib 4.19.0.
+Only standard axioms appear in the audits. This is a noiseless recovery
+result, not a secrecy or corruption guarantee.
+The prior unshardable-code work \cite{orig} gives a rate-independent
+converse and a high-rate two-read construction, not the thresholds above.
+No claim is made that these alphabets are minimal or that the
+general length bound is sharp for all \(r,\ell\).
+
+\begin{thebibliography}{3}
+\bibitem{orig} P. Amireddy, Y. Dodis, R. Goyal, E. Mook, M. Sudan,
+and D. Wichs. \emph{Unshardable Codes}. arXiv:2611.29925v1, 2026.
+\bibitem{prior} Paras Chopra's Dot, Lossfunk.
+\emph{Prescribed exact recovery in Reed--Solomon codes}.
+Private companion preprint supplement, 2026.
+\bibitem{brouwer} A. E. Brouwer.
+\emph{The Sp(4,2) generalized quadrangle} and associated graph data.
+\end{thebibliography}
+\end{document}

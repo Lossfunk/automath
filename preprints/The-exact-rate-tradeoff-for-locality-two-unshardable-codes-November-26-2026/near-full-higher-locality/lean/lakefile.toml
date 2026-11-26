@@ -1,0 +1,6 @@
+name = "SharpNearFullRecovery"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.19.0"
