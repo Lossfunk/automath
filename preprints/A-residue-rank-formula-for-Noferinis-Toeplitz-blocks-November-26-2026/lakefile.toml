@@ -1,0 +1,65 @@
+name = "ToeplitzResidues"
+version = "0.1.0"
+defaultTargets = ["QuotientPatterns"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "BasisBridge"
+
+[[lean_lib]]
+name = "CommonImage"
+
+[[lean_lib]]
+name = "Compression"
+
+[[lean_lib]]
+name = "FallingVandermonde"
+
+[[lean_lib]]
+name = "KernelRank"
+
+[[lean_lib]]
+name = "Moments"
+
+[[lean_lib]]
+name = "Multiplicity"
+
+[[lean_lib]]
+name = "NoferiniBlock"
+
+[[lean_lib]]
+name = "PackedMoments"
+
+[[lean_lib]]
+name = "PolynomialRows"
+
+[[lean_lib]]
+name = "QuotientPatterns"
+
+[[lean_lib]]
+name = "RankIdentity"
+
+[[lean_lib]]
+name = "ResidueRank"
+
+[[lean_lib]]
+name = "Residues"
+
+[[lean_lib]]
+name = "SmallRank"
+
+[[lean_lib]]
+name = "SpanRows"
+
+[[lean_lib]]
+name = "SparseKernel"
+
+[[lean_lib]]
+name = "ToeplitzKernel"
+
+[[lean_lib]]
+name = "TranslateSpan"

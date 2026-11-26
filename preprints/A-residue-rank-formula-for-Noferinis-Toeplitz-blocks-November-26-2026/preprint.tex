@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.35in}
+\setlength{\oddsidemargin}{0.075in}
+\setlength{\textheight}{9.1in}
+\setlength{\topmargin}{-0.45in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\title{A residue-rank formula for the Toeplitz blocks\protect\\in Noferini's Fr\'echet--Jordan problem}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+\begin{abstract}
+We reduce the exact rank of Noferini's rectangular Toeplitz blocks to residue counts and a matrix whose number of columns is the power of the symbol. After grouping residues, the auxiliary matrix has at most quadratically many rows in that power, independently of the block size and band parameter. The exact formula and compression lemmas are verified in Lean.
+\end{abstract}
+
+\section{Formula}
+Work over a field of characteristic zero. Put \(D=d+1\), \(H=1+z+\cdots+z^d\), and let \(\gamma_j=[z^j]H^\ell\), zero outside its support. We consider \(R\)-by-\(C\) blocks \(T_{ij}=\gamma_{j-i+c}\) with indices starting at zero, \(0\leq c\leq \ell d\), and \(R\leq c+C\). These include all blocks in Noferini's Definition 4.10 by his Proposition 4.11. For integer exponents set
+\[
+ s=c+C-R,\quad e=c+C,\quad U=\ell d+C,\qquad
+ S=[0,s)\cup[e,U),\quad
+ S_r=\{t\in S:t\equiv r\pmod D\}.
+\]
+Write \(a_r=|S_r|\). For each residue with \(a_r<\ell\), take the coefficient rows of \(X^j P_r(X)\) for \(0\leq j<\ell-a_r\), where \(P_r(X)=\prod_{t\in S_r}(X-t)\). Let \(B\) have those rows, with columns in degrees \(0,\ldots,\ell-1\).
+
+\textbf{Theorem.} One has
+\[
+ \nullity(T)=\sum_{r=0}^{D-1}\max(0,a_r-\ell)+\ell-\rank B.
+\]
+The rank drop relative to maximal rank is \(\nullity(T)-\max(0,C-R)\).
+
+\textbf{Example.} For \((m,n,d,\ell,k)=(10^9,10^9,1000,3,1000001500)\), the block is square of side \(999998500\). The formula gives local nullity \(498\) and \(\rank B=3\), hence rank \(999998002\). This uses residue counts and the shortcut on page~2, not the construction of a billion-row matrix.
+
+\textbf{Scope.} The formula quantifies each rank drop with a bounded-size auxiliary elimination at fixed \(\ell\). It does not give a parameter-only closed classification for all powers, or accelerate the separate enumeration of all blocks or powers in the full Jordan-form calculation.
+
+\newpage
+\section{Proof and compression}
+Reverse the input coefficient vector to form \(Q(z)=\sum_{j=0}^{C-1}u_jz^{C-1-j}\). The \(i\)th row of \(Tu\) is the coefficient of \(H^\ell Q\) at \(c+C-1-i\). Thus the kernel is linearly equivalent to the polynomials \(V=\sum_{t\in S}v_tz^t\) divisible by \(H^\ell\): the degree bound guarantees the quotient has degree below \(C\).
+
+Since \(H(z)(z-1)=z^D-1\), \(H\) is coprime to its derivative and to \(z\). The repeated divisibility condition is equivalent to \(H\mid z^j V^{(j)}\) for \(0\leq j<\ell\). This follows by the product rule and coprimality, or by root multiplicity after extending the field. Reducing exponents modulo \(D\) preserves divisibility by \(H\). The reduced polynomial has degree at most \(D-1\), so it is divisible by \(H\) exactly when all coefficients are equal. Therefore the residue groups must give a common vector of moments in the falling-factorial basis \(1,t,t(t-1),\ldots\).
+
+Each local moment map has rank \(\min(a_r,\ell)\) by the Vandermonde argument in this monic basis. The map from the space of matched moments to the common image is onto and has kernel the product of the local kernels. The dimension left to compute is the dimension of the intersection of the images. Its annihilator is the sum of the local annihilators. A functional represented by a polynomial of degree below \(\ell\) annihilates the local image exactly when it vanishes on \(S_r\), or equivalently is divisible by \(P_r\). Thus the sum of the annihilators is the span of the stated rows.
+
+For compression, cut the residues at the remainders of \(s,e,U\) modulo \(D\). There are at most four intervals. Within each, the quotient set \(\{q:Dq+r\in S\}\) is constant and given by ceiling divisions. Its local nullity contribution is the interval length times \(\max(0,a_r-\ell)\). If a deficient interval with local size \(a<\ell\) has at least \(a+1\) residues, the \(P_r\) there are distinct translates of the same degree-\(a\) polynomial. These translates span all polynomials of degree at most \(a\) by a Vandermonde argument on their translation parameters. The allowed monomial multiples then span all degrees below \(\ell\), giving \(\rank B=\ell\). Otherwise each deficient interval contributes at most \(\ell^2\) rows. This leaves at most \(4\ell^2\) rows and \(\ell\) columns. For fixed \(\ell\) the number of rational arithmetic operations per block is bounded; operand bit lengths are not constant.
+
+\section{Verification and context}
+The exact block rank formula is proved in \texttt{SmallRank.lean}. The file \texttt{QuotientPatterns.lean} proves the compression lemmas. The Python implementation is separate and was checked against exact elimination on 26,539 small blocks, including 925 with rank drop.
+
+Vanni Noferini, \emph{The Jordan canonical form of the Fr\'echet derivative of a matrix function and the bivariate Jordan problem}, arXiv:2512.08399v5, Problem 4.19, poses the rank-drop problem. Filip Jonsson Kling and Samuel Lundqvist, arXiv:2601.15978, Theorem 4.3, give a determinant formula for the square zero--one family (the first power). We do not claim that family, basic convolution, or the individual Vandermonde identities as new.
+\end{document}
