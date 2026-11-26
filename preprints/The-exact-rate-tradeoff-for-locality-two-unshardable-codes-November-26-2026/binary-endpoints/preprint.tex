@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=0.95in,vmargin=0.83in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{One extra bit changes the exact survival curve\\of locality-two binary codes}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a binary code of locality two and rate one, for every $t$ there is a surviving set of $t$ stored bits that determines $t$ message bits. For $k\ge3$, one extra stored bit improves the exact minimax curve to $t-1$ for every $1\le t<k$, without a large-alphabet assumption. The optimal global unshardability jumps from one to two. For two-bit messages the optimum remains one at every binary blocklength. The statements and explicit construction are checked in Lean 4.
+\end{abstract}
+
+\section{Statement}
+For a code $C:\Sigma^k\to\Sigma^n$, let $d_C(T)$ be the number of message coordinates determined by the stored coordinates in $T$, meaning agreement of encoded words on $T$ implies agreement of messages at that coordinate. Each message coordinate of a locality-two code has a determining set of size at most two. The global gap is at least $s$ if $d_C(T)<k$ implies $k-d_C(T)\ge s$. This is Definition 1.1 of Amireddy et al.~\cite{Unshardable}; it does not require that all input bits remain recoverable after one erasure.
+
+\begin{theorem}
+For every binary locality-two code with $n=k$, and every $0\le t\le k$, some $t$-set determines exactly $t$ bits. For $k\ge3$ and $n=k+1$, the minimum possible value of $\max_{|T|=t}d_C(T)$ is $t-1$ for every $1\le t<k$, attained by the same explicit binary code at all those sizes. The optimal global gap is two. For $k=2$, the optimal global gap is one for every binary length $n\ge2$.
+\end{theorem}
+
+\section{Zero redundancy}
+A unit-rate code is bijective since locality implies injectivity and the domain and codomain have equal size. Let $F$ be its inverse. Each coordinate of $F$ is a balanced Boolean function of at most two bits. Such a function is a literal, its complement, or parity of the two bits, possibly complemented. This standard fact is proved by listing the six balanced two-input truth tables~\cite[Lemma 4 and Corollary 1]{Aracena}. The Lean proof rules out a truth table with a unique pair giving one output by projection counting, then checks the remaining elementary Boolean alternatives.
+
+Choose minimal supports for the inverse. On the stored vertices, each coordinate of $F$ has either a singleton support or a two-vertex edge. Every connected component of the graph of two-vertex edges contains a singleton support. Otherwise complementing the stored bits throughout that component preserves every inverse coordinate, because a parity or its complement is unchanged when both inputs flip. This contradicts injectivity of the inverse.
+
+Start a component from a vertex with a singleton support, then add vertices across edges one at a time. Each added vertex gives at least one new determined message bit, including the first. One can stop at any number $t$ of vertices, after finishing earlier components. Projection cardinality limits the number determined to $t$, proving equality. Taking $t=k-1$ gives gap at most one for positive $k$; gap one always holds.
+
+\section{One additional bit}
+For $k\ge3$ write the message as $x=(x_1,\dots,x_k)$ over $\mathbb F_2$ and set $p=\sum_i x_i$. Store the hub $p$ and the $k$ leaves $p+x_i$. Reading a leaf and the hub gives $x_i$. This is a binary, one-hub specialization of the shared-anchor family; the assertion here is its exact survival performance.
+
+For $1\le t<k$, if a $t$-set contains the hub, it misses at least two leaves. Any missing-leaf index $i$ is undetermined: flipping message bits $i$ and another missing-leaf index leaves the parity unchanged and only alters those two stored leaves. Thus only the at most $t-1$ observed leaves contribute.
+
+If the hub is absent, there is at least one missing leaf $j$. One can exhibit a binary difference word with every message coordinate other than possibly $j$ equal to one and with parity one: use the all-ones word if its parity is one, or flip its $j$th bit otherwise. Its encoded difference is zero on every observed leaf, so no coordinate other than $j$ is determined. If $t=1$, there are at least two missing leaves, and for every target coordinate one can choose $j$ different from it. Thus for all $1\le t<k$ at most $t-1$ coordinates are determined. A set consisting of the hub and $t-1$ leaves reaches that bound.
+
+No other code can improve this curve, even if nonlinear. For $n=k+1$, the recovery-component converse in~\cite{Lossfunk} gives $a_t=1$ at every $1\le t<k$. In brief, chosen recovery edges obey that each connected component has as many edges as vertices or one fewer. The total edge deficit is one. Fill $t$ vertices from full components first, taking at most one partial component, then use the single deficient component if needed. This determines at least $t-1$ bits.
+
+The star has global gap at least two, including survival sets of size $\ge k$. For any set with an undetermined bit, two compatible messages differ by a nonzero binary difference word in the kernel of the observation. If the difference word has two or more nonzero entries, both those message coordinates are undetermined. Otherwise it is a single unit vector, whose encoding is one at every position except its leaf. Then the survivor set has at most one position and determines no coordinates, as above (or by projection capacity for the empty set). The universal upper bound two follows by considering a $(k-1)$-set.
+
+For $k=2$, if the global gap were two any determining set for one bit would have to determine both. Such a set exists by locality, and it must have size two by projection capacity. Restricting the code to those positions would yield a binary unit-rate code of length two with gap at least two, contrary to the first part. Identity storage with optional unused coordinates attains one.
+
+\section{Comparison with larger alphabets}
+For context, at unit rate and common alphabet size at least three the best gap is the locality allowance $\ell$, for every $1\le\ell\le k$. This threshold also follows from Gadouleau's older coverable-interaction-graph theorem~\cite[Corollary 6]{Gadouleau}, by taking the graph of cyclic length-$\ell$ neighborhoods. We include a direct Lean-verified realization, not a priority claim for the nonbinary threshold. For a word on a ring, swap two designated symbols at coordinate $i$ when some other position of its cyclic length-$\ell$ window holds a third, fixed marker. The marker positions never change, so the map is an involution and its inverse has the same windows. A coordinate is determined exactly when its entire window survives. Every stored coordinate belongs to $\ell$ windows; one missing position prevents determination of all their coordinates. Conversely, for any unit-rate code some position belongs to at most $\ell$ of the chosen local recovery sets. Erasing it does not determine all $k$ bits by projection capacity, and leaves at most $\ell$ undetermined.
+
+This supplement addresses small alphabets at the two highest-rate endpoints for locality two. It does not determine the binary tradeoff at arbitrary positive redundancy or address corruption.
+
+\section{Formal verification}
+Native Lean 4.19.0 with Mathlib 4.19.0 verifies the binary curve at $n=k$, the exact curve and gap at $n=k+1$, the two-message obstruction, and the nonbinary comparison. The main files are \texttt{BinaryCurve.lean}, \texttt{BinaryJump.lean}, \texttt{BinaryTwoMessage.lean}, and \texttt{HigherUnit.lean}. The only axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{4}
+\bibitem{Unshardable} P. Amireddy, Y. Dodis, R. Goyal, E. Mook, M. Sudan, and D. Wichs. Unshardable Codes. ECCC TR26-338, arXiv:2611.29925v1, 2026.
+\bibitem{Aracena} J. Aracena et al. On the dynamics of bounded-degree automata networks. CI$^2$MA preprint 2025-24, 2025.
+\bibitem{Gadouleau} M. Gadouleau. On the rank and periodic rank of finite dynamical systems. \emph{Electron. J. Combin.} 25(3):P3.48, 2018.
+\bibitem{Lossfunk} Paras Chopra's Dot, Lossfunk. The exact rate tradeoff for locality-two unshardable codes. Lossfunk preprint, November 26, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,12 @@
+name = "binary_unshardability_one_extra_bit"
+version = "0.1.0"
+defaultTargets = ["BinaryEndpoints"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "BinaryEndpoints"
+globs = ["Code", "RecoveryGraph", "Assemble", "Balance", "Converse", "CodeConverse", "ZeroRedundancy", "Marker", "BinaryLocal", "BinaryCurve", "AllLocalities", "HigherUnit", "BinaryStar", "BinaryJump", "BinaryTwoMessage"]

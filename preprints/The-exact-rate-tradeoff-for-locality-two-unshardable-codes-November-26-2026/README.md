@@ -6,6 +6,8 @@
 
 [Preprint PDF](preprint.pdf) · [Main Lean theorem](lean/Final.lean) · [Lean survival curve](lean/Curve.lean) · [Prior-art audit](NOVELTY.md)
 
+[Supplement: the exact binary tradeoff with zero or one extra bit](binary-endpoints/)
+
 ## Abstract
 
 If each of k message symbols is readable from a fixed pair of stored symbols, how many message symbols must become undetermined when an erasure pattern prevents full recovery? We give the exact answer for every length n>k. The converse applies to all equal-alphabet codes, including nonlinear ones. A single linear MDS code over each sufficiently large field attains the full optimal tradeoff at every survival size, not just the erasure pattern determining the unshardability threshold.
