@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.95in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\F}{\mathbb F}
+\title{A bounded-profile rank formula for geometric Toeplitz blocks\\in prime characteristic}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a rank formula for the homogeneous Toeplitz blocks of Noferini's Fr\'{e}chet--Jordan analysis over every field of prime characteristic. For the $\ell$-th power, let $B$ be any power of the characteristic with $B\geq\ell$. It suffices to analyze at most $8B^2$ residue profiles, each with at most $B$ distinct columns and $\ell$ rows, plus a compatibility subspace of $\F^\ell$. These bounds do not grow with the matrix dimensions or the degree of the geometric polynomial. The formula and both profile bounds are proved in Lean 4. This addresses the homogeneous block-rank part of the prime-characteristic direction, not the Jordan form of arbitrary Fr\'{e}chet derivatives.
+\end{abstract}
+
+\section{Statement}
+Let $\F$ be a field of prime characteristic $p$. Write $D=eP$, where $P=p^a$, $a\geq0$, $e\geq1$ and $p\nmid e$. For $\ell\geq1$, put $H_D(X)=1+X+\cdots+X^{D-1}$, $T_{ij}=[X^{j-i+c}]H_D^\ell$ for $0\leq i<R$, $0\leq j<C$, and use zero for coefficients out of range. Take $R\leq c+C$, and let $S$ be the nonnegative support positions below $N=\ell(D-1)+C$ outside the half-open interval $[c+C-R,c+C)$. For Noferini's blocks~\cite[Definition 4.10]{Noferini}, use $u_j=\min(m,j,m+n-j)$,
+\[
+R=u_{k-\ell(D-1)},\qquad C=u_k,\qquad c=\min(\ell(D-1),\max(0,k-n)).
+\]
+Here $m\leq n$ and $\ell(D-1)<k<m+n$.
+
+Fix a power $B=p^h\geq\ell$. For each $0\leq x<D$, define
+\begin{align*}
+ Q_x&=\{q\geq0:Dq+x\in S\}, &
+ E_x&=\{(\lfloor x/P\rfloor+e q)\bmod B:q\in Q_x\},\\
+ V_x&=\operatorname{span}\left\{\left(\binom z b\right)_{b=0}^{\ell-1}:z\in E_x\right\}.
+\end{align*}
+Binomial coefficients are read in $\F$. Group $x$ by the three comparisons
+$x<(c+C-R)\bmod D$, $x<(c+C)\bmod D$, and $x<N\bmod D$, along with the two residues
+\[
+(\lfloor x/P\rfloor\bmod B,\ (x\bmod P)\bmod B).
+\]
+For a nonempty group take any representative $x$ and write $w_x$ for its size. Let $i=x\bmod P$. For $g=(g_0,\ldots,g_{\ell-1})\in\F^\ell$, define $\widetilde g_j=0$ if $j<\ell(P-1)$ and $\widetilde g_j=g_{j-\ell(P-1)}$ if $\ell(P-1)\leq j<\ell P$. Define
+\[
+(A_i g)_b=\sum_{s=0}^{P-1}\binom{s}{i}(-1)^{s-i}\widetilde g_{bP+s}
+\quad(0\leq b<\ell),
+\]
+with zero summands for $s<i$. Let $K=\bigcap_x A_{x\bmod P}^{-1}(V_x)$, over the representatives.
+\begin{theorem}
+The rank is
+\[
+\rank_{\F} T=C-\left[\sum_x w_x\bigl(|Q_x|-\dim V_x\bigr)+\dim K\right].
+\]
+There are at most $8B^2$ representatives and each $E_x$ has at most $B$ elements. This includes the published homogeneous block dimensions above and does not require $\F$ to split $X^e-1$.
+\end{theorem}
+
+\section{Proof}
+Reverse the input coefficients to obtain $U$ of degree less than $C$. The original matrix equation, in this coefficient labeling, says that $W=H_D^\ell U$ has zero coefficients in $[c+C-R,c+C)$. Thus the null space is isomorphic to the polynomials $W$ supported in $S$ and divisible by $H_D^\ell$: the quotient has degree less than $C$ because $H_D^\ell$ is monic, and it is unique.
+
+Frobenius and $H_D(X)(X-1)=X^D-1$ give
+\[
+H_D^\ell=H_e^{\ell P}(X-1)^{\ell(P-1)}.
+\]
+The factors $H_e$ and $X-1$ are coprime because $H_e(1)=e\ne0$, and $H_e$ is squarefree since it divides the separable polynomial $X^e-1$. For a squarefree $f$, $f^j\mid W$ is equivalent to $f$ dividing all Hasse derivatives of $W$ of orders $0,\ldots,j-1$. One proof works directly over the base field: if $W=f^t V$, its $t$-th Hasse derivative modulo $f$ is $(f')^t V$, and the lower orders vanish modulo $f$. The derivative $f'$ is invertible modulo $f$, so induction gives the claimed equivalence.
+
+Multiplying the $j$-th Hasse derivative of $W$ by $X^j$ does not change divisibility by $H_e$. Reducing coefficients of that product by residues modulo $e$ reduces it modulo $X^e-1$, a multiple of $H_e$. A polynomial of degree at most $e-1$ is divisible by $H_e$ precisely when all its $e$ coefficients are equal. Consequently the quantities
+\[
+M_{r,j}=\sum_{t\in S,\ t\equiv r\pmod e}\binom t j W_t
+\]
+must agree over $r$ for $0\leq j<\ell P$. Their sum is $e$ times the common value and equals the $j$-th Hasse derivative at $1$, so the common value is zero for $j<\ell(P-1)$. The remaining common values are exactly the $\ell$ coordinates of $g$.
+
+Write $t=Pq'+i$ and $j=Pb+s$ with $i,s<P$. Lucas's theorem splits $\binom t j$ in $\F$ as $\binom{q'}{b}\binom{i}{s}$. For a fixed $r$ and $b$, the resulting Pascal system across $s$ is invertible: its forward action is translation by $1$ on polynomial coefficients of degree less than $P$, and its inverse is translation by $-1$. The equation in the simultaneous residue $t\equiv r\pmod e$, $t\equiv i\pmod P$ is therefore the local system with right-hand side $A_i g$. The simultaneous residue is uniquely $x$ modulo $D$. Its exponent $t=Dq+x$ has $q'=e q+\lfloor x/P\rfloor$. For $b<\ell\leq B$, Lucas makes the column depend only on $q'\bmod B$. This proves that the local image is $V_x$.
+
+Projection of the joint solution space to $g$ has image equal to the intersection of the local compatibility subspaces. It is onto that intersection because local variables are disjoint. The kernel of the projection is the product of the local kernels, with dimensions $|Q_x|-\dim V_x$. The projected $g$ is determined by $W$ (its highest common Hasse moments), so it contributes no spurious degrees of freedom. This proves the dimension formula before grouping.
+
+To group, first note for each endpoint $J$ of $S$ that $Dq+x<J$ is equivalent to $q<\lfloor J/D\rfloor$ or $q=\lfloor J/D\rfloor$ and $x<J\bmod D$. Thus the three comparisons determine $Q_x$. The high residue in the key determines $E_x$. If $P<B$, the low residue in the key is simply $i$ and determines $A_i$. Otherwise write $P=BJ_0$ with $J_0$ a power of $p$. All nonzero coefficients of $\widetilde g$ have $b=\ell-1$ and $P-\ell\leq s<P$, so $s=(J_0-1)B+s_0$ with $0\leq s_0<B$. Write $i=fB+i_0$. Lucas splits the inverse Pascal entry. If $i_0>s_0$ it vanishes. Otherwise the high factor is
+\[
+\binom{J_0-1}{f}(-1)^{J_0-1-f}=1
+\]
+in $\F$, by the identity $(X-1)^{J_0-1}=1+X+\cdots+X^{J_0-1}$. Here $(-1)^B=-1$, also in characteristic two. The entry depends only on $i_0$, which is the final residue in the key. All group members therefore give equal compatibility subspaces and equal local dimensions. Sum the latter with their multiplicities and retain the former once per group. The profile count follows from the three Boolean comparisons and two residues; the column count follows from reduction modulo $B$.
+
+\section{Reading the formula and scope}
+The support has two intervals. Between consecutive break residues, $Q_x$ is a union of two integer intervals; their lengths and endpoints come from division by $D$. To list $E_x$ one needs only the first $B$ indices of each such interval. To obtain group counts without iterating over $D$, split each interval of $x$ at full $P$-blocks: there are at most two partial blocks and one range of full blocks. Within a block the low residues are counted by division and remainder modulo $B$, and across full blocks the same calculation counts high residues. Each $A_i$ uses only the $\ell$ possibly nonzero coordinates of $\widetilde g$. One can compute $K$ by eliminating each local image and stacking its remaining equations on $g$. These are ways to implement the formula; the Lean theorem certifies the rank identity and the profile and column counts, not the run time of software or the cost of summing ranks over all $k$.
+
+The characteristic-zero formula is a separate result. At positive characteristic, higher terms of a matrix function can change Jordan data even with the same leading divided difference. This note concerns homogeneous powers only; it gives no general leading-term invariance claim.
+
+The closest ingredients in prior work are Hasse descriptions of repeated-root cyclic codes and their Pascal/matrix-product decompositions~\cite{Sobhani,Cao,Duangpan}. Indeed, reducing a divisible polynomial modulo $X^{eP B}-1$ gives a repeated-root cyclic code, and full-code decompositions provide comparable coordinates. The result here uses the two prescribed support intervals to compute an exact shortened-space dimension, with a bound independent of $D$ on the number and widths of the retained systems. The cited whole-code descriptions and derivative-twisted intersection results do not state this interval-specific rank formula. General finite-field Toeplitz rank results~\cite{Kaltofen} cover different questions. Modular tensor Jordan partitions include the linear-form case and have their own p-power periodicity~\cite{Glasby,GlasbyPeriod}; those results do not treat the powers of a general geometric form of degree $D-1$. No matching rank formula was found in the sources checked.
+
+\section{Formal verification}
+The primary theorem is \texttt{ModularToeplitz.compressed\_paper\_rank} in \texttt{FinalRank.lean}. The result identifies the rank of the exact rectangular matrix in Definition 4.10 and proves the profile and column bounds in the same statement. The native Lean 4.19.0 / Mathlib 4.19.0 audit uses only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{Noferini} V. Noferini. The Jordan canonical form of the Fr\'{e}chet derivative of a matrix function and the bivariate Jordan problem. arXiv:2512.08399v5, 2026. Definition 4.10, Problem 4.19 and Section 5.
+\bibitem{Sobhani} R. Sobhani. Matrix-product structure of repeated-root cyclic codes over finite fields. \emph{Finite Fields Appl.} 39:216--232, 2016.
+\bibitem{Cao} Y. Cao, Y. Cao and F.-W. Fu. Matrix-product structure of repeated-root constacyclic codes over finite fields. arXiv:1705.08819v2, 2017. Theorems 3.3--3.4.
+\bibitem{Duangpan} A. Duangpan, R. Boonklurb and P. Sutthimat. Computable derivative-twisted intersection dimensions of repeated-root cyclic codes via Lucas-refined truncation. \emph{Mathematics} 14(16):2866, 2026.
+\bibitem{Kaltofen} E. Kaltofen and A. Lobo. On rank properties of Toeplitz matrices over finite fields. ISSAC, 1996.
+\bibitem{Glasby} S. P. Glasby, C. E. Praeger and B. Xia. Decomposing modular tensor products: Jordan partitions, their parts and p-parts. \emph{Israel J. Math.} 209:215--233, 2015.
+\bibitem{GlasbyPeriod} S. P. Glasby, C. E. Praeger and B. Xia. Decomposing modular tensor products, and periodicity of Jordan partitions. \emph{J. Algebra} 450:570--587, 2016.
+\end{thebibliography}
+\end{document}

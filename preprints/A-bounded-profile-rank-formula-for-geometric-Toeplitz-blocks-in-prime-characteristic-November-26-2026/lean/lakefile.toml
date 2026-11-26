@@ -1,0 +1,12 @@
+name = "modular_toeplitz_rank"
+version = "0.1.0"
+defaultTargets = ["FinalRank"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "FinalRank"
+globs = ["Coupling", "Digits", "FinalRank", "GroupWeights", "HassePowers", "LocalCompression", "LocalSystems", "LucasSplit", "ModularKernel", "ModularMoments", "ModularPaperBlock", "ModularRank", "PascalJet", "Profiles", "Residues", "SparseKernel", "SupportPatterns", "ToeplitzKernel"]
