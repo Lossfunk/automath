@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Reproducible Answers Are Enough for the\ Streaming State Lower Bound}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the requirement of canonical physical states from the accompanying
+streaming lower bound. A deterministic one-pass algorithm with identical
+reported answers on all permutations of each input still incurs the same
+fixed-length state lower bound. The algorithm needs no merge operation.
+The transfer, including the median-only case, is verified in Lean.
+\end{abstract}
+\paragraph{Statement.}
+Let a deterministic one-pass algorithm on a finite alphabet use update
+function $\delta$ and initial state $s_0$. Its decoder may know the length.
+Suppose every two orderings of the same multiset give exactly the same output,
+at every length, but allow their physical states to differ. If the output
+approximates the linear queries of $Q$ to additive error
+$\varepsilon$ times the stream length, then for some $r$ there is an entrywise
+$\varepsilon$-approximant of $Q$ of rank at most $r$, and for every $n$
+at least $\binom{n+r-1}{n}$ distinct physical states are reachable at length $n$.
+If the only reported answer is an $\varepsilon$-accurate tie-aware median, the
+same statement holds for the prefix-query matrix at error $2\varepsilon$.
+
+\paragraph{Proof.}
+Write $F(x)$ for the reproducible output on histogram $x$. Represent it
+abstractly by its behavior under all continuations:
+$P(x)(z)=F(x+z)$. Equality of profiles persists after adding $w$, since
+$P(x+w)(z)=P(x)(w+z)$. Reading $P(x)(0)$ recovers the original output.
+At fixed length, choose a representative word for each histogram.
+If the representative words for $x,y$ reach the same state, appending
+the same representative word for $z$ gives the same state and the
+same total length. Determinism and reproducibility give
+$F(x+z)=F(y+z)$, so $P(x)=P(y)$. Thus distinct profiles at length $n$
+require distinct physical states. Apply the main preprint's canonical-rank
+theorem or its median version to $P$. The profile is only a proof device;
+the machine is never asked to compute or store it.
+
+\paragraph{Scope and prior work.}
+The continuation construction is the standard syntactic-congruence
+idea for outputs on words or monoids, not a new automaton-minimization
+method. Here it transfers the particular rank and median lower bound to
+algorithms with reproducible answers but noncanonical states. Applying the
+main paper's published prefix approximate-rank estimate gives
+$\Omega(\log^2 U\,\log n)$ bits for sufficiently long streams over $U$
+keys at fixed small rank error. We do not cover approximate agreement
+between different runs, randomized guarantees, value error in place of
+rank error, or a separate bounded-horizon algorithm.
+
+\paragraph{Verification.}
+The native Lean proof uses the real one-pass list fold and proves
+the equivalence of histogram equality with input permutation.
+Both output-bound theorems use only standard Lean axioms.
+The prior prefix matrix estimate remains a separately cited theorem.
+\end{document}

@@ -1,0 +1,3 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'CanonicalSketch.reproducible_rank_output_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CanonicalSketch.reproducible_median_output_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

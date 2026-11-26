@@ -6,6 +6,8 @@
 
 [Preprint PDF](preprint.pdf) · [Lean sources](lean/) · [Prior-art audit](novelty.md)
 
+[Supplement: identical answers suffice, even if internal states differ](output-reproducibility/)
+
 ## Abstract
 
 A deterministic sketch that always returns exactly the same internal state for a histogram, and supports a consistent merge, is subject to a general state-count lower bound. If it answers linear counting queries to additive error at most ε times the stream length, then for some integer r it reaches at least binomial(n+r−1,n) distinct states at every length n, and its query matrix admits an entrywise ε-approximation of rank at most r. The bound applies even when the state and decoder are nonlinear and the decoder knows the stream length for free.
