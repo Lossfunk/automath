@@ -1,0 +1,16 @@
+Verified on November 27, 2026.
+
+Toolchain: native Lean 4.19.0; mathlib v4.19.0.
+Run 1: full source build and exposed-edge theorem; successful.
+Run 2: independent clean build from the exact release source using verify.sh and a fresh output directory; successful.
+
+Final axiom audit:
+'StanleyGraph.exposed_counterexample17' depends on axioms: [propext, Classical.choice, Quot.sound]
+No admitted obligations or native-decide axioms. All certificate checks reduce in the Lean kernel.
+
+Independent Python audit (separate enumeration, no certificate data):
+17 elements; 972 ideals and 972 antichains
+Order eccentricities: [(4, 84), (5, 584), (6, 272), (7, 32)]
+Chain eccentricities: [(4, 108), (5, 864)]
+
+The proof uses only the order lower bound and chain upper bound.

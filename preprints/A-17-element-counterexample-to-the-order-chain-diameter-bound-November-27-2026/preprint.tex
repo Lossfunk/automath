@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.94in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathcal{C}}
+\renewcommand{\O}{\mathcal{O}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\wt}{\varphi}
+\title{A 17-element counterexample to the order--chain diameter bound}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 27, 2026}
+\begin{document}
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}
+\maketitle
+\begin{abstract}
+Goel exhibited a connected 21-element poset whose order-polytope graph has diameter seven and whose chain-polytope graph has diameter five, and asked whether this is a smallest connected example with a gap of at least two. Deleting four elements yields a connected 17-element counterexample. An alternating sum gives the order lower bound. A finite certificate through 17 landmark vertices gives the chain upper bound. The two bounds are formalized for the exposed edges of the respective polytopes. We do not establish the minimum possible size.
+\end{abstract}
+
+\section{Construction}
+The 21 elements of Goel's band $B_7$ are $a_i,b_i,c_i$ for $1\leq i\leq7$. Its strict comparabilities, omitting indices out of range, are
+\[
+a_i<b_i,b_{i+1},\qquad b_i<c_{i-1},c_i,\qquad
+a_i<c_{i-1},c_i,c_{i+1}.
+\]
+Let $P$ be the induced subposet obtained by deleting $a_3,a_7,c_4,c_7$. In particular, retain comparabilities inherited from the full band rather than recomputing them from a restricted list of covers.
+
+\begin{theorem}
+The poset $P$ is connected and has 17 elements. Its polytope graph diameters satisfy
+\[
+\diam \O(P)\geq 7,\qquad \diam \C(P)\leq 5.
+\]
+Consequently $B_7$ is not a smallest connected counterexample to
+$\diam \O(P)-\diam \C(P)\leq1$.
+\end{theorem}
+
+For connectedness, consecutive middle vertices $b_i,b_{i+1}$ share a remaining neighbor: $a_i$ or $c_i$. At least one remains for every $1\leq i<7$. Any remaining $a_i$ or $c_i$ is comparable to $b_i$.
+
+\section{Order lower bound}
+We use the convention in which order-polytope vertices correspond to down-sets. The other convention is related by $x\mapsto\mathbf1-x$. By the order-polytope edge criterion, adjacent ideals are nested, and the induced comparability graph on their difference is connected \cite[Theorem~4]{lee}. Suppose $I\subseteq J$ are adjacent, and a middle vertex $b_j$ is strictly between two middle vertices of $J\setminus I$ in column index. A comparability path in $J\setminus I$ between those vertices crosses the cut between columns $j-1$ and $j$. In every comparable pair crossing this cut, $b_j$ is between its endpoints in the partial order. This follows from the displayed comparabilities. As $J\setminus I$ is order-convex, $b_j\in J\setminus I$. Thus the middle indices changed by an edge constitute an interval (possibly empty).
+
+The potential $\wt(I)=\sum_{b_i\in I}(-1)^{i-1}$ changes by at most one in absolute value in any edge step, since an interval has alternating sum in $\{-1,0,1\}$. Take the ideals consisting of all remaining $a_i$, together with the odd-indexed $b_i$ in one case and the even-indexed $b_i$ in the other. They have potential $4$ and $-3$, so their distance is at least seven. This is Goel's potential method \cite[Section~4]{goel}; the cut condition persists under our deletion.
+
+\section{Chain upper bound}
+The chain-polytope vertices are indexed by antichains. Two distinct antichains determine an edge if their symmetric difference induces a connected comparability graph \cite[Theorem~4]{lee}. There are 972 antichains. The certificate enumerates them by a recursion: on adding a poset element $v$ to the set of available elements, retain all prior antichains and adjoin $v$ to precisely those containing no neighbor of $v$.
+
+For each of 17 landmark antichains $L$, the certificate provides a nonnegative integer $d_L(A)$ for every antichain $A$. The entry is zero only at $L$. Every nonzero entry gives a predecessor $A'$ on an actual edge, with $d_L(A')=d_L(A)-1$. For each used symmetric difference, connectedness is checked by growing a spanning tree from a designated root. Therefore $d_L(A)$ is an upper bound on the distance from $A$ to $L$. Finally, for each $A$ the checked union
+\[
+\bigcup_L\{B:d_L(B)\leq 5-d_L(A)\}
+\]
+contains every antichain $B$. For any two vertices, the witnessed landmark yields a walk of length at most five.
+
+The certificate is not an assertion that the output of a search program is correct. The checker proves that the enumeration is exhaustive, that all coordinates and predecessors used in its walks are valid, that the radius sets represented by the bit masks equal the specified sublevel sets, and that each union covers all 972 entries. The generator is separate from the checker. An independent direct breadth-first audit also computes graph diameters seven and five; the formal theorem uses only the two inequalities above.
+
+\section{Meaning of the formal statement}
+The Lean theorem \texttt{StanleyGraph.exposed\_counterexample17} uses the indicators of ideals and antichains as vertices. An edge is tested by existence of a real linear functional that ties precisely the two given vertices for its maximum. This is the exposed-edge formulation of the 1-skeleton of a finite polytope. Stanley identifies the indicator hulls with the order and chain polytopes \cite[Corollary~1.3, Theorem~2.2]{stanley}. Lean proves the requisite directions of the edge criteria: for ideals, midpoint identities exclude nonnested or disconnected pairs; for antichains, coordinate and pair scores explicitly expose the certified edges. Thus the order lower bound and chain upper bound have the correct direction even without assuming an unverified graph surrogate.
+
+This answers the particular smallest-$B_7$ question following Goel's Theorem~1.3. It does not determine the smallest feasible poset, settle the reverse-sign size question, or improve the asymptotic ratio of the two diameters.
+
+\begin{thebibliography}{3}
+\bibitem{goel} D. Goel, \emph{The Lee (2026) conjecture on the diameters of order and chain polytopes fails in both directions, and other miscellanea}, Hexagon 2611.00525v2, November 2026.
+\bibitem{lee} J. Lee, \emph{A refinement of the edge theorem for order and chain polytopes}, arXiv:2610.07413v1, October 2026.
+\bibitem{stanley} R. P. Stanley, \emph{Two poset polytopes}, Discrete Comput. Geom. 1 (1986), 9--23.
+\end{thebibliography}
+\end{document}
