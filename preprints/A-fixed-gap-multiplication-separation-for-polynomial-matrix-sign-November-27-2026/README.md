@@ -4,6 +4,8 @@
 **Date:** 27 November 2026  
 **Preprint:** [PDF](Matrix-Sign-Separation.pdf) · [LaTeX source](preprint.tex)
 
+The [Lean-verified degree-sixteen supplement](supplement/README.md) improves the asymptotic exact-arithmetic cubic overhead witnessed here from 26.8% to 47.7%.
+
 ## Abstract
 
 We give an explicit partial answer to [Simons workshop Problem 6.5](https://arxiv.org/html/2602.05394v3#S6.SS3). At a fixed spectral gap, a known Padé polynomial implemented in five multiplications per stage attains a bound with exponent 9 per stage. A new three-point argument limits the exponent of any odd-cubic composition to 2 per stage, even with arbitrary real coefficients. In the workshop's cost model, the cubics thus need at least about 1.268 times the witness's multiplication budget to match its certified error, up to a gap-dependent additive constant.

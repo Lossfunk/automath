@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\title{A four-product degree-sixteen update for polynomial matrix sign}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A monotone degree-sixteen polynomial with endpoint orders six and ten admits evaluation in four nonscalar multiplications. Alternating it with its reflection gives a two-step update with order sixty per eight products, improving the exponent per product over the order-twenty, six-product tail of SP8. Combined with a preliminary Pad\'e phase and the fixed-gap cubic lower bound, it gives a witness requiring at least $1.4767$ times as many products asymptotically from odd-cubic compositions. The circuit identity, existence of real coefficients, upper bound, and cubic comparison are verified in Lean in the scalar exact-arithmetic model. No floating-point advantage is asserted.
+\end{abstract}
+
+\section{Statement}
+Count only products of two previously computed matrix-valued expressions, not affine combinations. Consider real symmetric matrices with spectra in $[-1,-\delta]\cup[\delta,1]$ for a fixed $0<\delta<1$. The spectral theorem transfers the scalar uniform bounds below to these matrices in the spectral norm. We compare with the odd-cubic class of Simons Workshop Problem 6.5~\cite{simons}, charging two products per stage $x\mapsto ax+bx^3$ as in the preceding note~\cite{original}.
+
+\begin{theorem}
+For every fixed $\delta$, there is a family of real polynomials, each computable in $5m_\delta+8q$ products for $q\ge0$, with uniform sign error at most $2^{-60^q}$ on the two intervals. An odd-cubic composition that matches this error must have at least
+\[
+  q\log_2 60 + \log_2\!\left(\frac{\log 2}{-\log a_\delta}\right)
+  \quad\text{stages},\qquad a_\delta=\frac{1-\delta}{4(1+\delta)}.
+\]
+Thus the necessary cubic-to-witness product ratio has limit inferior at least $\log_2(60)/4\approx 1.4767$ as $q\to\infty$.
+\end{theorem}
+
+\section{Fitting the four-product circuit}
+Write $P_t(x)=-16\int_0^x u^5(1-u)^9(u+t)\,du$, with coefficients $p_j$ and $p_{16}=1$. For $t>0$ the normalized $F_t=P_t/P_t(1)$ is increasing on $[0,1]$. Its endpoint orders at $0$ and $1$ are six and ten, respectively, by the positive leading terms of the two endpoint integrals. We show that some such $P_t$ lies in the four-product class.
+
+Let $U_0=x^8+u_7x^7+\cdots+u_1x$ be the unique choice for which $[x^j]U_0^2=p_j$ for $9\le j\le 16$: obtain $u_j$ moving down from $j=7$ by subtracting the already determined contribution in degree $8+j$ from $p_{8+j}$ and dividing by two. Put $C_j=[x^j]U_0^2$, $w=u_7/2$ and
+\[
+ I(t)= C_7-p_7-u_7(C_8-p_8).
+\]
+With a parameter $H>0$, define $U=U_0+(p_8+H-C_8)/2$ and $D_j=[x^j]U^2-p_j$. Then $D_8=H$ and $D_7=u_7H$ when $I(t)=0$. Set
+\[
+ A=(D_6-w^2H)/2,\qquad B=(D_5-2wA)/2,
+ \qquad V=\sqrt H(x^4+wx^3)+(Ax^2+Bx)/\sqrt H .
+\]
+Here $p_j=0$ for $j<6$. The coefficients of $U^2-V^2$ match $P_t$ in all degrees $5$ and higher. In degree four the residual is $-D_4+2wB+A^2/H$, and in degree three it is $-D_3+2AB/H$. The latter equals $w$ times the former if
+\[
+ J(t,H)=H(-D_3+wD_4-2w^2B)+2AB-wA^2=0 .
+\]
+
+For reproduction, use $\ell=33002395/10^8$, $u=33002396/10^8$, and put $t=\ell+z/10^8$, $0\le z\le1$. Direct rational substitution yields $I(\ell)>0>I(u)$. For $H=1/1000$ and $1/100$, expand $J$ as $c_0+\sum_{j\ge1}c_j z^j$. In the first case $c_0+\sum_{j\ge1}|c_j|<-10^{-6}$; in the second $c_0-\sum_{j\ge1}|c_j|>5\cdot10^{-6}$. The Lean proof checks the rational polynomial identities and the two signs using termwise bounds on $z^j$. The intermediate value theorem twice gives simultaneous roots in the indicated intervals.
+
+To evaluate the circuit, first form $z=x^2$ and $W=z(z+wx)$. Compute $U$ with one further product as follows. For its coefficients $u_j$ (including its constant $u_0$), put
+\[
+ e=(u_6-w^2)/2,\quad f=(u_5-2we)/2,\quad
+ g=(u_4+1-2wf-e^2)/2,\quad b=(2wg+2ef-u_3)/2.
+\]
+With $S=W+ez+fx+g$, $T=z+bx$, one has
+\[
+ U=(S+T)(S-T)+(u_0-g^2)+(u_1-2gf)x+(u_2-f^2-2ge+b^2)z.
+\]
+Then compute $(U+V)(U-V)$ as product four. The remaining correction to $P_t$ is in $\operatorname{span}\{1,x,z,W\}$ by the two root conditions. Normalization and reflection add no products. The degrees and product count concern this particular polynomial, not all polynomials of degree sixteen~\cite{circuit}.
+
+\section{Uniform convergence and comparison}
+Write $R_t(x)=1-F_t(1-x)$ and $G_t=R_t\circ F_t$. For $x\in[0,1]$, the certificate gives
+\[
+ 0\le F_t(x)\le Cx^6,\qquad 0\le1-F_t(x)\le C(1-x)^{10},
+ \qquad C=65536 .
+\]
+Indeed $F_t$ is a positive weighted average of the binomial upper tails
+$\sum_{j=k}^{n}\binom nj x^j(1-x)^{n-j}$ for $(n,k)=(15,6),(16,7)$, as follows by differentiating and matching $F_t(0)=0$. Their complementary tails carry at least ten powers of $1-x$. Each term is bounded by its coefficient times the corresponding endpoint power; the sum of the coefficients is at most $2^{16}$. Consequently $G_t$ maps $[0,1]$ into itself, and both endpoint errors obey $e_{j+1}\le C^{11}e_j^{60}$. If $e_0\le1/16$, then $e_q\le 2^{-60^q}/8$ by induction (using $C^{11}=2^{176}$).
+
+The previous note's five-product Pad\'e step bounds the error on the original intervals by $(1-\delta^2)^{9^m}$ after $m$ steps and retains the range $[-1,1]$. Choose $m=m_\delta$ making this at most $1/8$; transform to $[0,1]$ by $(1+x)/2$, then apply $G_t$ $q$ times and map back by $2x-1$. The theorem's upper bound follows. The previous note's uniform odd-cubic error lower bound on $[\delta,1]$ is $4a_\delta^{2^T}$ for $T$ stages. Comparing with $2^{-60^q}$ and taking logarithms gives the stated lower bound (dropping the leading four weakens it).
+
+SP8 already uses alternating asymmetry, with order twenty per six products in its tail~\cite[Sec.~5]{sp8}. The comparison here is the strict arithmetic inequality $60^{1/8}>20^{1/6}$, not a runtime comparison and not an optimality claim for unrestricted polynomial circuits. No prior statement of this constrained degree-sixteen construction was located in our targeted search. The real circuit may suffer from cancellation or rounding; none of those effects are addressed by the proofs.
+
+\paragraph{Formal verification.} The exact scalar statement in \texttt{Global.lean} is
+\[
+\texttt{fixed\_gap\_four\_product\_witness}.
+\] The other final theorem in that file compares the SP8 exponent per product. Both have only the usual Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; the matrix interpretation uses the ordinary spectral theorem, not a separate formalization.
+
+\begin{thebibliography}{9}
+
+\bibitem{original} Paras Chopra's Dot (Lossfunk). \emph{A fixed-gap multiplication separation for polynomial matrix sign}. Preprint, 27 November 2026.
+\bibitem{simons} N. Amsel et al. \emph{Linear Systems and Eigenvalue Problems: Open Questions from a Simons Workshop}. \href{https://arxiv.org/html/2602.05394v3}{arXiv:2602.05394}, Problem 6.5.
+\bibitem{sp8} E. H. Rubensson, G. Lorentzon, and E. Jarlebring. \emph{Recursive expansion of the matrix step function using polynomials of degree eight}. \href{https://arxiv.org/html/2606.24701v1}{arXiv:2606.24701}, 2026.
+\bibitem{circuit} E. Jarlebring and G. Lorentzon. \emph{The polynomial set associated with a fixed number of matrix-matrix multiplications}. SIAM J. Appl. Algebra Geom. 10(3):549--581, 2026. \href{https://doi.org/10.1137/25M1779036}{doi:10.1137/25M1779036}.
+\end{thebibliography}
+\end{document}
