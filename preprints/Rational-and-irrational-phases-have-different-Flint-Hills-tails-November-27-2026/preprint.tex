@@ -1,0 +1,71 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.90in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Rational and irrational phases have different Flint Hills tails}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 27, 2026}
+\begin{document}
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}
+\maketitle
+
+\begin{abstract}
+A fixed phase shift changes the exact upper-tail coefficient of a generalized Flint Hills series sampled at a uniform parameter. When $1<t<s$, all irrational phases have coefficient $(2/\pi)\zeta(s/t)$. Every rational phase has a strictly smaller coefficient, given by a limit of explicit sums over groups of coincident poles. The exact asymptotic and the strict distinction are verified in Lean.
+\end{abstract}
+
+\section{Statement}
+Let $X$ be uniform on $[0,1]$, let $1<t<s$, and consider
+\[
+ F_{\beta}(X)=\sum_{n\geq 1} n^{-s}\,|\sin(\pi(nX-\beta))|^{-t},
+ \qquad \beta\in\mathbb R.
+\]
+Work modulo 1 in $X$ and $\beta$. At the countably many pole centers one may assign the summands arbitrary nonnegative values without changing the distribution. Put $p=1/t$. For $N\ge1$, let $P_N(\beta)$ be the union of all pole centers on the circle from harmonics $1\le n\le N$. Define
+\[
+ C_N(\beta)=\frac{2}{\pi}\sum_{r\in P_N(\beta)}
+ \left(\sum_{\substack{1\le n\le N\\nr-\beta\in\mathbb Z}} n^{-s-t}\right)^p .
+\]
+\begin{theorem}
+The sum is finite almost surely. The coefficients $C_N(\beta)$ increase to a finite positive $C(\beta)$, and
+\[
+ \lim_{u\to\infty}u^p\Pr\{F_\beta(X)>u\}=C(\beta).
+\]
+If $\beta$ is irrational then $C(\beta)=(2/\pi)\zeta(s/t)$. If $\beta$ is rational then $C(\beta)<(2/\pi)\zeta(s/t)$.
+\end{theorem}
+
+At $s=3,t=2$, the irrational coefficient is about $1.66309$. The previously proved zero-phase formula gives about $1.26242$. Thus even an arbitrarily small fixed irrational phase raises the leading coefficient by about $31.7\%$, not the tail exponent. These are numerical evaluations of the fixed-phase formulas; the assertion is not a uniform estimate as $\beta$ varies with $u$.
+
+\section{Pole calculation and transfer}
+For the prefix $F_{\beta,N}$, near a pole center $r$ its local coefficient is
+\[
+ \lim_{x\to r}|x-r|^t F_{\beta,N}(x)
+   =\pi^{-t}\sum_{\substack{1\le n\le N\\nr-\beta\in\mathbb Z}}n^{-s-t}.
+\]
+This follows from the derivative of sine at its zeros; all other terms are locally bounded. Choose small, disjoint neighborhoods of the finitely many centers. Away from the neighborhoods the prefix is bounded. Inside a neighborhood, bounding the local coefficient just above and below its limit squeezes the exceedance width after multiplying by $u^{1/t}$. Summing the two sides of every pole gives $C_N(\beta)$. If an interval rather than a circle is used, the copies of the pole at 0 and 1 each contribute a single side.
+
+For any normalized phase $0\leq\beta<1$, the one-term exceedance event is contained in at most $n+2$ short intervals around the candidates $(j+\beta)/n$. Using $|\sin(\pi y)|\geq 2\operatorname{dist}(y,\mathbb Z)$ gives a uniform bound $3n^{-s/t} u^{-p}$ on its measure. For the positive remainder $R_N=F_\beta-F_{\beta,N}$, clip each term at $u$. On $\{R_N>u\}$ the sum of the clipped terms is at least $u$. Integrating the individual tails gives
+\[
+ u^p\Pr(R_N>u)\leq \frac{3}{1-p}\sum_{n>N}n^{-s/t}.
+\]
+This holds without independence between harmonics. In particular the whole sum is finite almost surely, and the normalized prefix constants are bounded. For $0<\eta<1$, squeeze the full tail between the tail of the prefix at $u$ and the sum of its tail at $(1-\eta)u$ and the remainder's tail at $\eta u$. Take the limits $u\to\infty$, $N\to\infty$, then $\eta\downarrow0$. The first harmonic alone gives $C(\beta)\geq2/\pi$.
+
+\section{Why arithmetic of the phase matters}
+If one pole belongs to distinct harmonics $n,m$, then $(n-m)r\in\mathbb Z$, forcing $r$ and hence $\beta$ rational. Thus at an irrational phase all groups have one term. Harmonic $n$ has $n$ poles; its total contribution is $(2/\pi)n^{-s/t}$. Summing gives the irrational coefficient.
+
+Suppose now that $\beta=A/B$ in lowest terms. At $r=\beta\bmod1$, harmonics $1$ and $1+B$ have a common pole. For $0<p<1$ and $a,b>0$,
+\[
+ (a+b)^p<a^p+b^p.
+\]
+Moreover, merging other terms at that pole loses at least as much as merging this chosen pair by itself, by subadditivity of the power. Other groups never increase the coefficient relative to separating their members. Hence at every $N\ge B+1$ the finite prefix loses a fixed positive amount relative to the isolated sum. Taking the limit proves the strict inequality, including the integer phases.
+
+The formal theorem \texttt{FlintHills.phase\_real\_tail\_dichotomy} includes almost-sure finiteness, positivity, the exact limit, and the two directions of the rational/irrational dichotomy. It encodes the general coefficient by the increasing finite sums, and uses the positive series for the zeta value. The numerical zero-phase value uses the earlier totient-series result and the classical totient Dirichlet series identity.
+
+\paragraph{Scope.}
+Dan's tail question concerns the unshifted continued-fraction series \cite{dan}. Here we study the sine series under an arbitrary fixed phase, not convergence at the single input $X=1/\pi$, a phase moving with threshold, or exponents $t\leq1$. The earlier related results address pointwise convergence, normalized growing sums, or inhomogeneous reciprocal sums rather than this fixed-series tail \cite{rivoal,bfh,bhv}.
+
+\begin{thebibliography}{4}
+\bibitem{dan} Y. Dan, \emph{Critical convergence and Hausdorff measures for generalized Flint Hills series}, arXiv:2609.12338, 2026, Section 9.
+\bibitem{rivoal} T. Rivoal, \emph{On the convergence of Diophantine Dirichlet series}, Proc. Edinb. Math. Soc. 55 (2012), 513--541.
+\bibitem{bfh} B. Borda, L. Fr\"uhwirth and M. Hauke, \emph{Limit laws for cotangent and Diophantine sums}, arXiv:2308.12085.
+\bibitem{bhv} V. Beresnevich, A. Haynes and S. Velani, \emph{Sums of reciprocals of fractional parts and multiplicative Diophantine approximation}, arXiv:1511.06862.
+\end{thebibliography}
+\end{document}

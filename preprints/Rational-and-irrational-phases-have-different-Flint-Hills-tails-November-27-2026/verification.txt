@@ -1,0 +1,17 @@
+Verified November 27, 2026, using native Lean 4.19.0 and mathlib v4.19.0.
+The exact phase probability theorem compiled both during development and in an
+independent clean build of every source dependency using verify.sh.
+
+'FlintHills.phase_real_tail_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The Lean sources have no admitted obligations or native_decide calls.
+The finite coefficient/phase arithmetic and numerical example were audited
+independently by enumeration and positive-series calculation.
+
+At s=3, t=2: C0=1.26241864, C1/2=1.50935570, Cirr=1.66308980
+Ratio Cirr/C0=1.31738375
+phase 0: 19024 poles through n=250, finite constant 1.21215790
+phase 1/2: 25415 poles through n=250, finite constant 1.44387331
+
+The fixed-phase theorem is verified here. Rational Hurwitz zeta reductions,
+the moving-phase crossover, and the regime t≤1 are not claims of this package.
