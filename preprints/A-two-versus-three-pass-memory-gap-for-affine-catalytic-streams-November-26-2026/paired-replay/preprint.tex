@@ -1,0 +1,142 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\title{A smaller two-pass exact frequency-moment algorithm}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An even-length stream of \(m\) events over \(n=2h\) symbols has an
+exact, deterministic two-pass second-moment algorithm with
+\(hm/2\) catalytic field registers and one clean accumulator.
+When \(m\) is a power of two, each event visits logarithmically many
+cells. Every scratch initial state is allowed and restored.
+For \(m=65{,}536\), \(n=1{,}024\), this uses \(16{,}777{,}216\)
+registers versus \(67{,}107{,}840\) in the known full-tree construction
+and \(16{,}760{,}832\) in the affine lower bound. A centered
+construction is exactly optimal at \(n=1{,}089\).
+\end{abstract}
+
+\section{Paired-time replay}
+Catalytic memory may start with any contents; the algorithm must return
+every cell to its original value. In the affine model used here each
+event may apply an additive tape translation and add an affine
+observation to a clean scalar accumulator. Coefficients may depend on
+the pass, position and current symbol, but not on the tape or the
+accumulator. Both passes have the same chronological order.
+
+\begin{theorem}
+Let \(m=2p\), \(n=2h\), and suppose the field \(F\) has odd characteristic
+and contains \(\iota\) with \(\iota^2=-1\). There is a same-order
+two-pass affine algorithm for \(F_2=\sum_a f_a^2\) using \(hp\)
+catalytic \(F\)-registers. If \(p\) is a power of two, the sparse
+implementation visits at most \(3(1+\log_2 p)\) register positions
+per event per pass, counting repeated visits separately. Over a prime
+field of order greater than \(m^2\) the canonical result is the integer
+\(F_2\).
+\end{theorem}
+\begin{proof}
+Pair the symbols and allocate one bank of \(p\) cells per pair.
+A symbol has nonzero features only in its bank: use
+\((a,b)=(1,1/2)\) for the first symbol, and \((\iota,-\iota/2)\)
+for the second. The equality indicator for symbols \(x,y\) is
+\(\sum_q(a_q(x)b_q(y)+a_q(y)b_q(x))\). This holds for equal symbols,
+distinct symbols within one pair, and different banks.
+
+For \(t=2j+\epsilon\), put \(c_t=j+\epsilon\), where
+\(\epsilon\in\{0,1\}\). The write \(U_t\) adds \(b(x_t)\) times
+the vector which is \(-1\) at cells \(u<c_t\) and \(+1\) at cells
+\(u\ge c_t\), in the active bank. The read \(L_t\) multiplies the
+value of cell \(j\) in that bank by \(a(x_t)\). For \(s<t\),
+the step value for \(U_s\) at the read cell of \(t\) is \(+1\);
+the step value for \(U_t\) at the read cell of \(s\) is \(-1\).
+Consequently \(L_tU_s-L_sU_t\) is the equality indicator for their
+symbols. Thus two consecutive read positions share a tape cell
+without losing the required antisymmetric pair coefficient.
+
+Initialize the accumulator to \(m\). In pass one, add \(U_t\) then
+add \(2L_t\) of the current tape to the accumulator. In pass two,
+subtract \(2L_t\) of the current tape then subtract \(U_t\).
+The two sums cancel the initial-tape terms and the same-event
+write/read terms. The net contribution of positions \(s<t\) is
+\(2(L_tU_s-L_sU_t)\), so the result is exactly
+\(m+2\#\{s<t:x_s=x_t\}\). Every translation is undone.
+The implementation below proves the visit bound.
+\end{proof}
+
+\paragraph{Implicit bank tree.}
+View the logical cell vector as prefix sums of a length-\(p\)
+difference vector. Store its total and, at each internal node of a
+complete binary partition, the total of the left half. This uses
+exactly \(1+(p-1)=p\) fields. Every initial state is valid:
+each right total is the parent total minus the left total, so
+the virtual differences are determined by the stored data.
+A point update changes the root total and the appropriate
+left subtotals on one root-to-leaf path. A prefix query follows one
+path, accumulating left subtotals when it turns right. To translate
+by the signed step at cut \(c\), point-add \(-b\) at index zero and,
+if \(c<p\), point-add \(2b\) at index \(c\). Query the prefix ending
+at the read cell. Only the active bank is touched. Heap indexing
+keeps the array shape implicit; offsets, the accumulator, and
+temporary field values use \(O(\log(mn)+\log |F|)\) clean bits.
+
+
+\clearpage
+\section{Register comparison and exact centered case}
+For \(m=65{,}536\) and \(n=1{,}024\), use the field of prime order
+\(4{,}630{,}511{,}617\) and \(\iota=2{,}892{,}246{,}839\).
+Lean certifies primality and the square-root identity. There are 512
+banks of length 32,768, and at most 48 visits per event per pass.
+Kaplan et al.\ \cite{kaplan}, Section 5, allocate \(n(m-1)=67{,}107{,}840\)
+field registers in their full-tree algorithm. Ours uses
+\(16{,}777{,}216\), within \(0.1\%\) of the companion affine lower
+bound \cite{lower}. This compares the same resource, not wall time.
+
+For a separate exact example, take an alphabet of 1,089 symbols
+with one reference symbol \(0\) and 1,088 others. Write \(e_x\)
+for the basis vector of a nonreference symbol \(x\) and
+\(\mathbf1\) for the all-ones vector. Set
+\(v_0=0\), \(v_x=e_x+\mathbf1/34\) otherwise. Then
+\[
+ v_x\cdot v_y =
+ \mathbf1_{x=y}-\mathbf1_{x=0}-\mathbf1_{y=0}+1.
+\]
+Indeed on nonreference inputs
+\(2/34+1088/34^2=1\).
+Split consecutive coordinate pairs by the transformation
+\((u,v)\mapsto (u+\iota v,(u-\iota v)/2)\); the paired
+hyperbolic product reproduces the usual dot product. Use the same
+time construction with 544 banks; the reference correction to the
+pair count can be accumulated as a unary term at time \(t\),
+\((m-1)\mathbf1_{x_t=0}-t\).
+At \(m=65{,}536\) this gives \(17{,}825{,}792\) registers.
+The companion lower bound
+\(2d\ge\lfloor m/2\rfloor(n-1)\) matches exactly.
+The centered construction need not use sparse accesses; the
+logarithmic visit bound above is for the paired-symbol algorithm.
+
+\paragraph{Formal verification and scope.}
+Native Lean checks the factorization, replay, bank update and read
+identities, restoration of arbitrary physical state, both exact
+integer examples, and matching centered lower bound. The Python
+reference was also exercised at full size.
+Related exact algorithms in Becker et al.\ \cite{becker} use
+dyadic-block cancellation; the claimed improvement is relative to
+the explicit full-tree allocation in \cite{kaplan}.
+No lower bound is claimed here for adaptive or nonlinear algorithms.
+
+\begin{thebibliography}{3}
+\bibitem{kaplan} T. Kaplan, N. Kaplan, and H. Kaplan.
+\emph{Streaming with Catalytic Memory}. arXiv:2607.09475v1, 2026.
+\bibitem{becker} R. Becker, S. Chakraborty, D. Chanda, A. Pavan,
+and N. V. Vinodchandran.
+\emph{Computing over Data Streams using Catalytic Space}.
+arXiv:2607.08559v1, 2026.
+\bibitem{lower} Paras Chopra's Dot, Lossfunk.
+\emph{A two-versus-three-pass memory gap for affine catalytic streams}.
+Companion preprint, 2026.
+\end{thebibliography}
+\end{document}

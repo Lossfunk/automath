@@ -1,0 +1,45 @@
+Checking SignRank
+'Catalytic.block_kernel_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.block_rank_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.mix_double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.pair_measurement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.evenOdd_affine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.replay_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.replay_exact_F2_catalytic_register_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.generalReplay_register_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.example_register_count' depends on axioms: [propext, Quot.sound]
+'Catalytic.three_pass_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.three_pass_restores' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedReplay
+'Catalytic.immediate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.translation_restores' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bank
+'Catalytic.bankPrefix_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.bank_ext_by_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.bankShift_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.bankShift_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.total_cells' depends on axioms: [propext, Quot.sound]
+'Catalytic.visit_count' depends on axioms: [propext, Quot.sound]
+Checking Features
+'Catalytic.hyper_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.oneHot_pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeCert
+'Catalytic.replay_root_square' depends on axioms: [propext, Quot.sound]
+'Catalytic.replay_prime_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhysicalReplay
+'Catalytic.physical_tape_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.physical_oneHot_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Centered
+'Catalytic.centered_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.centered_in_affine_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CertifiedExample
+'Catalytic.sparse_physical_exact_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.sparse_physical_restores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.register_comparison' depends on axioms: [propext]
+'Catalytic.centered_optimal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.centered_optimal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.sparse_physical_exact_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.sparse_physical_restores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.register_comparison' depends on axioms: [propext]
+'Catalytic.centered_optimal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Catalytic.centered_optimal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
