@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.72in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Oa}{\mathcal{O}}
+\title{Deterministic one-pass decision-tree split selection}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 27, 2026}
+\begin{document}
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}
+\maketitle
+
+\begin{abstract}
+Two weighted q-digests give deterministic, fully mergeable one-pass split selection for regression and binary classification. This answers a deterministic question of Ta and Vu up to logarithmic factors in space. Lean verifies the guarantees, merge invariants, and sparse cut reduction.
+\end{abstract}
+
+\section{Result}
+A stream consists of pairs $(x_i,y_i)$, with $x_i\in\{0,\ldots,N-1\}$ and $y_i\in\{0,\ldots,M\}$. A threshold $j\in\{0,\ldots,N\}$ sends $x_i<j$ left and all other observations right. We use Ta and Vu's model~\cite{tv}, with zero-based features and unknown positive stream length $m$. Let $h=\lceil\log_2 N\rceil$ and let $K$ be a positive integer.
+
+\begin{theorem}
+There is a deterministic one-pass algorithm, fully mergeable over arbitrary disjoint shards, with two summaries storing at most $4K+1$ buckets each. Its returned split is within the following additive loss of every feasible split:
+\[
+\begin{array}{c|c}
+\text{loss}&\text{additive excess}\\\hline
+\text{mean squared error with labels in }[0,M]&12M^2h/K\\
+\text{binary weighted Gini impurity}&24h/K\\
+\text{binary misclassification rate}&8h/K
+\end{array}
+\]
+It suffices to consider at most $8K+4$ cut values. In a dictionary implementation their final sweep takes $\Oa(K\log(K+2))$ time. Building the summaries in batches of $K$ records gives amortized $\Oa((1+h)\log(K+2))$ update time and $\Oa(K)$ words of storage. These bounds count standard word-arithmetic and dictionary operations.
+\end{theorem}
+
+For error $\varepsilon$, take $K$ at least the coefficient of $1/K$ divided by $\varepsilon$. This matches the scaling of~\cite{tv}'s lower bounds up to logarithms.
+
+\section{Two deterministic summaries}
+Use the complete dyadic tree over $[0,2^h)$. In the first digest, a record at $x$ has weight 1; in the second it has weight $y$. Both weights are nonnegative integers. A bucket's mass may originate only from positions inside its interval. We use the q-digest rule of Shrivastava et al.~\cite{qd} with bulk instead of unit insertions: writing $W$ for the total weight, a nonleaf bucket may hold at most $W/K$, and if a parent and its two children have total mass at most $W/K$, move the children's mass to their parent. A move is made only if at least one child is positive. This operation preserves the allocation constraint and the individual nonleaf cap.
+
+For a prefix $[0,j)$, sum the mass of buckets with right endpoint at most $j$. All counted mass is in the true prefix. Each missed contribution belongs to a bucket strictly crossing $j$; there is at most one at each depth and no leaf crosses an integer threshold. The undercount is at most $h W/K$. The total $W$ is retained exactly and is used to estimate the suffix by subtraction. The two coordinate errors for either side are therefore at most
+\[
+ \delta_n=hm/K,\qquad \delta_s=hS/K,\qquad S=\sum_i y_i\le Mm.
+\]
+
+A normalized digest has no eligible parent. Each parent with a positive child must then have $K$ times its three-node mass strictly greater than $W$. Sum over these parents: a bucket is counted at most once as parent and once as child. Thus there are at most $2K$ such parents, and at most $4K$ nonroot positive buckets, plus the root. If $W=0$, the digest is already empty. To merge two digests, add counts by interval and normalize against the new total; the nonleaf caps add and normalization keeps the interval allocation. No rank-error budget depends on the number or order of merges.
+
+\section{Score with bounded sensitivity}
+For mean squared error the total second moment is independent of the split. On a leaf of size $n$ and sum $s$, define
+\[
+ G(n,s)=\max_{0\le a\le M}(2as-a^2n).
+\]
+For valid leaf statistics this is $s^2/n$, with value zero for an empty leaf, so maximizing the sum of the two $G$ scores is equivalent to minimizing squared error. The same score is safe on the estimated statistics: take $a=\min(M,s/n)$ when $n>0$ and $a=M$ when $n=0$. This matters because independent undercounts need not obey $s\le Mn$. For either leaf the candidate linear forms give
+\[
+ |G(n,s)-G(\hat n,\hat s)|\le
+    2M|s-\hat s|+M^2|n-\hat n|.
+\]
+The two-leaf score error is at most $4M\delta_s+2M^2\delta_n$. If we maximize the estimated score, this error is paid at most twice, and dividing by $m$ gives the regression claim.
+
+For binary labels, Gini impurity is twice the squared error on the 0/1 encoding, so the same split works with twice the bound. The true classification mistake count is instead $\min(s,n-s)$ per leaf. Evaluate this expression using signed differences even on approximate counts. Its error is at most $|n-\hat n|+|s-\hat s|$. Minimizing the estimated sum of these counts gives the misclassification guarantee by the same factor-two argument.
+
+\section{Sparse processing and verification}
+For either objective, the prefix estimates change only when $j$ reaches a stored right endpoint. Sort and group the endpoints in range, add $0$ and $N$, and sweep to maintain both prefix sums, evaluating the objective after all weights at that endpoint have been added. There are at most $8K+4$ candidates; no scan of the feature universe is needed. The smallest maximizing or minimizing cut breaks ties. The Lean cut theorem uses reference evaluation on the sparse candidate set; its event recurrence certifies that the grouped endpoint sweep evaluates the same scores. Rational comparisons for regression, and signed integer comparisons for misclassification, use polynomially bounded integer operands.
+
+The normalization can use a queue of active parents that still need a test, ordered by their heap index. Moving mass changes eligibility only at the moved-to node, its parent, and its two children. Recheck those and discard inactive entries. Each move lowers the sum of depths of the positive buckets by at least one and does not increase their number. A failed check removes one queue entry. Consequently five times the depth sum plus the queue size falls on every step. A flush starts with $\Oa(K)$ stored buckets (the previous digest plus at most $K$ exact new records) and thus makes $\Oa(K(1+h))$ queue steps of constant-size dictionary work. The time claim uses balanced dictionaries and a bounded-size priority queue, not a runtime assertion about Lean's functional representation of finite maps.
+
+Lean verifies the merge-tree construction, bucket count, rank error, queue budget, event recurrence and final regret. Separate code checks the dictionary and queue implementation against exhaustive split evaluation.
+
+\paragraph{Prior work.}
+Unlike the multipass regression algorithm~\cite{ptv}, we use two classical digests~\cite{qd} to estimate counts and first moments simultaneously. The histogram analysis of~\cite{byt} assumes accurate histogram queries, while~\cite{xgb} uses a weighted quantile sketch to propose cuts and separately scores them.
+
+\begin{thebibliography}{5}
+\bibitem{tv} H. Ta and H. T. Vu. \emph{Nearly Optimal Bounds for Computing Decision Tree Splits in Data Streams}. ESA 2026, doi:10.4230/LIPIcs.ESA.2026.42.
+\bibitem{ptv} H. Pham, H. Ta and H. T. Vu. \emph{Finding Decision Tree Splits in Streaming and Massively Parallel Models}. arXiv:2403.19867.
+\bibitem{qd} N. Shrivastava, C. Buragohain, D. Agrawal and S. Suri. \emph{Medians and Beyond: New Aggregation Techniques for Sensor Networks}. SenSys 2004.
+\bibitem{byt} Y. Ben-Haim and E. Tom-Tov. \emph{A Streaming Parallel Decision Tree Algorithm}. JMLR 11 (2010), 849--872.
+\bibitem{xgb} T. Chen and C. Guestrin. \emph{XGBoost: A Scalable Tree Boosting System}. KDD 2016.
+\end{thebibliography}
+\end{document}

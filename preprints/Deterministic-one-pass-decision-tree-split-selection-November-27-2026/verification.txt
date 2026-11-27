@@ -1,0 +1,17 @@
+Verified on November 27, 2026. Native Lean 4.19.0, mathlib v4.19.0.
+A development build and a separate clean rebuild (new output directory)
+of all 16 exact source modules both succeeded.
+
+'MergeableSplit.deterministic_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeableSplit.deterministic_binary_gini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeableSplit.deterministic_misclassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeableSplit.successive_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+No admitted obligations or native_decide calls. The Lean sources implement
+the digest and reference queries, and give the certified exact endpoint
+recurrence and queue-operation budget. The word-RAM analysis uses standard
+dictionary/priority queue costs.
+
+Independent Python use of exact rational scores:
+350 seeded streams; 3,500 arbitrary-tree merges.
+All exhaustive ranks, costs and split guarantees passed.
