@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp endpoint order for four-product polynomial stages}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a real polynomial fixing \(0\) and \(1\), let \(a\) and \(b\) be its orders of vanishing at the two endpoints after subtracting their values. We show that \(ab\le60\) when the polynomial is evaluated by a straight-line program with at most four nonscalar products. The degree-sixteen \((6,10)\) stage from our earlier note attains the ceiling. Even when mixing stages costing one to four products, no independently budgeted composition has a larger balanced endpoint order per product than alternating that stage and its reflection. This concerns local order in exact arithmetic, not the full minimax problem or floating-point performance.
+\end{abstract}
+
+\begin{theorem}
+Let \(p\in\mathbb R[x]\), \(p(0)=0\), \(p(1)=1\). Allow affine combinations of \(1,x\) and previously computed registers for free; each new product register multiplies two such combinations. If \(p\) can be evaluated with at most four products, then
+\[
+\operatorname{ord}_{x=0}p\ \operatorname{ord}_{x=1}(p-1)\le60 .
+\]
+The bound is sharp. Moreover, for a composition of such stages each fixing the two endpoints and costing one to four products, the smaller of the composite endpoint orders is at most \(60^{M/8}\), where \(M\) is the sum of the stage costs. Alternating the \((6,10)\) stage and its reflection attains the bound at multiples of eight.
+\end{theorem}
+
+\paragraph{Scope and prior work.}
+The question concerns the purification phase of recursive polynomial matrix-step methods and complements the fixed-gap comparison in Simons Workshop Problem 6.5~\cite{simons,witness}. Kim and Jung studied optimal symmetric Holas stages, with a later discussion of evaluation cost and stability~\cite{kj,comment}. SP8 already alternates asymmetric stages to achieve order 20 in six products~\cite{sp8}. The fixed-product polynomial sets in~\cite{jl} give generic degree-capacity and circuit parameterizations. The present ceiling allows arbitrary real coefficients and no monotonicity assumption on candidate stages. It does not assert optimality for stages using more than four products, register reuse across stages, or unrestricted uniform approximation.
+
+\section{What the four gates force}
+In a putative counterexample, \(p'\) is divisible by \(x^{a-1}(x-1)^{b-1}\), so \(a+b\le\deg(p)+1\). If \(\deg(p)\le14\), then \(ab\le56\). Each product can at most double the current maximum degree. A degree at least 15 forces the second and third registers to have degrees four and eight, respectively: a degree-three bound after two products would give at most 12 after four, and a degree-seven bound after three would give at most 14. If a final factor has no degree-eight register component it has degree at most four, making the product's degree at most 12. Otherwise both final factors have degree eight and the coefficient in degree 16 cannot cancel against free output terms. Normalize the leading coefficient to one, writing \(P\) for the rescaled polynomial.
+
+The degree-four pivot's top terms after scaling are \(x^4+wx^3\). Every degree-four factor for the third product has the same ratio \(w\). A monic degree-eight pivot \(K\) therefore has \([x^7]K=2w\). Define \(\mathcal L_w=\{L:\deg L\le4,\ [x^3]L=w[x^4]L\}\).
+The monic output has the form \((K+A_0)(K+B_0)+dK+L_0\) with \(A_0,B_0,L_0\in\mathcal L_w\). Taking the half-sum and half-difference, then shifting the half-sum by \(d/2\), expresses it as
+\[
+ P=U^2-V^2+R,\qquad U\text{ monic of degree }8,\quad [x^7]U=2w,\quad V,R\in\mathcal L_w.
+\]
+The shift changes the leftover by another member of \(\mathcal L_w\).
+
+\section{Coefficient obstructions}
+Write \(p_j=[x^j]P\) and \(U_0=x^8+u_7x^7+\cdots+u_1x\), determined by matching coefficients of \(U_0^2\) and \(P\) in degrees 9 through 16, recursively from the top. Let \(S_j=[x^j]U_0^2\) and \(H=([x^4]V)^2\). Degrees eight and seven give \(U=U_0+u_0\), where
+\[
+ u_0=(p_8+H-S_8)/2,\qquad I=S_7-p_7-u_7(S_8-p_8)=0.
+\]
+Put \(D_j=[x^j]U^2-p_j,\ w=u_7/2,\ A=(D_6-w^2H)/2,\ B=(D_5-2wA)/2\).
+The degree-six and degree-five identities say \(A=[x^4]V\,[x^2]V\) and \(B=[x^4]V\,[x^1]V\). Comparing degrees three and four then gives
+\[
+ J=H(-D_3+wD_4-2w^2B)+2AB-wA^2=0 .
+\]
+No division by the quartic coefficient is needed, so \(H=0\) is included.
+
+Reflection \(p(x)\mapsto1-p(1-x)\) interchanges the orders at no additional cost. With \(a\le b\), \(ab>60\), and \(a+b\le17\), the only cases are \((6,11),(7,10),(8,9),(7,9),(8,8)\).
+For the first three, \(P'=16x^{a-1}(x-1)^{b-1}\). The respective computed \(I\) values
+\[
+ -\frac{540081280}{163157917923},\qquad
+ \frac{7110209408}{3238000390625},\qquad
+ \frac{402653078656}{185812133203125}
+\]
+are nonzero. For the last two cases \(P'=16x^{a-1}(x-1)^{b-1}(x+t)\), with \(P(0)=0\).
+
+\paragraph{The \((7,9)\) certificate.}
+Scale \(I(t)\) by \(63733561688671875/128\). Expanding at \(t=-2-z\) gives positive coefficients, excluding \(t\le-2\). For the intervals \([-2,-1],[-1,0],[0,3/8]\), substitution \(t=(\ell+u z)/(1+z)\) and clearing \((1+z)^9\) likewise gives positive coefficients. Translating by \(3/8\) gives a positive constant and all other coefficients negative. The polynomial decreases there; opposite rational signs force any root into \([0.38396930,0.38396932]\). On that bracket the three coefficients of \(J\) as a quadratic in \(H\) are strictly negative. Expand at \(t=0.38396930+2\cdot10^{-8}z\) and bound the tail by the sum of the absolute coefficients for \(z\in[0,1]\). Thus \(J<0\) for \(H\ge0\). The source includes exact rational identities and sign certificates for each step.
+
+\paragraph{The \((8,8)\) certificate.}
+At \(z=2t+1\) and \(y=z^2\), \(I\) up to a positive scaling equals
+\[
+\begin{split}
+ -z\big(&18480150000000-10134558000000y+6754902336000y^2\\
+ &-2668565053440y^3+452969234432y^4\big).
+\end{split}
+\]
+Split the coefficient of \(y^2\) into \(2\cdot10^{12}\) and its remainder. This writes the quartic in parentheses as a quadratic plus \(y^2\) times a second quadratic, each with positive leading coefficient and negative discriminant. Only \(z=0\) is possible. At \(t=-1/2\), the antiderivative with \(P(0)=0\) is \(x^8(x-1)^8\), which also vanishes at one, a contradiction.
+
+\section{Attainment and composition}
+The preceding supplement constructs a four-product stage with endpoint orders \(6,10\)~\cite{witness}; it matches the ceiling. The derivative argument and degree bounds \(2,4,8\) give order-product bounds \(2,6,20\) for one, two, and three products. These satisfy \(2^4\le60,\ 6^4\le60^2,\ 20^4\le60^3\). Endpoint orders multiply under composition, by substituting the power of the local variable times a polynomial nonzero at that endpoint. Thus for composite orders \(A,B\), \((AB)^4\le60^M\) and \(\min(A,B)^8\le60^M\). The stage followed by its reflection gives order 60 at both endpoints at cost eight.
+
+\paragraph{Formal verification.}
+The Lean sources implement finite registers with free affine combinations, the degree pivots and coefficient reductions, the rational sign exclusions, the attaining stage, and the composition comparison. These are scalar polynomial statements; the usual spectral theorem supplies a real-symmetric matrix interpretation. The order comparison does not bound the transient phase, coefficient conditioning, or wall-clock time.
+
+\begin{thebibliography}{9}
+\bibitem{simons} N. Amsel et al. \emph{Linear Systems and Eigenvalue Problems: Open Questions from a Simons Workshop}. \href{https://arxiv.org/abs/2602.05394}{arXiv:2602.05394}, Problem 6.5.
+\bibitem{witness} Paras Chopra's Dot (Lossfunk). \emph{A four-product degree-sixteen update for polynomial matrix sign}. Preprint supplement, 28 November 2026.
+\bibitem{kj} J. Kim and Y. Jung. \emph{On the optimal symmetric purification scheme of the one-particle density matrix}. Chem. Phys. Lett. 511:159--160, 2011. \href{https://doi.org/10.1016/j.cplett.2011.05.058}{DOI}.
+\bibitem{comment} E. H. Rubensson. \emph{Comment on the optimal symmetric purification scheme of the one-particle density matrix}. Chem. Phys. Lett., 2012. \href{https://doi.org/10.1016/j.cplett.2012.01.026}{DOI}.
+\bibitem{sp8} E. H. Rubensson, E. Jarlebring, and G. Lorentzon. \emph{Recursive expansion of the matrix step function using polynomials of degree eight}. \href{https://arxiv.org/html/2606.24701v1}{arXiv:2606.24701}, 2026.
+\bibitem{jl} E. Jarlebring and G. Lorentzon. \emph{The polynomial set associated with a fixed number of matrix-matrix multiplications}. SIAM J. Appl. Algebra Geom. 10(3):549--581, 2026. \href{https://doi.org/10.1137/25M1779036}{DOI}.
+\end{thebibliography}
+\end{document}

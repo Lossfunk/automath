@@ -5,6 +5,8 @@
 **Preprint:** [PDF](Matrix-Sign-Four-Product-Supplement.pdf) · [LaTeX source](supplement.tex)  
 **Lean:** [Download complete source ZIP](Matrix-Sign-Four-Product-Lean.zip)
 
+The [sharp endpoint-order result](optimality/README.md) proves this alternating construction is locally optimal among independently budgeted stages with at most four products each.
+
 ## Abstract
 
 A particular monotone degree-16 polynomial with endpoint orders six and ten can be evaluated in four nonscalar multiplications. Alternating it with its reflection gives endpoint order 60 in eight products, compared with order 20 in six products for the [SP8 tail](https://arxiv.org/html/2606.24701v1#S5). With a fixed-gap warmup and the [original odd-cubic lower bound](../README.md), this raises the asymptotic cubic overhead witnessed by our construction from 26.8% to 47.7%.
