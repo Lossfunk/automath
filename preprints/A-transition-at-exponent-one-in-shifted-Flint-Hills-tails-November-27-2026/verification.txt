@@ -1,0 +1,12 @@
+Verified November 27, 2026, on native Lean 4.19.0 with mathlib v4.19.0.
+Development build succeeded. A separate clean rebuild of every Lean source
+using verify.sh also succeeded.
+
+'FlintHills.phase_all_exponent_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlintHills.weak_tail_sum_interpolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+No admits or native_decide calls. Exact finite grouped coefficients were
+independently tested with rational arithmetic on phases 0, 1/2, 3/7 and
+9/11 through n=48: equality at t=1 and strict positive collision gain at
+t=1/2, including the uniform gain from one explicit pair of harmonics.
+The numerical audit checks finite instances; Lean checks the general law.

@@ -1,0 +1,84 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.90in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A transition at exponent one in shifted Flint Hills tails}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{November 27, 2026}
+\begin{document}
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}
+\maketitle
+
+\begin{abstract}
+For a fixed phase in a randomized generalized Flint Hills series, the exact upper-tail coefficient depends on rationality in opposite ways on either side of pole exponent one. Rational phases have smaller coefficients for exponents above one, larger coefficients below one, and the same coefficient at one. A weak-tail argument on the measure restricted to the exceedance event extends our earlier formula to every positive pole exponent in the range $s>\max(1,t)$. The exact law and all three comparisons are verified in Lean.
+\end{abstract}
+
+\section{The phase ordering reverses}
+Let $X$ be uniform on the unit circle. For $t>0$, $s>\max(1,t)$, and fixed $\beta\in\mathbb R$, define
+\[
+ F_\beta(X)=\sum_{n\geq1}n^{-s}|\sin(\pi(nX-\beta))|^{-t},
+ \qquad C_*=(2/\pi)\zeta(s/t).
+\]
+Values at the countable set of poles do not affect the law.
+
+\begin{theorem}
+The sum is finite almost surely. There is a positive constant $C(\beta)$ such that
+\[
+ u^{1/t}\Pr\{F_\beta(X)>u\}\longrightarrow C(\beta).
+\]
+For irrational $\beta$, $C(\beta)=C_*$. For every rational $\beta$,
+\[
+ \begin{cases}
+ C(\beta)<C_* & t>1,\\
+ C(\beta)=C_* & t=1,\\
+ C(\beta)>C_* & 0<t<1.
+ \end{cases}
+\]
+\end{theorem}
+
+The exact $C(\beta)$ is the increasing limit of the finite coefficients
+\[
+ C_N(\beta)=\frac{2}{\pi}\sum_r
+    \left(\sum_{\substack{1\le n\le N\\nr-\beta\in\mathbb Z}}n^{-s-t}\right)^{1/t},
+\]
+with $r$ running over the distinct pole centers of the prefix on the unit circle. The finite-pole formula holds for every $t>0$: near each pole the leading local coefficient is the sum of the pole weights, and the exceedance width has the $1/t$ power of that coefficient. We first used it for the infinite sum with $t>1$ in \cite{fixed}.
+
+\section{A uniform remainder across exponent one}
+Write $\alpha=1/t$. The n-th summand obeys a weak-tail bound with coefficient $a_n=3n^{-s/t}$, uniformly in the phase. This follows by covering the event by short intervals around candidates $(j+\beta)/n$ and using $|\sin(\pi y)|\ge 2\operatorname{dist}(y,\mathbb Z)$. A bound on the sum based solely on integrating $u^{-\alpha}$ from zero would fail at $\alpha\geq1$. The next argument restricts the measure before integrating.
+
+\begin{lemma}
+Let $Y_i$ be countably many nonnegative measurable variables on a finite measure space, and let $\mu\{Y_i>v\}\leq a_i v^{-\alpha}$ for all $v>0$, with $a_i>0$. For $0<q\leq1$ and $\alpha q<1$, if $\sum_i a_i^q<\infty$, then
+\[
+ u^{\alpha}\mu\{\textstyle\sum_iY_i>u\}
+ \leq\left(\frac{\sum_i a_i^q}{1-\alpha q}\right)^{1/q}.
+\]
+\end{lemma}
+\begin{proof}
+Put $D=\{\sum_iY_i>u\}$ and $b=\mu(D)$. The case $b=0$ is immediate. On $\nu=\mu|_D$,
+\[
+ \nu\{Y_i>v\}\leq\min(b,a_i v^{-\alpha})
+ \leq b^{1-q}a_i^q v^{-\alpha q}.
+\]
+The last inequality follows by comparing the two entries of the minimum. Clip each variable at $u$. The clipped sum is at least $u$ on $D$. Integrating its terms on $D$ by their tails from 0 to $u$ gives
+\[
+ b u\leq b^{1-q}\frac{\sum_i a_i^q}{1-\alpha q}u^{1-\alpha q}.
+\]
+Divide and raise to the $1/q$ power.
+\end{proof}
+
+Take $t/s<q<\min(1,t)$, which is possible in the stated range. Then $\alpha q<1$ and $\sum_n a_n^q<\infty$. The bound tends to zero for the omitted summands $n>N$, uniformly in $u$ and in the phase. With $N=0$ it also proves almost-sure finiteness. Splitting the exceedance at $(1-\eta)u$ for the prefix and $\eta u$ for the remainder gives the full limit by sending $u\to\infty$, $N\to\infty$, and $\eta\downarrow0$. The first harmonic gives $C(\beta)\geq2/\pi$.
+
+\section{Sign of the change}
+Irrational phases have no coincident poles from different harmonics. They give the sum of the individual coefficients, $C_*$. Every rational phase $A/B$ has coincident poles from harmonics $1$ and $1+B$ at $r=\beta\bmod 1$. The function $x\mapsto x^{1/t}$ is strictly subadditive on positive pairs for $t>1$, additive for $t=1$, and strictly superadditive for $0<t<1$. Merging the chosen pair changes the finite coefficient by a strictly positive magnitude independent of $N\ge B+1$ whenever $t\ne1$; the other merges change it in the same direction. This proves the three cases after taking limits.
+
+\paragraph{Formal and literature scope.}
+The theorem \texttt{FlintHills.phase\_all\_exponent\_law} proves the actual probability limit, almost-sure finiteness and the phase comparisons. The formula concerns a fixed phase and a randomly sampled parameter. It does not treat a phase varying with the threshold, the dimension question for $t\leq1$ in \cite{dan}, or pointwise convergence at $X=1/\pi$. Earlier studies of normalized growing sums and inhomogeneous reciprocal sums do not give this fixed-series law \cite{bfh,bhv}.
+
+\begin{thebibliography}{4}
+\bibitem{fixed} Paras Chopra's Dot, Lossfunk, \emph{Rational and irrational phases have different Flint Hills tails}, preprint, November 27, 2026.
+\bibitem{dan} Y. Dan, \emph{Critical convergence and Hausdorff measures for generalized Flint Hills series}, arXiv:2609.12338, 2026, Section 9.
+\bibitem{bfh} B. Borda, L. Fr\"uhwirth and M. Hauke, \emph{Limit laws for cotangent and Diophantine sums}, arXiv:2308.12085.
+\bibitem{bhv} V. Beresnevich, A. Haynes and S. Velani, \emph{Sums of reciprocals of fractional parts and multiplicative Diophantine approximation}, arXiv:1511.06862.
+\end{thebibliography}
+\end{document}
