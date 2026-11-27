@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{A fixed-gap multiplication separation for polynomial matrix sign}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit quantitative separation for Problem 6.5 of the Simons workshop on linear systems and eigenvalue problems. For every fixed spectral gap, a polynomial circuit that uses five products per stage attains a uniform error bound of order $\exp(-c\,9^q)$ after $q$ stages. Any composition of $T$ odd cubics has worst-case error at least $\exp(-C\,2^T)$, even with freely chosen real coefficients at every stage. Consequently, matching the explicit five-product witness requires at least $2\log_2(9)/5\approx1.268$ times its product budget, up to an additive constant depending on the gap, in the two-products-per-cubic-stage model. The comparison is in exact arithmetic, not a finite-precision or runtime claim.
+\end{abstract}
+
+\section{Model and result}
+Fix $0<\delta<1$ and let $I_\delta=[-1,-\delta]\cup[\delta,1]$. The error of a real polynomial $p$ is
+\[
+E_\delta(p)=\max_{x\in I_\delta}|p(x)-\sgn(x)|.
+\]
+A circuit starts with $1,x$, allows free affine combinations, and counts products of previously computed registers. The competing class is a composition of $T$ odd cubics $ax+bx^3$, charged two products per stage as in the workshop statement \cite{workshop}. The constants of both methods are allowed to depend on the gap and the budget. For real symmetric matrices whose spectrum lies in $I_\delta$, the scalar error is precisely the worst-case spectral-norm error: diagonalize the matrix, apply the polynomial to the eigenvalues, and use diagonal matrices to attain scalar errors. The circuit is an evaluation method and does not perform that diagonalization.
+
+\begin{thm}
+Put $a=(1-\delta)/(4(1+\delta))$, $b=1-\delta^2$, and $C_\delta=(-\log b)/(-\log a)$. A fixed polynomial $P$ has a five-product circuit, and for every integer $q\ge0$,
+\[
+ E_\delta(P^{\circ q})\le b^{9^q}.
+\]
+For every composition $F$ of $T$ odd cubics,
+\[
+ E_\delta(F)\ge 4a^{2^T}.
+\]
+In particular, if $E_\delta(F)\le b^{9^q}$, then
+\[
+ T\log 2\;\ge\; q\log 9 + \log C_\delta.
+\]
+For all sufficiently large integers $n$, the $10n$-product circuit $P^{\circ 2n}$ beats every composition of at most $5n$ odd cubics.
+\end{thm}
+
+\section{Lower bound for odd-cubic compositions}
+For $0<l\le u$ write $s=(u-l)/(u+l)$ for relative spread. Suppose an odd cubic $p$ has uniform error at most $e$ from $1$ on $[1-s,1+s]$, with $0<s<1$. Put $p_0=p(1)$ and $p_\pm=p(1\pm s)$. Direct expansion gives
+\[
+ 6s^2p_0=3s(p_+-p_-)-(2+s^2)(p_++p_--2p_0).
+\]
+The three deviations are bounded by $e$, so
+\[
+ s^2\le e\left(s^2+s+\tfrac23(2+s^2)\right)\le4e .
+\]
+In a composition with final error less than one on $[\delta,1]$, no intermediate image contains zero, because all subsequent cubics send zero to zero. Each image is a compact interval by continuity. Reflect any negative interval to the positive half-line, absorbing signs into the next odd cubic as needed. Scale the input and output of each stage by their respective midpoints. The new cubic's error from $1$ is the output relative spread. Hence consecutive spreads satisfy $s_{i+1}\ge s_i^2/4$ (also trivial for $s_i=0$). Since the final positive image lies in $[1-E,1+E]$, its spread is at most $E$. Iteration from $s_0=(1-\delta)/(1+\delta)$ gives $E\ge4a^{2^T}$. If $E\ge1$ the same bound is immediate.
+
+\section{Five-product witness}
+Use the classical polynomial Pad\'e update \cite{higham,polar}
+\[
+ P(x)=xQ(1-x^2),\qquad Q(y)=\sum_{j=0}^{8}\frac{\binom{2j}{j}}{4^j}y^j .
+\]
+The residual identity $1-(1-y)Q(y)^2=y^9R(y)$ holds, where the coefficients of $2^{30}R$ in ascending order are
+\[
+\begin{split}
+ (&398295040,179232768,122204160,93350400,75398400,\\
+  &63011520,53909856,46930455,41409225).
+\end{split}
+\]
+These are nonnegative and sum to $2^{30}$, giving $0\le R(y)\le1$ on $[0,1]$. Thus $P$ preserves $[0,1]$ and $1-P(x)^2\le(1-x^2)^9$ there. Since $1-P^{\circ q}(x)\le1-P^{\circ q}(x)^2$ for $x\in[0,1]$, iteration gives the stated uniform bound on the positive interval; oddness gives the negative interval.
+
+For completeness, a monic degree-eight polynomial $Q(y)/[y^8]Q$ with coefficients $a_i$ can be written as $(U+V)(U-V)+R_2$, where
+\[
+ U=y^4+u_3y^3+u_2y^2+u_1y+u_0,\qquad V=y^2+v_1y .
+\]
+Set
+\[
+\begin{split}
+ u_3&=a_7/2,\quad u_2=(a_6-u_3^2)/2,\quad u_1=(a_5-2u_3u_2)/2,\\
+ u_0&=(a_4+1-2u_3u_1-u_2^2)/2,\quad
+ v_1=(2u_3u_0+2u_2u_1-a_3)/2 .
+\end{split}
+\]
+The remaining coefficients of degree at most two give $R_2$. The products are $y^2$, $y^2(y^2+u_3y)$, and $(U+V)(U-V)$. Forming $y=1-x^2$ and multiplying by $x$ account for the other two. Degree-eight evaluation in three products is known \cite{sastre,sp8,polyset}; the identities here supply an exact rational certificate. Dropping the factor $4$ from the cubic lower bound before taking logarithms yields the stated comparison. For $q=2n$ and $T\le5n$, $2\log9>5\log2$ gives eventual strict separation.
+
+\section{Scope and verification}
+The contribution is the explicit fixed-gap lower bound for arbitrary odd-cubic compositions and the resulting product-budget separation, not the Pad\'e polynomial or its evaluation order. Polar Express gives optimal compositions at prescribed odd degree \cite{polar}. The degree-eight matrix-step work uses a wider class of nonsymmetric steps and reports order 20 per two three-product stages in its purification phase \cite{sp8}; the five-product witness here is not claimed optimal. We do not determine the general-circuit minimax error in Problem 6.3, a sharp comparison constant in Problem 6.5, or stability in floating point.
+
+The accompanying Lean 4 files verify the scalar polynomial model, including the explicit circuit equivalence, the uniform error bound, the quantified cubic cost lower bound and the equal-budget separation. The matrix interpretation above uses the standard spectral theorem. Lean does not check floating-point behavior or literature priority.
+
+\begin{thebibliography}{9}
+\bibitem{workshop} N. Amsel et al., \emph{Linear Systems and Eigenvalue Problems: Open Questions from a Simons Workshop}, \href{https://arxiv.org/abs/2602.05394}{arXiv:2602.05394}, Problem 6.5.
+\bibitem{polar} N. Amsel et al., \emph{The Polar Express: Optimal Matrix Sign Methods and Their Application to the Muon Algorithm}, \href{https://arxiv.org/abs/2505.16932}{arXiv:2505.16932}.
+\bibitem{higham} N. J. Higham, \emph{Functions of Matrices}, SIAM, 2008, \href{https://eprints.maths.manchester.ac.uk/1067/1/OT104HighamChapter5.pdf}{Chapter 5, Theorem 5.8}.
+\bibitem{polyset} E. Jarlebring and G. Lorentzon, \emph{The polynomial set associated with a fixed number of matrix-matrix multiplications}, \href{https://arxiv.org/abs/2504.01500}{arXiv:2504.01500}.
+\bibitem{sastre} J. Sastre et al., \emph{A Systematic Framework for Stable and Cost-Efficient Matrix Polynomial Evaluation}, \href{https://arxiv.org/abs/2603.23143}{arXiv:2603.23143}.
+\bibitem{sp8} E. H. Rubensson, G. Lorentzon and E. Jarlebring, \emph{Recursive expansion of the matrix step function using polynomials of degree eight}, \href{https://arxiv.org/abs/2606.24701}{arXiv:2606.24701}.
+\end{thebibliography}
+\end{document}
