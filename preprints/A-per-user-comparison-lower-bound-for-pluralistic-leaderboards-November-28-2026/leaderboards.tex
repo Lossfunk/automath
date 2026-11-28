@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prb}{\mathbb P}
+\title{A Per-User Comparison Lower Bound\\for Pluralistic Leaderboards}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{November 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A locally stable shortlist does not leave out an item that a substantial group of users prefers to every shortlisted item. We prove a finite-sample lower bound for finding such a shortlist from adaptive pairwise comparisons to independent users with strict rankings. If the shortlist size is $k$ and the number of users is polynomial in $k$, the worst case requires $\Omega(k/\log k)$ comparisons per user for constant-confidence $O(1/k)$ local stability, up to the stated parameter conditions. This nearly matches the per-user upper bound of Haghtalab et al. in this regime. The proof hides a challenger by matching low-order ranks inside a rare upper interval. An independent two-ballot construction gives an $\Omega(mk)$ bound on the total number of comparisons for $m$ items. Lean verifies both bounds.
+\end{abstract}
+
+\section{Model and results}
+
+There are $m\ge 1$ candidates. A population is a distribution $D$ on strict total rankings of candidates. A protocol has $N$ independent draws from $D$, one per user, and can query any user's comparison between two candidates at any step. Answers are consistent with that user's fixed ranking. It may interleave users, adapt to all earlier answers, stop early, and sample a random seed independent of the users. We use finite binary decision trees and a finite seed law. For a fixed $N$ and per-user cap $r$, every tree has depth at most $Nr$. A finite tree and seed law also suffice to represent any mixture of these trees because there are only finitely many possible queries and outputs.
+
+The protocol outputs a set $W$ of at most $k$ candidates. For $a\notin W$, define its blocking mass by
+\[
+  b_D(a,W)=\Prb_{\sigma\sim D}[a\succ_\sigma x\ \text{for every }x\in W].
+\]
+A $\gamma$-approximately locally stable committee has $b_D(a,W)\le\gamma/k$ for every omitted $a$ \cite{aziz,leaderboard}. For a full ranking, its top $k$ is such a committee if the guarantee holds at cutoff $k$.
+
+\begin{theorem}[Per-user cap]\label{thm:main}
+Suppose a protocol makes at most $r$ comparisons per user along every path. For any $0\le L\le 1$ and integer $d\ge 1$, there is a population $D$ and a designated candidate $a$ such that
+\[
+  \Prb\!\left[a\notin W\text{ and } b_D(a,W)\ge L/d^2\right]
+  \ \ge\ 1-\frac{k}{m}-N\binom{2r}{d}L^{d+1}.
+\]
+The probability is over the $N$ independent rankings and the protocol seed. The binomial coefficient is zero when $d>2r$.
+\end{theorem}
+
+\begin{corollary}[Polynomial panels]\label{cor:poly}
+Take $N\ge 1$, $d=\lceil\log_2(4N)\rceil$, $m\ge 2k>0$, and $\gamma>0$. If $k\ge 2\gamma d^2$ and $24\gamma d r\le k$, then with probability at least $1/4$ some omitted candidate has blocking mass at least $2\gamma/k$ under a suitable population.
+\end{corollary}
+
+For constant $\gamma$ and $N$ polynomial in $k$, the corollary gives $\Omega(k/\log k)$ comparisons per user to achieve failure probability below $1/4$. With $m$ polynomial in $k$, this leaves at most logarithmic factors between the lower bound and the per-user upper bound in \cite[Theorem~3.1]{leaderboard}. The theorem also applies to precollected data represented by a capped comparison protocol in this same fixed-ranking, independent-user model. It does not cover arbitrary passive datasets, noisy or changing preferences, or guarantee that one ranking summarizing a particular real population needs many comparisons.
+
+\section{Proof of the per-user bound}
+
+\begin{lemma}[A rank perturbation invisible at low orders]\label{lem:moment}
+There is a probability law $\mu_d$ on $[0,1]$ that agrees with uniform measure on polynomials of degree at most $d-1$ and has mass $1/d^2$ at $1$.
+\end{lemma}
+\begin{proof}
+Let $P_j$ be the shifted Legendre polynomial of degree $j$ on $[0,1]$, with $P_j(1)=1$. The squared $L^2$ norm is $1/(2j+1)$ and $|P_j(x)|\le 1$ there. Therefore
+\[
+  K(x)=\sum_{j=0}^{d-1}(2j+1)P_j(x)
+  \quad\text{satisfies}\quad
+  \int_0^1 K(x)p(x)\,dx=p(1)
+\]
+for every polynomial $p$ of degree at most $d-1$, and $K(x)\le d^2$. The law
+\[
+  d\mu_d(x)=\bigl(1-K(x)/d^2\bigr)\,dx + d^{-2}\,d\delta_1(x)
+\]
+is nonnegative, integrates to one, and has the claimed properties.
+\end{proof}
+
+In the null population, assign every candidate an independent Bernoulli-$L$ mark and an independent uniform score in $[0,1]$. Order marked candidates above unmarked ones, and order within each group by score, with larger scores preferred. In the alternative $D_a$, use the same construction except that, when $a$ is marked, its score is drawn from $\mu_d$. Scores are independent conditional on marks and there are almost surely no ties. Equivalently these constructions induce finite laws on strict permutations. In $D_a$, $a$ is first with probability at least $L/d^2$, so every output omitting $a$ has blocking mass at least $L/d^2$.
+
+For a fixed user, reserve one slot for $a$. Use the first $2r$ ordinary slots (or all $m-1$ ordinary slots if fewer) in order of first encounter, assigning both endpoints of each query before answering it. The resulting protocol is a new adaptive tree on fixed slots. In either world its output law is the original law: on any fixed root-to-leaf path, the mapping from that path's distinct candidate labels to the reserved and encountered slots is injective and extends to a permutation. The permutation preserves the null law and transforms the alternative law to the one with the designated slot as challenger. Requiring the path's literal answers to hold has equal mass under the two corresponding labelings. Summing over paths and then the independent seed proves the claimed identity, including when queries from different users interleave.
+
+Consider the slot tree, and call a mark pattern good if no row both marks $a$ and marks at least $d$ ordinary slots. Condition on a good pattern. If $a$ is unmarked, the null and alternative conditional rank laws are identical. Otherwise at most $d-1$ ordinary marked slots can matter. For any particular order of these slots and $a$, with $j$ of the $b$ ordinary slots below its score $x$, the conditional probability given $x$ is
+\[
+      \frac{x^j(1-x)^{b-j}}{j!\,(b-j)!}.
+\]
+This is a polynomial of degree $b\le d-1$. It has the same expectation under the two score laws. The unmarked order and cross-group comparisons also agree in law. As the rows are independent, the joint comparison law on the fixed slots agrees on every good pattern, hence so does the output law restricted to good patterns.
+
+For each user the probability of a bad mark pattern is at most $\binom{2r}{d}L^{d+1}$ by a union bound over $d$ ordinary slots and the designated slot. The union bound over all $N$ rows thus bounds the possible decrease in any output event on passing from the null to $D_a$. In the common null, some candidate is omitted with probability at least $1-k/m$, by summing the omission probabilities. Choose that candidate for $a$. The preceding decrease bound and the first-place mass prove Theorem~\ref{thm:main}.
+
+For Corollary~\ref{cor:poly}, set $L=2\gamma d^2/k$. The standard factorial estimate $d^d/d!\le e^d\le 3^d$ gives
+\[
+   \binom{2r}{d} L^{d+1}\le (6rL/d)^d\le 2^{-d}.
+\]
+Here $L\le1$ and $12rL\le d$ by hypothesis. Consequently the penalty is at most $1/4$, and $L/d^2=2\gamma/k$.
+
+\section{A separate total-comparison bound}
+
+\begin{theorem}[Total cap]\label{thm:total}
+For a fixed base ranking, assume that when all users have that ranking the execution makes at most $Q$ queries and returns exactly $k$ candidates. For $L\in[0,1]$, some population supported on at most two strict rankings and some $a$ satisfy
+\[
+  \Prb[a\notin W\text{ and } b_D(a,W)\ge L]\ge
+  1-\frac{k}{m}-\frac{2LQ}{m}.
+\]
+With $L=2\gamma/k$, $m\ge 2k$, $k>2\gamma>0$, and $Q\le mk/(16\gamma)$, the right side is at least $1/4$.
+\end{theorem}
+
+\begin{proof}
+Fix an arbitrary base ranking and use it for every user under the null. For the alternative indexed by $a$, independently promote $a$ to first on each user's ranking with probability $L$. For a fixed seed, let $M_a$ be the number of distinct users whom the null path asks about $a$. The path follows its null answers if none of those users is flagged, so omission under the alternative has probability at least the null omission indicator times $(1-L)^{M_a}$. Bernoulli's inequality gives $(1-L)^{M_a}\ge1-LM_a$. Since each query mentions at most two candidates, $\sum_a M_a\le2Q$. Summing the lower bound over candidates gives $m-k-2LQ$; average over seeds and candidates to choose $a$. Flagged users strictly prefer $a$ to every other candidate, so omission implies the claimed blocking mass.
+\end{proof}
+
+\section{Relation to earlier work and verification}
+
+\emph{Pluralistic Leaderboards} \cite{leaderboard} supplies the local-stability upper bound and asks about offline data. Its Appendix~A lower bound concerns verification of a different criterion, proportionality for solid coalitions, for a fixed committee. Prior limited-elicitation models study positional and elimination voting \cite{incomplete}, approval-based representation \cite{approval}, welfare with linear latent utilities and moments \cite{linear}, or single-winner proportional veto \cite{common}. We use standard moment matching (see, e.g., \cite{wu}) for a different guarantee, namely adaptive selection with one-candidate local stability from independent users. Our bounded-per-user lower bound does not characterize the optimal offline algorithm.
+
+The accompanying Lean 4.19.0 project checks Theorem~\ref{thm:main}, Corollary~\ref{cor:poly}, and Theorem~\ref{thm:total}. The main declarations are:
+\begin{quote}
+\texttt{per\_user\_blocking}, \texttt{per\_user\_quarter},\\
+\texttt{total\_budget\_blocking}, \texttt{total\_budget\_quarter}.
+\end{quote}
+The implementation builds the finite rank law directly; normalization, rank deletion, discovery-order recoding, conditional good-path equality, and the seed average are checked. In the corollary, Lean uses $4N\le 2^d$ with $d>0$.
+
+\begin{thebibliography}{9}
+\bibitem{leaderboard} N. Haghtalab, A. D. Procaccia, H. Shao, S. L. Wang, and K. Yang. \emph{Pluralistic Leaderboards}. ICML, 2026. \href{https://arxiv.org/abs/2606.02547}{arXiv:2606.02547}.
+\bibitem{aziz} H. Aziz et al. \emph{The Condorcet Principle for Multiwinner Elections: From Shortlisting to Proportionality}. IJCAI, 2017. \href{https://arxiv.org/abs/1701.08023}{arXiv:1701.08023}.
+\bibitem{incomplete} D. Halpern, S. Hossain, and J. Tucker-Foltz. \emph{Computing Voting Rules with Elicited Incomplete Votes}. \href{https://arxiv.org/abs/2402.11104}{arXiv:2402.11104}.
+\bibitem{approval} D. Halpern et al. \emph{Representation with Incomplete Votes}. \href{https://arxiv.org/abs/2211.15608}{arXiv:2211.15608}.
+\bibitem{linear} L. Ge, D. Halpern, G. Kehne, and Y. Vorobeychik. \emph{Linear Social Choice with Few Queries: A Moment-Based Approach}. \href{https://arxiv.org/abs/2603.19510}{arXiv:2603.19510}.
+\bibitem{common} J. Chooi, P. G\"olz, A. D. Procaccia, S. Schiffer, and A. Zhang. \emph{Finding Common Ground in a Sea of Alternatives}. \href{https://procaccia.info/wp-content/uploads/2026/02/sea.pdf}{Preprint}, 2026.
+\bibitem{wu} Y. Wu and P. Yang. \emph{Chebyshev Polynomials, Moment Matching, and Optimal Estimation of the Unseen}. Annals of Statistics, 2019. \href{https://arxiv.org/abs/1504.01227}{arXiv:1504.01227}.
+\end{thebibliography}
+\end{document}
