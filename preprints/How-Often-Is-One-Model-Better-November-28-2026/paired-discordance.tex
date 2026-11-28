@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[top=.84in,bottom=.91in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\title{\vspace{-2.5em}How Often Is One Model Better?\\Hard-Budget Inference from Paired Outcomes}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{November 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a fixed benchmark where the two models can be repeatedly evaluated
+on a shared randomized scenario within a task. We estimate the fraction of
+tasks on which the first model's success probability exceeds the second's
+by a specified amount, rather than the difference in overall mean accuracy.
+For a known upper bound \(q\) on average within-task disagreement, we give a
+confidence interval with a deterministic query cap of order
+\((q+\Delta)\epsilon^{-2}\Delta^{-2}\log(1/\delta)\). With probability at
+least \(1-\delta\), it covers and its width is at most \(\epsilon\) plus the
+fraction of tasks whose true gap is within \(\Delta\) of the threshold.
+A fixed-panel lower bound matches this rate in a separated large-panel
+regime, even for adaptive task selection. An exact-tie lower bound explains
+why uniform coverage may prevent narrow intervals without separation. The
+three finite-sample theorems are machine-checked in Lean.
+\end{abstract}
+
+\section{Experiment and estimand}
+Let \(T\) be a finite set of \(M>0\) equally weighted tasks. A query to
+task \(i\) returns the binary outcomes of both models on a fresh randomized
+scenario with fixed joint law \(P_i\). Conditional on the chosen task, each
+query is a fresh draw. The query algorithm sees the four outcomes, not a
+scenario identifier or free information about latent task types. It may
+use finite independent random seeds and choose task IDs adaptively.
+Set
+\[
+ \begin{gathered}
+ D=A-B,\quad \mu_i=\E_i D,\quad v_i=\Prb_i(D\ne0),\\
+ \theta_\tau=M^{-1}\sum_i\ind\{\mu_i>\tau\},\qquad
+ W=M^{-1}\sum_i\ind\{|\mu_i-\tau|\le\Delta\}.
+ \end{gathered}
+\]
+The design is given \(q\ge M^{-1}\sum_i v_i\). One query costs one pair of
+runs. Equal marginal scenario distributions matter: changing the
+coupling must not change the estimand. A shared task list alone is not
+the same as sharing a randomized scenario \emph{within} each task.
+
+For example, an average accuracy gain of two percentage points can mean a
+two-point gain on every task, or a twenty-point gain on one task in ten and
+no change elsewhere. A five-point threshold separates those situations:
+the target fractions are zero and one tenth, respectively.
+
+\section{Upper bound with a physical cap}
+\begin{thm}[Finite hard budget]\label{thm:upper}
+Let \(\Delta,\epsilon>0\). For positive integers \(m,N,B,k\) and
+an integer \(J\ge0\), suppose
+\[
+ m\Delta\ge1,\quad N\epsilon^2\ge295936,\quad
+ B\ge8N(3m+2m^2q),\qquad 4\,2^{-J}\le\epsilon/8.
+\]
+There is an interval procedure using at most \(2kB\) paired queries on
+\emph{every} execution. For every \(P\) satisfying the average discordance
+bound \(q\),
+\[
+ \Prb\{L\le\theta_\tau\le U,\ U-L\le W+\epsilon\}
+ \ \ge\ 1-2(7/8)^k .
+\]
+\end{thm}
+For \(0<\Delta,\epsilon\le1\) and \(0<\delta\le1/4\), take
+\(m=\lceil1/\Delta\rceil\), \(N=\lceil295936/\epsilon^2\rceil\),
+\(B=\lceil8N(3m+2m^2q)\rceil\), \(k=\lceil 8\log(2/\delta)\rceil\),
+and any \(J\) meeting the bias inequality. This gives total cap
+\(O((q+\Delta)\epsilon^{-2}\Delta^{-2}\log(1/\delta))\).
+These constants are proof constants, not recommended deployment settings.
+
+\paragraph{Smooth brackets.}
+Let \(x_+=\max(x,0)\), \(S(x)=2x_+^2-4(x-1/2)_+^2+2(x-1)_+^2\),
+and \(f_a(x)=S((x-a)/\Delta)\).
+The function \(S\) increases from zero to one on \([0,1]\) and is
+constant outside that interval. Thus \(f_\tau\le\ind\{x>\tau\}\le
+f_{\tau-\Delta}\), with bracket difference bounded by
+\(\ind\{|x-\tau|\le\Delta\}\). Directly from the quadratic pieces (or the
+Lipschitz derivative) one has
+\[
+ |f_a((x+y)/2)-(f_a(x)+f_a(y))/2|\le (x-y)^2/\Delta^2.
+\]
+The first-order Taylor remainder is at most \(4(x-y)^2/\Delta^2\).
+In particular if \(\bar D\) averages \(b\) independent draws
+from a task with mean \(\mu\), then
+\(\bigl|\E f_a(\bar D)-f_a(\mu)\bigr|\le4v/(b\Delta^2)\).
+
+\paragraph{A randomly chosen correction.}
+Draw a uniform task and, when a level is run, take \(m\) pilot draws.
+If \(K\) are discordant, set \(b_0=m(K+1)\). Fresh samples are independent
+of the pilot. For a task with discordance \(v\), \(K\sim\operatorname{Bin}(m,v)\).
+Writing \(R=v/(b_0\Delta^2)\), we have
+\[
+ \E b_0=m+m^2v,\qquad \E R\le1,\qquad \E R^2\le2 .
+\]
+Indeed \(R\le mv/(K+1)\). The shifted binomial identities give
+\(\E[1/(K+1)]\le1/((m+1)v)\) and
+\(\E[1/((K+1)(K+2))]\le1/((m+1)(m+2)v^2)\) for \(v>0\);
+use \(1/(K+1)^2\le2/((K+1)(K+2))\). The \(v=0\) case is immediate.
+
+Choose \(j\in\{0,\dots,J\}\) with probability \(p_j=(2/3)3^{-j}\);
+with the remaining probability output zero and make no queries.
+At \(j=0\) output \(f_a(\bar D_{b_0})/p_0\). At \(j=u+1\) take two fresh
+batches of size \(b=b_0 2^u\) with means \(X,Y\). Output
+\(\{f_a((X+Y)/2)-(f_a(X)+f_a(Y))/2\}/p_{u+1}\).
+After cancellation of \(p_j\), the expected corrections telescope.
+The bias to the panel mean of \(f_a(\mu_i)\) is at most \(4\,2^{-J}\).
+
+For the second moment, expanding the sum of independent centered
+differences gives \(\E[(bX-bY)^4\mid i,K]\le12b^2v^2+8bv\).
+The antithetic inequality gives an unscaled correction squared moment at
+most \(12v^2/(b^2\Delta^4)+8v/(b^3\Delta^4)\).
+Since \(b\Delta\ge2^u\), averaging over the pilot gives at most
+\(32\,4^{-u}\). Dividing by \(p_{u+1}\) in the total squared moment and
+summing bounds it by \(1/p_0+144\sum_{u\ge0}(3/4)^u\le578\).
+The mean cost is at most \(3m+2m^2q\): the cost conditional on
+\(i,K,j\) is \(m+2^j b_0\), and \(\sum_{j\ge0}p_j2^j=2\).
+
+\paragraph{From mean cost to deterministic cost.}
+Average \(N\) independent replicates in a block. Chebyshev bounds the
+probability of exceeding error \(\epsilon/8\) from the replicate
+expectation by \(1/8\). Abort the \emph{whole} block before query \(B+1\)
+if needed and return zero in that case. Couple to the full execution;
+the expected depth gives another \(1/8\) failure by Markov. A block is
+therefore bad with probability at most \(1/4\), and never uses more than
+\(B\) queries. In \(k\) independent blocks with \(F\) bad blocks,
+\(\E 4^F\le(7/4)^k\). Median failure implies \(2F\ge k\), so its
+probability is at most \((7/8)^k\). Combining the bias bound with the
+median, estimate each bracket expectation to error \(\epsilon/4\).
+Subtract \(\epsilon/4\) from the lower estimate and add \(\epsilon/4\)
+to the upper estimate. If inverted, return \([0,1]\); this does not
+occur on the two good events. Union bounding finishes the proof.
+
+\section{Lower bounds}
+\begin{thm}[Adaptive query lower bound]\label{thm:lower}
+Assume \(0<q\le1,\ |\tau|\le q/2,\ 0<\Delta\le q/4,\
+0<\epsilon\le1/16,\ 0<\delta\le1/4,\ M\epsilon^2\delta\ge1\).
+If a finite randomized adaptive algorithm with cap \(Q\) uniformly returns
+a covering interval of width at most \(\epsilon\) with probability
+\(1-\delta\) over all fixed panels having \(v_i=q\) and
+\(|\mu_i-\tau|>\Delta\) for every \(i\), then
+\[
+ Q\ \ge\ \frac{q}{1152\,\epsilon^2\Delta^2}
+ \log\!\left(\frac{121}{320\delta}\right).
+\]
+\end{thm}
+For the hard class let \(\mu_i=\tau\pm(3/2)\Delta\) with corresponding
+discordant cells \((q+\mu_i)/2,(q-\mu_i)/2\) and agreement cells
+\(1-q,0\). Place independent signs on tasks under two priors, whose
+probabilities of a positive sign are \(a_\pm=1/2\pm2\epsilon\).
+Under either prior the empirical fraction concentrates within \(\epsilon\)
+of its prior center except with probability at most
+\(1/(4M\epsilon^2)\le\delta/4\).
+The event \(E=\{L\ge1/2\}\) consequently has probability at least
+\(1-5\delta/4\) under the plus mixture and at most \(5\delta/4\)
+under the minus mixture.
+
+For a history with positive likelihood, posterior signs factor by task.
+For likelihood values \(x,y\ge0\) for plus and minus signs of the
+queried task, the posterior at prior \(a\) is
+\(ax/(ax+(1-a)y)\). Under the two symmetric priors the posterior
+probabilities differ by at most \(4\epsilon\), including the limiting
+one-sign cases. Histories with zero likelihood under either mixture
+are null under both and may use the same fallback law. Hence conditional
+predictive means differ by at most \(12\epsilon\Delta\).
+Both discordant cells are at least \(q/16\); agreement masses are
+identical. Thus the one-observation likelihood square sum
+\(\sum_{o:P_-(o)>0}P_+(o)^2/P_-(o)\) is at most
+\(r=1+1152\epsilon^2\Delta^2/q\).
+At each adaptive tree node, weighted Cauchy--Schwarz and induction
+give \(\Prb_+(E)^2\le r^Q\Prb_-(E)\), also after averaging over
+independent random seeds. Therefore
+\(r^Q\ge121/(320\delta)\) and \(\log(1+x)\le x\) gives the claim.
+The upper and lower rates match up to constants under these assumptions,
+where \(W=0\) and \(q+\Delta\) is comparable to \(q\).
+
+\begin{thm}[Exactly tied tasks]\label{thm:ties}
+Consider any finite capped randomized protocol that covers uniformly
+over all laws with the same task-wise discordance as a given law \(P\).
+If every task tied at \(\tau\) has positive mass on \(D=-1\), then
+at \(P\) the reported interval has width at least the fraction of
+exactly tied tasks with probability at least \(1-2\delta\).
+\end{thm}
+Shift a small mass \(s>0\) from \(D=-1\) to \(D=+1\) on precisely
+the tied tasks. This leaves discordance unchanged and raises the
+target by exactly the tie fraction. For any event the original
+and perturbed probabilities differ by at most \(Qs\) under a cap \(Q\),
+by tree induction. Uniform coverage in the perturbed panel transfers
+back to \(P\) as \(s\downarrow0\); intersect with coverage at \(P\).
+This proves an obstruction at exact ties, not a full lower bound
+on the \(\Delta\)-band term for every panel.
+
+\section{What to pair in practice}
+Choose controllable scenario variation that has a plausible common effect
+on both models, such as question variants, and keep marginals unchanged.
+If outcomes are conditionally independent given the scenario, moving
+from independent to shared scenarios changes \(v_i\) by twice the
+scenario covariance of the two success probabilities: positive
+covariance makes sharing helpful, negative covariance does the opposite.
+This is a standard common-random-numbers identity. It suggests
+measuring discordance in a pilot, not assuming pairing helps.
+
+As a retrospective illustration, we replayed the author-published
+GSM-Plus \cite{gsm} MetaMath-13B and MetaMath-70B outputs at a
+\href{https://github.com/qtli/GSM-Plus/tree/c4c8e3e9ec2cf2f24b54e0021608e6be73df07b7/results}{pinned repository commit}.
+Matching exact question, perturbation type and reference, we retain
+9,789 variant pairs from 1,319 original problems. Define each task's
+scenario law as uniform on its retained variants and weight tasks
+equally. With the same variant the mean discordance is \(0.21759\);
+with independently selected variants for the two models it is \(0.41388\).
+Sharing increases discordance on 82 tasks. At \(\tau=.10,\Delta=.05\),
+about \(22.67\%\) of the task gaps fall in the closed band.
+These are descriptive computations on archived outcomes, not fresh model
+runs, an algorithmic speed benchmark, or a claim of saved API calls.
+Extra scenario information, richer observations and cached outputs
+may alter the comparison beyond the oracle studied here.
+
+\section{Relation to earlier work and verification}
+Lee and Valiant \cite{lv} prove optimal adaptive bounds for separated
+mixtures of unknown Bernoulli coins; the constant-disagreement subclass
+of the present lower-bound oracle is related by erasing signed draws.
+Nested threshold probabilities and adaptive multilevel estimators were
+studied by Giles and Haji-Ali \cite{gh} and Haji-Ali, Spence and
+Teckentrup \cite{hst}; the randomized correction uses the
+antithetic telescoping framework of Blanchet and Glynn \cite{bg}.
+Ye \cite{ye} studies fixed-benchmark binomial mixtures and marginal
+confidence regions; subtracting marginal prevalences is a different
+estimand from the prevalence of a paired gap.
+Yang \cite{yang} studies paired inference for pass@\(\!k\) curves rather
+than the allocation of an adaptive query budget for the present target.
+We did not find the combination of a hard cap controlled by heterogeneous
+average paired discordance, finite-sample width without a margin
+distribution assumption, and a matching separated finite-panel
+lower bound in the sources checked. This is a scoped literature finding,
+not a claim that paired inference or nested threshold estimation is new.
+
+The exact finite statements of Theorems \ref{thm:upper}--\ref{thm:ties}
+are in \texttt{UpperBound.lean}, \texttt{LowerBound.lean}, and
+\texttt{TieWidth.lean}, respectively. The exact-tie formal theorem
+also accepts weighted tasks. All three declarations use only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}
+with pinned Lean 4.19.0 and Mathlib. External review is pending.
+
+\begin{thebibliography}{9}\small
+\bibitem{lv} J. C. H. Lee and P. Valiant.
+\textit{Uncertainty about Uncertainty: Optimal Adaptive Algorithms for Estimating Mixtures of Unknown Coins}.
+SODA, 2021. \href{https://arxiv.org/abs/1904.09228}{arXiv:1904.09228}.
+\bibitem{gh} M. B. Giles and A.-L. Haji-Ali.
+\textit{Multilevel Nested Simulation for Efficient Risk Estimation}.
+SIAM/ASA Journal on Uncertainty Quantification, 2019.
+\href{https://arxiv.org/abs/1802.05016}{arXiv:1802.05016}.
+\bibitem{hst} A.-L. Haji-Ali, J. Spence and A. Teckentrup.
+\textit{Adaptive Multilevel Monte Carlo for Probabilities}.
+\href{https://arxiv.org/abs/2107.09148}{arXiv:2107.09148}.
+\bibitem{bg} J. Blanchet and P. W. Glynn.
+\textit{Unbiased Monte Carlo for Optimization and Functions of Expectations via Multi-level Randomization}.
+Winter Simulation Conference, 2015.
+\href{https://web.stanford.edu/~glynn/papers/2015/BlanchetG15.html}{Author copy}.
+\bibitem{ye} K. Ye.
+\textit{Variance-adaptive confidence regions for fixed-benchmark binomial mixtures, with application to LLM evaluation}.
+2026. \href{https://arxiv.org/abs/2611.21266}{arXiv:2611.21266}.
+\bibitem{yang} C. Yang.
+\textit{When Pass@k Crossovers Are Real---and Why: Paired Inference and the Markov Kernel of RLVR}.
+2026. \href{https://arxiv.org/abs/2609.22547}{arXiv:2609.22547}.
+\bibitem{gsm} Q. Li et al.
+\textit{GSM-Plus: A Comprehensive Benchmark for Evaluating the Robustness of LLMs as Mathematical Problem Solvers}.
+ACL, 2024. \href{https://arxiv.org/abs/2402.19255}{arXiv:2402.19255}.
+\end{thebibliography}
+\end{document}

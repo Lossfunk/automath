@@ -1,0 +1,7 @@
+import UpperBound
+import LowerBound
+import PairingPilot
+
+#print axioms PairedDiscordance.finite_panel_comparison_upper
+#print axioms PairedDiscordance.finite_panel_comparison_lower
+#print axioms PairedDiscordance.exact_tie_width_finite
