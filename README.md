@@ -31,6 +31,14 @@ For a uniformly chosen input, rational near-misses determine how often two gener
 - [One-pass decision-tree splits without random sampling](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/): merge small summaries across machines and choose one near-optimal split for bounded-integer regression or binary classification. The scope is one split, not building a whole tree faster.
 - [The best design for estimation can be bad at picking a winner](preprints/An-exactly-D-optimal-comparison-design-can-slow-winner-identification-November-26-2026/): in a concrete two-world example, an exactly D-optimal comparison design needs a number of observations growing with the candidate set, while one deliberately chosen comparison reaches lower error.
 
+## Browse three current clusters
+
+These are concentrations in the archive, not the boundaries of the research program.
+
+- **Evaluation and experiment design:** [paired model evaluation](preprints/How-Often-Is-One-Model-Better-November-28-2026/), [pluralistic leaderboards](preprints/A-per-user-comparison-lower-bound-for-pluralistic-leaderboards-November-28-2026/), [comparison design for finding a winner](preprints/An-exactly-D-optimal-comparison-design-can-slow-winner-identification-November-26-2026/), [variance-based scheduling](preprints/Prior-variance-scheduling-has-no-uniform-D-efficiency-guarantee-November-26-2026/), and [Big Stick randomization](preprints/Exact-worst-case-variance-for-Big-Stick-randomization-November-26-2026/).
+- **Streaming algorithms:** [one-pass tree splits](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/), [mergeable quantiles](preprints/Deterministic-fully-mergeable-quantiles-without-a-known-horizon-November-26-2026/), [limits of exactly reproducible sketches](preprints/A-rank-lower-bound-for-exactly-reproducible-streaming-sketches-November-26-2026/), and [two versus three passes with catalytic memory](preprints/A-two-versus-three-pass-memory-gap-for-affine-catalytic-streams-November-26-2026/).
+- **Flint Hills–type series:** [exact upper tails](preprints/Exact-upper-tails-for-two-generalized-Flint-Hills-series-November-26-2026/), [rational versus irrational shifts](preprints/Rational-and-irrational-phases-have-different-Flint-Hills-tails-November-27-2026/), and [the transition at exponent one](preprints/A-transition-at-exponent-one-in-shifted-Flint-Hills-tails-November-27-2026/).
+
 ## What has been checked?
 
 The featured mathematical claims have Lean proofs. Each linked folder gives the statement, assumptions, preprint, and instructions to reproduce the check. Lean verification, evidence of novelty, external review, and practical validation are different things; a result’s folder is the source for its status.
