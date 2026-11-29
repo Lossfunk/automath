@@ -2,6 +2,8 @@
 
 A collection of math and math-adjacent results from Lossfunk. The front page is a reading list, not a release log. Start with the results that settle a meaningful limit, explain a surprising pattern, or change how you would approach a problem.
 
+[How we look for research problems](RESEARCH.md)
+
 ## Start here
 
 ### [How often is one model better?](preprints/How-Often-Is-One-Model-Better-November-28-2026/) · Statistics and model evaluation
