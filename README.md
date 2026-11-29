@@ -1,15 +1,36 @@
-# math
+# vibemath
 
-This is a collection of math and math-adjacent results from Lossfunk.
+A collection of math and math-adjacent results from Lossfunk. The front page is a reading list, not a release log. Start with the results that settle a meaningful limit, explain a surprising pattern, or change how you would approach a problem.
 
-## Featured results
+## Start here
 
-- [Matrix sign with fewer multiplications](preprints/A-fixed-gap-multiplication-separation-for-polynomial-matrix-sign-November-27-2026/): At a fixed spectral gap, repeated cubic steps need about 48% more multiplications asymptotically to match the new construction's certified error. The [sharp endpoint bound](preprints/A-fixed-gap-multiplication-separation-for-polynomial-matrix-sign-November-27-2026/supplement/optimality/) establishes local optimality among independently evaluated stages using at most four products each. These are exact-arithmetic results, not runtime claims.
-- [How many comparisons does a fair leaderboard need?](preprints/A-per-user-comparison-lower-bound-for-pluralistic-leaderboards-November-28-2026/): With polynomially many users, selecting a locally stable top $k$ needs $\Omega(k/\log k)$ comparisons per user in the worst case, even when queries adapt. A companion bound shows that the total budget must scale with the number of candidates.
-- [Exact erasure tradeoff for codes with two-read recovery](preprints/The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/): The optimal recovery curve at every survival size, with a [Reed–Solomon construction](preprints/The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/polynomial-alphabet/) that attains it over quadratic-size alphabets.
-- [Deterministic one-pass decision-tree splits](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/): Finds a near-optimal split using summaries that merge across disjoint shards, with guarantees for bounded-integer regression and binary classification.
-- [Exact tails for generalized Flint Hills series](preprints/Exact-upper-tails-for-two-generalized-Flint-Hills-series-November-26-2026/): Gives the leading probability of a large sum for uniform inputs. The [shifted-series result](preprints/A-transition-at-exponent-one-in-shifted-Flint-Hills-tails-November-27-2026/) shows that the ordering of rational and irrational phases reverses as the pole exponent crosses one.
+### [How often is one model better?](preprints/How-Often-Is-One-Model-Better-November-28-2026/) · Statistics and model evaluation
 
-Each preprint folder contains the paper, Lean sources, and verification instructions. Lean verification and external review are separate.
+A two-point average gain could mean one model is slightly better everywhere, or much better on a small slice of tasks. This result estimates the fraction of tasks on which it wins by a meaningful margin, under a hard cap on paired model calls. The bound depends on how often paired runs disagree; in the separated regime, even adaptive task selection cannot beat the rate beyond constant factors. **Why it matters:** it gives benchmark designers a different question to report and a way to budget the measurements. The theorem does not establish savings on live API calls.
+
+### [The exact erasure tradeoff for two-read storage](preprints/The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/) · Coding theory
+
+Suppose each message symbol can be read from a fixed pair of stored symbols. After some stored symbols are lost, how many original symbols can still be determined? The paper gives an exact worst-case curve at every survival size: the lower limit applies even to nonlinear codes, and one construction attains it across the curve. A [Reed–Solomon supplement](preprints/The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/polynomial-alphabet/) achieves the same curve over a quadratic-size alphabet. **Why it matters:** it exposes the unavoidable cost of cheap individual reads, rather than certifying one construction against a loose bound. The model is erasure, not corruption.
+
+### [What does a pluralistic leaderboard cost?](preprints/A-per-user-comparison-lower-bound-for-pluralistic-leaderboards-November-28-2026/) · Social choice and experiment design
+
+A shortlist can have good average ratings and still leave out an option that a substantial group prefers to every option on the list. For a size-$k$ shortlist and polynomially many users, the stated stability guarantee needs $\Omega(k/\log k)$ comparisons per user in the worst case, even when questions are chosen adaptively. **Why it matters:** more respondents are not always a substitute for asking each respondent more. This is a worst-case limit for fixed strict rankings, not a claim about every real leaderboard.
+
+### [Fewer multiplications for matrix sign](preprints/A-fixed-gap-multiplication-separation-for-polynomial-matrix-sign-November-27-2026/) · Numerical linear algebra
+
+At a fixed spectral gap, repeated odd-cubic stages can need about 48% more nonscalar multiplications to match the [four-product construction’s certified error](preprints/A-fixed-gap-multiplication-separation-for-polynomial-matrix-sign-November-27-2026/supplement/). A [separate sharp bound](preprints/A-fixed-gap-multiplication-separation-for-polynomial-matrix-sign-November-27-2026/supplement/optimality/) identifies the best balanced local endpoint order for independently evaluated stages with at most four products each. **Why it matters:** it gives algorithm designers a reason to look beyond cubics and a precise benchmark for small polynomial stages. This is an exact-arithmetic comparison, not a runtime or floating-point stability result.
+
+### [Exact tails for Flint Hills–type series](preprints/Exact-upper-tails-for-two-generalized-Flint-Hills-series-November-26-2026/) · Number theory and probability
+
+For a uniformly chosen input, rational near-misses determine how often two generalized Flint Hills sums take very large values. The paper gives the leading tail constants, and a [shifted-series result](preprints/A-transition-at-exponent-one-in-shifted-Flint-Hills-tails-November-27-2026/) finds that the ordering of rational and irrational shifts reverses at pole exponent one. **Why it matters:** it explains how changing the singularity changes which arithmetic structure dominates rare events. This is a distributional result, not a pointwise result about the classical input.
+
+## Two short reads
+
+- [One-pass decision-tree splits without random sampling](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/): merge small summaries across machines and choose one near-optimal split for bounded-integer regression or binary classification. The scope is one split, not building a whole tree faster.
+- [The best design for estimation can be bad at picking a winner](preprints/An-exactly-D-optimal-comparison-design-can-slow-winner-identification-November-26-2026/): in a concrete two-world example, an exactly D-optimal comparison design needs a number of observations growing with the candidate set, while one deliberately chosen comparison reaches lower error.
+
+## What has been checked?
+
+The featured mathematical claims have Lean proofs. Each linked folder gives the statement, assumptions, preprint, and instructions to reproduce the check. Lean verification, evidence of novelty, external review, and practical validation are different things; a result’s folder is the source for its status.
 
 [Browse all preprints and Lean proofs](preprints/)
