@@ -6,3 +6,9 @@
 - Our [earlier supplement](../The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/near-full-higher-locality/) supplies the low-degree structure and the (15r) comparator. It is credited and included as a Lean dependency. The additional local overlap obstructions and the shared elevated-incidence budget give the new inequalities.
 
 The cubical incidence layout is combined with the already established prescribed-support finite-field realization. We do not claim novelty for the cube, Reed–Solomon codes, or the general rebasing theorem.
+
+## Fixed-gap revision
+
+The new claim concerns minimum redundancy at the fixed gap eight, not the older target growing with redundancy. We checked the original unshardable-codes preprint, references on sparse rebasing, and neighboring terminology (fixed redundancy, co-erasure, LRC, graded data availability). The original contains locality-vs-gap bounds, sparse rebasing, and asymptotic rate constructions, but we found no matching exact dimension thresholds. Maximally recoverable local reconstruction codes and graded data availability study different recovery criteria. The standard ingredients, including Reed–Solomon evaluation and disjoint union of support layouts, are not claimed as new. A literature search does not establish global priority.
+
+The quadratic-alphabet proof section concerns non-cancellation on erased-coordinate witness rays after a sparse rebase. This differs from merely prescribing support in an MDS generator matrix. We checked [Amireddy et al.](https://arxiv.org/html/2611.29925v1), [small-field constrained Reed–Solomon matrices](https://arxiv.org/abs/1808.06306), and [Lovett's sparse MDS paper](https://epubs.siam.org/doi/10.1137/20M1323345). We found no matching statement for this fixed-gap frontier or this quadratic-extension guarantee in the sources checked. The counting and determinant steps are standard ingredients; the specific realization guarantee is the claim.

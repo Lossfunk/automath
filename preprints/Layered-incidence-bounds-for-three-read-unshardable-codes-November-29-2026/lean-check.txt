@@ -1,27 +1,139 @@
-Clean build: exit 0 (temporary output directory; no project .olean reused).
+Clean build: 74 modules, isolated output, source hashes unchanged.
 Pinned mathlib: c44e0c8ee63ca166450922a373c7409c5d26b00b.
 
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking QuadraticSupport
+Checking QuadraticRS
+Checking QuadraticField
+Checking QuadraticTypes
+Checking QuadraticIntervals
+All 74 modules verified in isolated output; source hashes unchanged.
+
 Checking Code
+Code.lean:21:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.mem_determined':
+  [Fintype A]
+  [Fintype V]
+  [DecidableEq M]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype V] [DecidableEq M] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Code.lean:26:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.determines_mono':
+  [Fintype A]
+  [Fintype M]
+  [Fintype V]
+  [DecidableEq M]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype M] [Fintype V] [DecidableEq M] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Code.lean:31:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.projection_capacity':
+  [Fintype M]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Code.lean:60:2: warning: try 'simp at hc' instead of 'simpa using hc'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 'Unshardable.projection_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking RecoveryGraph
+RecoveryGraph.lean:21:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.mem_vtx':
+  [Fintype I]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+RecoveryGraph.lean:29:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.mem_inside':
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+RecoveryGraph.lean:61:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.walk_cross':
+  [Fintype I]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'Unshardable.component_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking Assemble
+Assemble.lean:11:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.pool_insert':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'Unshardable.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking Balance
 'Unshardable.exists_large_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking Converse
+Converse.lean:12:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.edge_end_eq':
+  [Fintype I]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Converse.lean:60:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.vc_le_ec_succ':
+  [Fintype (Component D)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype (Component D)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'Unshardable.graph_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking CodeConverse
 'Unshardable.locality_two_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking Weighted
+Weighted.lean:22:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.wdist_comm':
+  [Fintype A]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Weighted.lean:26:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.wdist_triangle':
+  [Fintype A]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Weighted.lean:74:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.local_injective':
+  [Fintype A]
+  [Fintype M]
+  [Fintype V]
+  [DecidableEq A]
+  [DecidableEq M]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype M] [Fintype V] [DecidableEq A] [DecidableEq M] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'Unshardable.gap_gives_weighted_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking Balls
+Balls.lean:20:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.diff_perturb':
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'Unshardable.card_ballData' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.weighted_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking LowDegree
+LowDegree.lean:30:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.binomial_layer_volume':
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+LowDegree.lean:49:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.degree_sum':
+  [DecidableEq M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'Unshardable.binomial_layer_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.fixed_alphabet_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking PrescribedRS
 'PrescribedRS.pivotRows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrescribedRS.weight_no_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -31,39 +143,123 @@ Checking PrescribedRS
 'PrescribedRS.decoder_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrescribedRS.realizes_from_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrescribedRS.realizes_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking GreedyAnchors
+GreedyAnchors.lean:12:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.avoid_translates':
+  [FiniteDimensional F X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+GreedyAnchors.lean:51:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.increase_rank':
+  [Fintype F]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [Fintype X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+GreedyAnchors.lean:64:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.anchored_insert':
+  [Fintype F]
+  [Fintype X]
+  [FiniteDimensional F X]
+  [Fintype J]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [Fintype X] [FiniteDimensional F X] [Fintype J] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'Unshardable.generic_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking OffsetSpan
+OffsetSpan.lean:23:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.pivot_mem':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+OffsetSpan.lean:30:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.pivot_group':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+OffsetSpan.lean:42:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.nonpivot_is_leaf':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+OffsetSpan.lean:82:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.diff_mem':
+  [Fintype M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'Unshardable.difference_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking RecoveryLinear
+RecoveryLinear.lean:11:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.offset_eval':
+  [Fintype M]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype M] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+RecoveryLinear.lean:78:4: warning: try 'simp at hc' instead of 'simpa using hc'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 'Unshardable.basis_mem_differences_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.survivalSpan_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking GenericCode
+GenericCode.lean:35:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.rank_survival_le':
+  [Fintype F]
+  [Fintype M]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [Fintype M] [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+GenericCode.lean:44:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.rank_add_at_most_one':
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+GenericCode.lean:128:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.pairEval_apply':
+  [Fintype F]
+  [DecidableEq M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [DecidableEq M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+GenericCode.lean:131:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.decode_span':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'Unshardable.anchors_for_all_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.decode_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking BalancedLayout
 'Unshardable.slots_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.card_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking Optimum
 'Unshardable.matching_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.exact_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking Final
 'Unshardable.integral_redundancy_threshold' depends on axioms: [propext, Quot.sound]
 'Unshardable.locality_two_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.high_rate_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking Curve
 'Unshardable.survival_curve_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.exact_survival_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking CurvePolynomial
 'PrescribedRS.realized_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrescribedRS.square_alphabet_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrescribedRS.hall_necessary_nonlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking NearFull
 'Unshardable.near_full_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.near_full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.minimum_length_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.optimum_requires_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.gap_from_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking SharperLength
 'Unshardable.basic_high_attachment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.attachments_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -71,34 +267,277 @@ Checking SharperLength
 'Unshardable.minimum_length_two_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.sharp_gap_requires_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.six_with_three_reads_requires_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking GeneralThreeReads
 'Unshardable.general_no_shared_unattached' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.three_reads_minimum_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.optimal_gap_three_reads_requires_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.eight_with_three_reads_requires_93_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking ThirdLayer
 'Unshardable.linked_parents_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.three_reads_four_plus_redundant_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.optimal_gap_three_reads_length_four_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking FieldTower
 'PrescribedRS.tower_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrescribedRS.prime_power_reed_solomon' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking PracticalCurve
 'PrescribedRS.prime_power_square_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrescribedRS.alphabet_22_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrescribedRS.sixty_two_over_22_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrescribedRS.fixed_design_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking NearFullField
 'Unshardable.prime_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking Examples
 'Unshardable.triples_covered30' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.all_triples30' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.exact_six_at_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.two_reads_at_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.three_reads_ceiling_at_two_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking CubeBasics
+
 Checking Cube31Slim
 'Unshardable.Cube31.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Checking CubeProduct
 'Unshardable.Cube31.exact_eight_at_length_ninety_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unshardable.Cube31.eighty_nine_survivors_hide_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FixedGap93
+'Unshardable.fixed_90_gap_eight_length_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.padding_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FixedGapFrontier
+'Unshardable.fixed_gap_eight_redundancy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightBlock13
+'Unshardable.GapEight.balanced_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightLayout
+'Unshardable.GapEight.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.GapEight.layouts_from_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.GapEight.realize_sized' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightConnected
+'Unshardable.GapEight.cover_of_clusters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.GapEight.checked_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightRooted
+'Unshardable.GapEight.cluster_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.GapEight.root_checked_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightPatch
+GapEightPatch.lean:12:0: warning: automatically included section variable(s) unused in theorem 'Unshardable.GapEight.coverage_patch':
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Unshardable.GapEight.coverage_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightCubeBase
+'Unshardable.GapEight.cube_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed0
+'Unshardable.GapEight.Seed0.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed1
+'Unshardable.GapEight.Seed1.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed2
+'Unshardable.GapEight.Seed2.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed3
+'Unshardable.GapEight.Seed3.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed4
+'Unshardable.GapEight.Seed4.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed5
+'Unshardable.GapEight.Seed5.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed6
+'Unshardable.GapEight.Seed6.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed7
+'Unshardable.GapEight.Seed7.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed8
+'Unshardable.GapEight.Seed8.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed9
+'Unshardable.GapEight.Seed9.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed10
+'Unshardable.GapEight.Seed10.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed11
+'Unshardable.GapEight.Seed11.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSeed12
+'Unshardable.GapEight.Seed12.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightComplete
+'Unshardable.GapEight.fixed_gap_eight_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.fixed_gap_eight_redundancy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightFour
+'Unshardable.GapEightFour.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.GapEightFour.realize_sized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.GapEightFour.lower_below_90' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightSmall12
+'Unshardable.GapEightFour.Small12.exact_44_at_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightCyclic5
+'Unshardable.GapEightFour.cy_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+GapEightCyclic5.lean:164:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Unshardable.GapEightFour.cyDropSized' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GapEightArc13
+'Unshardable.GapEightFour.arc13' depends on axioms: [propext]
+
+Checking GapEightArc14
+'Unshardable.GapEightFour.arc14' depends on axioms: [propext]
+
+Checking GapEightArc15
+'Unshardable.GapEightFour.arc15' depends on axioms: [propext]
+
+Checking GapEightArc16
+'Unshardable.GapEightFour.arc16' depends on axioms: [propext]
+
+Checking GapEightArc17
+'Unshardable.GapEightFour.arc17' depends on axioms: [propext]
+
+Checking GapEightArc18
+'Unshardable.GapEightFour.arc18' depends on axioms: [propext]
+
+Checking GapEightArc19
+'Unshardable.GapEightFour.arc19' depends on axioms: [propext]
+
+Checking GapEightArc20
+'Unshardable.GapEightFour.arc20' depends on axioms: [propext]
+
+Checking GapEightArc21
+'Unshardable.GapEightFour.arc21' depends on axioms: [propext]
+
+Checking GapEightArcSplit
+
+Checking GapEightArc22
+'Unshardable.GapEightFour.arc22' depends on axioms: [propext, Quot.sound]
+
+Checking GapEightArc23
+'Unshardable.GapEightFour.arc23' depends on axioms: [propext, Quot.sound]
+
+Checking GapEightArc24
+'Unshardable.GapEightFour.arc24' depends on axioms: [propext, Quot.sound]
+
+Checking GapEightFourComplete
+'Unshardable.GapEightFour.interval_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.GapEightFour.lower_below_90' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking QuadraticSupport
+'PrescribedRS.pivotRows_local_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.quadratic_bad_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.grid_two_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.quadratic_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.theta_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking QuadraticRS
+'PrescribedRS.quadratic_RS_with_checked_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.quadratic_RS_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.quadratic_RS_at_three_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking QuadraticField
+'Unshardable.prime_quadratic_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.prime_quadratic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking QuadraticTypes
+'Unshardable.prime_quadratic_finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.quadratic_ninety_at_ninety_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.quadratic_forty_four_at_forty_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking QuadraticIntervals
+'Unshardable.fixed_gap_eight_three_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.fixed_gap_eight_four_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean source SHA-256 hashes:
+3d90fa3d45afdb7d268770cd5cf470439bbfe0e5f005521c57d5902623f95453  Assemble.lean
+9f6ccad188abccdaac8f3ea0a2650632b7af93fa62a7ef877bd7c4d124ad135f  Balance.lean
+9369937dc4eeda6bf531a72c5109564b1159c82f931195e55253076d57ce26f2  BalancedLayout.lean
+992cf22e7cde4b2bf243b5a328c5bfdd21b1e7a78b38d1a0eccd7bd32da6a54c  Balls.lean
+42c6d5738f6767cc581d4f390f6ef8796a0f8503a036696b54f0e27a9fed74c1  Code.lean
+a8c548a064f52bd758efe0bfd3f2d4fa63386abd9a8b15743feabe3a2c98e74f  CodeConverse.lean
+c669781338db9cbd9a9782e1d78cc8d3f712630437482b169dfdf5677888d3ad  Converse.lean
+48f6143bc1f263896b5669285d87614abd19d4c2f414d3dc2badc9b06c36b3de  Cube31Slim.lean
+c7cfe24252203bee698be058d6d6a51606c07e26aec784640af43959f1f08257  CubeBasics.lean
+9cbaf2b2c14d7286f894daa1430b4b36817551cae6a6ab8f7454a291eab1e0e2  CubeProduct.lean
+68989ae533bdf0da74f6e8c94ab070ddd5f64542a5a9ab5427f6ec54aca22a4d  Curve.lean
+5bb47b62de2fcac73e349c3156ab8f87f0ffc47472d3d0a1c824c0cf5f23731a  CurvePolynomial.lean
+78599cf05bf7861a21d52a8418533127c95b4da47a606b863a60d43643f18821  Examples.lean
+85b6ec4d1bc3832ccf9a5da914f9b7895e49348033a784b166a26f72588e06f4  FieldTower.lean
+0031b5b3cd23263323c002ea1d1b23f485b72287e19296f96bfe83dab1e5d1e6  Final.lean
+90939814e2ac361886948c45523caf7228cd8954fd660189de67ed2106e7d7b7  FixedGap93.lean
+95f13e39c07567e717202d4b01c6d79c965d6062ec4e8adb6189d8be5b962c08  FixedGapFrontier.lean
+2ea9580736ae51120eeaf1ddfd6381200f4dfc34ea142bddd159572c6f101367  GapEightArc13.lean
+a75f214a8d6beb61ef4a493741c2ffd9fc90bb66d8870bcba56f58428fe82090  GapEightArc14.lean
+7bce9c005f41bf18f5fdc497e4d7c289c84d9f9974ab33dce358f49dd9afaa12  GapEightArc15.lean
+2988b48a7bf2b61a7bf6420af36c544a6a17fd27646bbf94b9991357bc64bc9e  GapEightArc16.lean
+4d1437682b4b4befb7cdbb5386c005eeda419c15545c744a556c293ee9a49635  GapEightArc17.lean
+cbd76891e02b5ce884fb093a01fa8584e7009ba573a0bf6f9e610cbb3506832b  GapEightArc18.lean
+7c2f97d6326c27313992fc9165a42516d99fab07a8aed5dbd5cc4b4e12565d8c  GapEightArc19.lean
+4109726f1ede08ea72fe53568c70a611bb8a63de71cf085fdafb7acd7850e7bd  GapEightArc20.lean
+6a69b2c2a36ddf93631aedd7ac86f0afbc4116f821df8056ef924e306c6831c0  GapEightArc21.lean
+2bf94adf1bf93bc68d902054338a1225c0c5a787d79ebc32a9898966a501d4a5  GapEightArc22.lean
+86b8817aa208f2c1595254811e1106fa2802405ad8d4a74b5c38400cb0ebb61a  GapEightArc23.lean
+167e9b3eb878ef743936447f1e9adf431eaddb6adc373e5188028ecc83d7b495  GapEightArc24.lean
+d933552254e4552fd53aaf9434864b7deda0ecd2135e3bb492ae845098c4d3a0  GapEightArcSplit.lean
+7a730f8a99f3c400e88d8458951c1b3717c0a668c58500b80d6051891459fe9d  GapEightBlock13.lean
+df38e89eef7f9514143fe68e55705df61121157900de0a8f3d5fb5a3f8eb0dd8  GapEightComplete.lean
+aa9bd3d25f05ea12269ae46b6fa1293b5122f45ab5965ee4185f9522699bc0a3  GapEightConnected.lean
+407f13a0652669a7e1b082883f69927030c59f9556dd643128530b3f722b0b1e  GapEightCubeBase.lean
+bc5a70042e97d26eaafbf81701c8020688c94f0a093730008f0182e7d3307901  GapEightCyclic5.lean
+b5c9d77d82ea1106002c1c235610e5a01691009c5c9938c78a68b39d33be1495  GapEightFour.lean
+7b7c8aaf1ac41ba6e205b0b9b359c5a0bdb2d615ee504cf55ec6492e93bd0176  GapEightFourComplete.lean
+f18e644773e31402ee023a7d15caab4b216a8d974e4944c014c603b5237c024f  GapEightLayout.lean
+c9f1459ff77d722e6026b7f82312664d130434c65cf85e92404ab27b8f756777  GapEightPatch.lean
+a17a4f7ceb11dec4ef02675459a8695a12a1027c04bf2123ad7055bcc752bb93  GapEightRooted.lean
+3ac517ad195295d6800648e310319a0644b1f5d2d17ed262956ef879949258ff  GapEightSeed0.lean
+b4747f511d8ae863dcad8dbbb853676d2877e5358fa3f56e0591b7ad4a4f2226  GapEightSeed1.lean
+b7d3f237d994b47161836c587633c07f27cd24734d951b27b30c3128006d01da  GapEightSeed10.lean
+386fef5af7760652824346fa654f15086581aa2dda360acb0257ea7ae96d9887  GapEightSeed11.lean
+2381c0e42fc7a972de3055e323722ef01b9a6b13e060e654e099d40643b89776  GapEightSeed12.lean
+35eaba170c805c9f573c650b7fca4892d7b7019294805fbaa0f84bab4bcba09b  GapEightSeed2.lean
+fb3bee809fb3b88e78b1cf02d07d514d75297c80899ed9ceb75de570c9d95ae4  GapEightSeed3.lean
+21b491ee98ee6637c868e86f73e6ecc7a5a5addda9e636bb4f5178ccb63cb80b  GapEightSeed4.lean
+be275649bfddc5185f585bb3d6d951d91cba7bfd53ce1a752d25a18f04fed859  GapEightSeed5.lean
+ec33089b0f513a93c41e5879b1669a75d27953827cf53c9423e5ba22f225750a  GapEightSeed6.lean
+0374f318e598a9f180da0aca9c22cb079d424a228c29dd617385345c9648ab26  GapEightSeed7.lean
+70c8a1fee9efe37ed95da5d1b29cf4cb18490f1b47390cba804ac17576ce11a3  GapEightSeed8.lean
+0d2f7f7a8568db1478992d9bea6c89823b4e6c7743d265b822ff99ca8486caa6  GapEightSeed9.lean
+2def48bbc40ae50042a53fcf7d50e86ca583cd0e4986bc5ae0c6787ed2cfcb07  GapEightSmall12.lean
+5c11874fb919826bb54a1c0873df5d2a6811d0a7826ea0840807f7f272ee35cc  GeneralThreeReads.lean
+4ee955393c40bb0aa1ee4ab0704a79b0481240b9fbda8d3b0028a10f42904629  GenericCode.lean
+c0b85e1a5440756926a994c4c6c3cdf20ab638daacbc642767c43247f0784868  GreedyAnchors.lean
+339a5acb1577fa6d56cadb4168256f1ce2ebc4b6e44931c9b261de6aa447db9a  LowDegree.lean
+bb768fc9d7b105eddc7930c2ad6ca9273898e0daa142da8328bde9f02050998e  NearFull.lean
+2bafb74554a3056b19f4b28e016711f3245a85b3ad4bf35f92e67533d909cdf6  NearFullField.lean
+0f2cff505f4e77c24b8f6b8db2dd795c5715f32915ef0b933482e14061bc12a4  OffsetSpan.lean
+6f02a6300ae3e9708975a67af673102f7e99b145b6f557ec79610a944c6df26f  Optimum.lean
+b10de9e16ce61adec3c58ecd03093bff8d1fde529570245a4be5b29d334509d5  PracticalCurve.lean
+611295a866ee8c6560c8180d013e6edf32723f39c253c44bcc97c849ae8c3330  PrescribedRS.lean
+1675c76b463be1abe8b26624612c348a2c8e5aff757dbc198a921a603ae3a271  QuadraticField.lean
+50448868c99ba84a688c016367980c4506bd25ea2ae42826924405b3c6900489  QuadraticIntervals.lean
+0601e81d4599e67e1e1d332ed6ff6229cb4000907da3fcdd75710bde2a646693  QuadraticRS.lean
+39289d989818e75cb572bffb8f982f95553f010d4d91ca6c52e75b732789f95d  QuadraticSupport.lean
+8fa57de48f8b5e7267b97d3a1c26cda553b7288d31de1e69a7d79f624f3b0bd9  QuadraticTypes.lean
+bf51f386ee38887583dfbbbe779576a078bf38abaccf7ea6a686f8953ab882fd  RecoveryGraph.lean
+422020c46c612f61e23cbe16b9b4648fc7790264fad91113d3e89c77e4dd9894  RecoveryLinear.lean
+2e2c3eb1e0e8bc82abcc2a09c6a33314ebe5802bf8a8c6e1ae0e910e3de7e752  SharperLength.lean
+666a3184b2fdc1be7498f401c871d240bbf12c6f49efdb9f4e36cd5b87c1a9ad  ThirdLayer.lean
+277f3b42f0bb069619e0e75c55421c904b8593ef1569f662956ca2a7d50bb954  Weighted.lean
