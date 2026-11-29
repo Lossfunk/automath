@@ -1,0 +1,28 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+50ad8a228f226e707823b5421a2017c1d30d6ca9715010aefb260a4b5e620b40  Gain.lean
+5ae927efdaa5cd382d35d42b9031cdc4548ea183b1348d2fe5725afce0314c1e  Lower.lean
+b59e2636bd24d18a431daba0c0530b9c0bb723f0cf48fc507f19c2d86c5b815e  Packing.lean
+0747cc25dda0d4efc1caedd164a1bc43df28b7238055032610ea1c1b3c1c2edd  Scalar.lean
+f5bf9de568f649cdd5d2c76ecd47d2d91e6bc299e9304839551fd473e4b19aa8  Stability.lean
+bc6241901a38a98ddc8db4a372512e7ae25692f7cf1e168767be66defe677762  Upper.lean
+Scalar.lean:30:97: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Scalar.lean:49:5: warning: unused variable `hp₀`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'FractionalSplits.rare_gain_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gain.lean:18:45: warning: unused variable `hp'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'FractionalSplits.nonnegative_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.doubling_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.leaf_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.candidate_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.exact_loss_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.state_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.memory_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: all six modules. Source hashes after compilation:
+50ad8a228f226e707823b5421a2017c1d30d6ca9715010aefb260a4b5e620b40  Gain.lean
+5ae927efdaa5cd382d35d42b9031cdc4548ea183b1348d2fe5725afce0314c1e  Lower.lean
+b59e2636bd24d18a431daba0c0530b9c0bb723f0cf48fc507f19c2d86c5b815e  Packing.lean
+0747cc25dda0d4efc1caedd164a1bc43df28b7238055032610ea1c1b3c1c2edd  Scalar.lean
+f5bf9de568f649cdd5d2c76ecd47d2d91e6bc299e9304839551fd473e4b19aa8  Stability.lean
+bc6241901a38a98ddc8db4a372512e7ae25692f7cf1e168767be66defe677762  Upper.lean

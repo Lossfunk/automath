@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\e}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\title{The memory cost of fractional-entropy\\splits in deterministic streams}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the sharp exponent of the accuracy dependence for
+deterministic one-pass threshold selection with Ubriaco's fractional
+entropy $\sum_i p_i(\log(1/p_i))^\alpha$, $0<\alpha<1$.
+With $C$ labels, $N$ ordered feature values and additive error
+$\varepsilon$, a mergeable algorithm uses
+$(1+\log N+\log C)\exp(O_\alpha(\varepsilon^{-1/(1-\alpha)}))$
+words. A deterministic lower bound is
+$\Omega_\alpha(\min\{C,\exp(c_\alpha\varepsilon^{-1/(1-\alpha)})\})$
+bits, even for three feature values. The central estimate bounds
+the gain from rare labels by the entropy of the split side times
+a scalar rare-event factor. The lower bound makes the same factor
+control which threshold wins. This is a statement about deterministic
+space, not randomized space or training time.
+\end{abstract}
+
+\section{Setting and results}
+An insertion-only stream contains pairs $(x,y)$, where $x\in[N]$
+is ordered and $y\in[C]$ is a class label. A threshold chooses a left
+and a right side, with respective probabilities $w_b$, and $a_{bi}$
+denotes the joint probability of side $b$ and label $i$.
+Let $p_i=\sum_b a_{bi}$ and put
+\[
+ g(p)=(\log(1/p))^\alpha,\quad
+ \phi(p)=p g(p),\qquad 0<\alpha<1.
+\]
+The value at zero is $\phi(0)=0$. We score a split by its gain
+$G=\sum_i\phi(p_i)-\sum_{b,i}w_b\phi(a_{bi}/w_b)$, with zero
+terms for empty sides. The parent entropy is independent of the
+threshold. Thus additive gain regret equals additive excess
+weighted child impurity. We use natural logarithms.
+
+\begin{theorem}\label{thm:main}
+Fix $0<\alpha<1$, and write $\beta=1/(1-\alpha)$.
+For fixed rational $\alpha$, the best split up to additive error
+$\e$ can be selected by a deterministic one-pass mergeable summary
+using $(1+\log N+\log C)\exp(O_\alpha(\e^{-\beta}))$ words.
+For every real $0<\alpha<1$, a deterministic one-pass optimizer
+needs $\Omega_\alpha(\min\{C,\exp(c_\alpha\e^{-\beta})\})$ bits
+in the worst case for all sufficiently small $\e$ and sufficiently
+large $C$, for some $c_\alpha>0$, already with $N=3$.
+\end{theorem}
+
+Words hold a key and a stream counter. The result is about the
+dependence on $\e$ up to constants in the exponent and logarithmic
+domain factors, before the class-universe lower bound saturates.
+For example, $\alpha=1/2$ gives $\exp(\Theta(1/\e^2))$ on that scale.
+The score is the existing fractional entropy of Ubriaco~\cite{ubriaco};
+the streaming characterization concerns this score, not its invention.
+The split-selection model follows Ta and Vu~\cite{tavu}, who study
+different loss functions.
+
+\section{The contribution from rare labels}
+For a label with positive mass $p$ and positive mass $a$ on
+a side of weight $w$, the side's contribution to that label's
+gain is
+\[
+  a\bigl[(\log(1/p))^\alpha-(\log(w/a))^\alpha\bigr].
+\]
+Write $L=\log(1/p)$. If the bracket is positive, the decrease
+in surprisal is $h=\log(a/(wp))\in[0,L]$, and
+$h\le\log(1/w)$ because $a\le p$. The elementary power bounds
+\begin{equation}\label{eq:chord}
+ \alpha h L^{\alpha-1}
+ \ \le\ L^\alpha-(L-h)^\alpha
+ \ \le\ h L^{\alpha-1}
+\end{equation}
+follow from the tangent at 1 and $t^\alpha\ge t$ on $[0,1]$,
+with $t=1-h/L$. If the bracket is nonpositive, the same
+nonnegative upper bound holds trivially. For a rare label
+$p\le\tau$, this upper bound is at most
+$a\log(1/w)(\log(1/\tau))^{\alpha-1}$.
+Summing over rare labels and then sides gives the following
+estimate, valid for any finite number of sides:
+\begin{equation}\label{eq:tail}
+ 0\le G_{\{i:p_i\le\tau\}}
+   \le H(w)(\log(1/\tau))^{\alpha-1},\qquad
+ H(w)=\sum_b w_b\log(1/w_b).
+\end{equation}
+For the lower inequality, condition on one label. For
+$a_b>0$, let $r_b=a_b/p$. Then
+$\sum_b r_b(w_b/a_b)\le1/p$. Concavity of the logarithm
+followed by concavity and monotonicity of the power shows
+$\sum_b r_b(\log(w_b/a_b))^\alpha\le(\log(1/p))^\alpha$.
+This also handles zero joint masses by omitting them.
+Hence the gain of each label is nonnegative. In a binary
+split $H(w)\le\log 2$.
+
+\section{From interval estimates to a mergeable algorithm}
+We use two deterministic q-digests~\cite{qd}: one on $x$ and
+one on lexicographic $(y,x)$. The class-specific prefix or
+suffix of a cut and each whole class block are intervals in the
+latter domain. The digests provide lower estimates of all
+required normalized interval counts with additive error at
+most $\eta$. For clarity, a digest stores counters on a binary
+tree of height $H$ over the ordered domain. Each counter's
+records lie in its subtree, nonleaf counts are at most $m/K$
+for a stream of length $m$, and a query includes only buckets
+wholly contained in its interval. At most two boundary
+buckets per level can be missed, so the error after normalization
+is at most $2H/K$ (enlarging $H$ by one if the domain is a
+singleton). Merge by adding counters at corresponding nodes
+and compressing. The nonleaf cap survives the addition.
+Compression collapses sibling counts into their parent if
+their total with the parent is at most $m/K$. Repeating such
+collapses terminates since positive mass moves upward.
+In the final state each occupied nonroot bucket has a
+parent--sibling triple of total count greater than $m/K$.
+Each counter participates at most four times, so there are
+$O(K)$ buckets. Insertion is a merge with a singleton.
+The error does not accumulate with the merge tree.
+
+Keep all labels whose lower estimate of parent mass is at least
+$\tau/2$. If $\eta\le\tau/4$, all omitted labels have mass
+at most $\tau$, and there are at most $2/\tau$ retained
+labels. At query time raise the lower estimate of a side
+weight to include the largest estimated joint mass of the
+retained labels on that side. This remains a lower estimate
+within $\eta$ of the true weight and ensures feasible pairs
+$(\widehat w,\widehat a)$ for evaluation. No normalization of
+the estimated label masses within a side is required.
+
+Put $\gamma=\min(\alpha,1-\alpha)$. The perspective
+$F(w,a)=a(\log(w/a))^\alpha$ is zero for $a=0$ and obeys
+\begin{equation}\label{eq:stability}
+ |F(w,a)-F(v,b)|\le 2|a-b|^\gamma+|w-v|^\gamma
+ \quad (0\le a\le w\le1,\ 0\le b\le v\le1).
+\end{equation}
+Here are details of the two scalar moves.
+For $a\le w\le v$, use
+$\log(v/a)=\log(w/a)+\log(v/w)$ and subadditivity of
+the fractional power. The increase is at most
+$a(\log(v/w))^\alpha\le a((v-w)/w)^\alpha\le(v-w)^\alpha$.
+For $0<b\le a\le w$ at fixed $w$, put $s=\log(w/a)$,
+$t=\log(a/b)$ and $\delta=a-b$. The difference is
+$\delta s^\alpha-b[(s+t)^\alpha-s^\alpha]$.
+The first term is at most
+$\delta(\log(1/\delta))^\alpha\le\delta^{1-\alpha}$.
+The second nonnegative term is at most
+$b t^\alpha\le\delta^\alpha$. The cases $a=b$ and $b=0$
+follow directly. Increasing the smaller side weight first
+makes the intermediate pair feasible and proves
+\eqref{eq:stability}.
+
+The surrogate score on the retained labels has error
+at most $12\eta^\gamma/\tau$ on every cut: two sides, at most
+$2/\tau$ retained labels, and score error at most
+$3\eta^\gamma$ per pair. The omitted gain is always
+nonnegative and at most the binary bound in~\eqref{eq:tail}.
+Maximizing the surrogate therefore incurs regret at most
+$\log 2\,(\log(1/\tau))^{\alpha-1}+24\eta^\gamma/\tau$.
+Choose
+$\tau=\exp(-(3\log 2/\e)^\beta)$ and
+$\eta\le\min(\tau/4,(\e\tau/72)^{1/\gamma})$.
+Both terms are at most $\e/3$, and
+$\eta^{-1}=\exp(O_\alpha(\e^{-\beta}))$.
+Dyadic choices giving those inequalities suffice.
+
+The retained set and cuts can be enumerated from the two
+digests or by scans over the known universe. There is no
+promise on optimal running time. The remaining error budget
+allows numerical score evaluation: at most $O(1/\tau)$ terms
+per cut, each evaluated to $O(\e\tau)$ absolute precision.
+For fixed rational $\alpha$, standard finite-precision log and
+root evaluation suffice. For example, range-reduce each
+positive rational using exact binary exponents, evaluate log
+on $[1,2]$ by the convergent series in $(x-1)/(x+1)$,
+and use bisection for the fixed-degree root. The necessary
+working storage is polynomial in the precision and in
+$\log(2+\log m)$, plus ordinary counters of $O(\log(2+m))$
+bits; it is absorbed by the stated bound.
+
+\section{A three-value lower bound}
+Let $d\ge1$. Alice and Bob have length-$8d$ binary words $x,y$.
+Alice puts one record labelled $(i,x_i)$ at feature value 0
+for each $i$. Bob puts $(i,y_i)$ at value 1. Bob adds $7d$
+fresh calibration labels, each occurring once at 1 and once
+at 2, plus $7d$ private singleton labels at 0 and $8d$ at 2.
+The three feature groups each have $15d$ records and at most
+$38d$ labels in their combined universe.
+
+For both interior cuts the small side has $15d$ singleton
+labels. On the large side of size $30d$, the number of doubled
+labels is $7d$ when cutting after 0 and $8d-r$ when cutting
+after 1, where $r$ is Hamming distance. At fixed side mass,
+replacing two singleton labels by a doubled label reduces
+weighted loss by $2 A/(45d)$, with
+$A=(\log(30d))^\alpha-(\log(30d)-\log 2)^\alpha$.
+Thus the difference of the two losses is
+\[
+ L_{\mathrm{after\ }0}-L_{\mathrm{after\ }1}
+      ={2(d-r)\over45d}\,A.
+\]
+If $x=y$, the second cut wins; if $r\ge2d$, the first wins.
+In each case the gap is at least
+$(2/45)\alpha\log 2\,(\log(30d))^{\alpha-1}$
+by~\eqref{eq:chord}. An empty cut is no better than
+either interior cut, by the nonnegative gain argument. If empty
+cuts are allowed, remapping one to a fixed interior cut preserves
+any additive guarantee.
+
+A greedy Hamming packing yields at least $2^d$ words
+at pairwise distance at least $2d$. Indeed each forbidden
+ball has size at most
+$2^{2d}(3/2)^{8d}\le2^{7d}$ by weighting words by
+$2^{-r}$, and a maximal packing's balls cover the cube.
+If two of the codewords give Alice the same prefix state,
+Bob completes with the first of them and the same suffix
+must yield identical outputs. The gap forces opposite
+cuts, a contradiction. Memory thus requires at least
+$d$ bits. Taking $d$ on the order of the lesser of
+$C/38$ and $\exp(c_\alpha\e^{-\beta})$ ensures the strict
+gap inequality and proves the stated lower bound.
+
+\clearpage
+\section{Verification and related work}
+The Lean files check the power inequalities, nonnegative
+label gains, rare-tail estimate, perspective stability,
+uniform regret given interval estimates, exact three-value
+gap, exponential packing, and deterministic state injection.
+The q-digest counting and bit-precision analysis are stated
+explicitly above rather than implemented in Lean. The
+reduction makes no randomized claim. Characterizations
+of streaming sums of functions of frequencies~\cite{freq}
+concern a different output and error guarantee; optimizing
+over thresholds also requires control of conditional counts.
+The key quantity here is a local drop in $g$ under doubling,
+not the size of $g$ or its divergence at zero.
+
+\begin{thebibliography}{9}
+\bibitem{ubriaco} M. R. Ubriaco. Entropies based on fractional calculus.
+\emph{Phys. Lett. A} 373 (2009), 2516--2519.
+\href{https://arxiv.org/abs/0902.2726}{arXiv:0902.2726}.
+\bibitem{tavu} H. Ta and H. T. Vu. Nearly Optimal Bounds for Computing
+Decision Tree Splits in Data Streams. ESA 2026.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2026.42}{DOI}.
+\bibitem{qd} N. Shrivastava, C. Buragohain, D. Agrawal, and S. Suri.
+Medians and Beyond: New Aggregation Techniques for Sensor Networks.
+SenSys 2004. \href{https://arxiv.org/abs/cs/0408039}{arXiv:cs/0408039}.
+\bibitem{freq} V. Braverman, S. R. Chestnut, D. P. Woodruff, and L. F. Yang.
+Streaming Space Complexity of Nearly All Functions of One Variable on
+Frequency Vectors. \href{https://arxiv.org/abs/1601.07473}{arXiv:1601.07473}.
+\end{thebibliography}
+\end{document}

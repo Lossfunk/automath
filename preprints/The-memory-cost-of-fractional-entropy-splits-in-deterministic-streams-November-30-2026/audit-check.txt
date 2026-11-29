@@ -1,0 +1,2 @@
+7500 random split tables passed nonnegative gain and rare-tail checks, for two to seven sides.
+125 direct constructed-stream checks of the exact lower-bound split gap passed.

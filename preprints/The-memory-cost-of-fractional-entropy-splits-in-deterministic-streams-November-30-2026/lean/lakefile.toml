@@ -1,0 +1,12 @@
+name = "fractional-splits"
+version = "0.1.0"
+defaultTargets = ["FractionalSplits"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "FractionalSplits"
+roots = ["Scalar", "Gain", "Stability", "Upper", "Lower", "Packing"]
