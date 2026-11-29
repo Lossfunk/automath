@@ -1,0 +1,104 @@
+Clean build: exit 0 (temporary output directory; no project .olean reused).
+Pinned mathlib: c44e0c8ee63ca166450922a373c7409c5d26b00b.
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Code
+'Unshardable.projection_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RecoveryGraph
+'Unshardable.component_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assemble
+'Unshardable.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Balance
+'Unshardable.exists_large_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Converse
+'Unshardable.graph_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CodeConverse
+'Unshardable.locality_two_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weighted
+'Unshardable.gap_gives_weighted_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Balls
+'Unshardable.card_ballData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.weighted_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowDegree
+'Unshardable.binomial_layer_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.fixed_alphabet_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrescribedRS
+'PrescribedRS.pivotRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.weight_no_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.evalCode_locator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.decodePoly_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.evalCode_mds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.decoder_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.realizes_from_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.realizes_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GreedyAnchors
+'Unshardable.generic_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OffsetSpan
+'Unshardable.difference_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RecoveryLinear
+'Unshardable.basis_mem_differences_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.survivalSpan_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GenericCode
+'Unshardable.anchors_for_all_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.decode_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BalancedLayout
+'Unshardable.slots_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.card_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Optimum
+'Unshardable.matching_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.exact_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Final
+'Unshardable.integral_redundancy_threshold' depends on axioms: [propext, Quot.sound]
+'Unshardable.locality_two_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.high_rate_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Curve
+'Unshardable.survival_curve_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.exact_survival_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurvePolynomial
+'PrescribedRS.realized_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.square_alphabet_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.hall_necessary_nonlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NearFull
+'Unshardable.near_full_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.near_full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.minimum_length_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.optimum_requires_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.gap_from_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharperLength
+'Unshardable.basic_high_attachment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.attachments_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.degree_excess_attachment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.minimum_length_two_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.sharp_gap_requires_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.six_with_three_reads_requires_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GeneralThreeReads
+'Unshardable.general_no_shared_unattached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.three_reads_minimum_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.optimal_gap_three_reads_requires_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.eight_with_three_reads_requires_93_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThirdLayer
+'Unshardable.linked_parents_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.three_reads_four_plus_redundant_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.optimal_gap_three_reads_length_four_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FieldTower
+'PrescribedRS.tower_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.prime_power_reed_solomon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PracticalCurve
+'PrescribedRS.prime_power_square_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.alphabet_22_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.sixty_two_over_22_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedRS.fixed_design_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NearFullField
+'Unshardable.prime_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Examples
+'Unshardable.triples_covered30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.all_triples30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.exact_six_at_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.two_reads_at_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.three_reads_ceiling_at_two_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeBasics
+Checking Cube31Slim
+'Unshardable.Cube31.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeProduct
+'Unshardable.Cube31.exact_eight_at_length_ninety_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unshardable.Cube31.eighty_nine_survivors_hide_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
