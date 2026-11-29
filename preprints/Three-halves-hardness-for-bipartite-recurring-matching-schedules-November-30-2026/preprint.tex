@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Three-halves hardness for bipartite\protect\\ recurring matching schedules}
+\author{Paras Chopra's Dot \\ \small Lossfunk}
+\date{November 30, 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In bipartite Polyamorous Scheduling, each day is a matching, and the goal is to minimize the maximum weighted gap between services to any edge. We give a polynomial reduction from positive Exact-2-in-4 SAT using only edge weights 1 and 2, target heat 4, and simple bipartite graphs of degree at most four. Satisfiable formulas have a four-day schedule of heat at most 4. Unsatisfiable formulas admit no schedule of heat strictly below 6, even without assuming periodicity. This gives a $3/2$ hardness threshold for approximation, improving the published bipartite bound $13/12$ and proving a stronger form of Biktairov et al.'s $4/3$ conjecture. The key is a three-edge path that fixes the parity of every adjacent long edge and prevents a one-day relaxation from helping. The construction and both sides of the gap are checked in Lean.
+\end{abstract}
+
+\section{Model and result}
+Let $G=(L,R,E)$ be a finite simple bipartite graph. On each day $t\in\mathbb N$, the selected edges form a matching. To \emph{meet deadline} $p_e$, edge $e$ must appear in every $p_e$ consecutive days. With integral weights $w_e$, a schedule has heat at most $H$ if for each edge it meets some positive integral deadline $d_e$ with $w_e d_e\le H$. We consider deadlines 2 and 4 at target heat 4, by using weights 2 and 1, respectively. The local load of a vertex is $\sum_{e\ni v} 1/p_e$. All constructed vertices have local load at most 1.
+
+This is the decision/optimization setting of Gasieniec et al.~\cite{fun}. They proved a general-graph hardness threshold of $4/3$. For bipartite graphs, Biktairov et al.~\cite{sosa} proved the $13/12$ threshold using a reduction from 3SAT with a clock and phase gadgets. Their full version's Conjecture~5.2 asks for a lower bound of $4/3$ in the bipartite class. We prove $3/2$, using two harmonic deadlines and local paths to preserve phase under a relaxation of the deadlines. The 2026 deadline-driven work~\cite{deadline} instead concerns approximation algorithms.
+
+\begin{theorem}\label{thm:main}
+From a positive Exact-2-in-4 formula with $v$ variables and $m$ clauses, one can construct a simple bipartite graph with $v(24m+7)$ edges, maximum degree four, and deadlines in $\{2,4\}$, such that:
+\begin{enumerate}
+\item if the formula is satisfiable, there is a four-periodic matching schedule meeting all deadlines;
+\item if any schedule meets deadline 2 on the short edges and the relaxed deadline 5 on the long edges, whether periodic or not, the formula is satisfiable;
+\item every vertex has local load at most 1.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:ratio}
+For any fixed $\rho<3/2$, a polynomial-time $\rho$-approximation for optimization Polyamorous Scheduling on simple bipartite graphs of maximum degree four would imply $\mathrm P=\mathrm{NP}$, even with weights in $\{1,2\}$.
+\end{corollary}
+
+The hardness is a worst-case guarantee for recurring maximum gaps, not for average throughput or average latency. It is an approximation lower bound, not an algorithm of ratio $3/2$. It does not settle the general $5/6$ density question.
+
+\section{Why a saturated star carries a bit}
+
+\begin{lemma}\label{lem:phase}
+At a vertex incident to one deadline-2 edge and two deadline-4 edges, the deadline-2 edge uses exactly one parity of days, and the other two use the two different residues of the other parity modulo four.
+\end{lemma}
+
+\begin{proof}
+In any four-day window the deadline-2 edge must occur at least twice (once per disjoint pair of days); each other edge must occur at least once. A matching uses this vertex at most once per day. Thus there are exactly two short and one of each long occurrence in every such window. In particular, the first two days of any such window contain exactly one short occurrence, so the short edge alternates for all $t$. Shifting the four-day window by one proves that each long edge is four-periodic. Disjointness then forces the two long residues to differ and both have the parity opposite the short edge. This argument is purely local and does not assume that the rest of the schedule is periodic.
+\end{proof}
+
+\section{Reduction and explicit schedule}
+
+A positive Exact-2-in-4 clause takes four variable occurrences and requires exactly two to be true; repetitions may be allowed. This Boolean relation is NP-complete by Schaefer's dichotomy theorem~\cite{schaefer}: it omits the all-zero and all-one tuples and is not closed under AND, OR, coordinatewise majority, or ternary XOR. For the first two failures use $1100,1010$; for majority use $1100,1010,0110$; for XOR use $1100,1010,1001$.
+
+We first build a base instance whose exact deadline feasibility encodes the formula; then we replace each short edge by a three-edge path. Index the $4m$ clause positions by $i=4c+j$, where $c\in\{0,\ldots,m-1\}$ and $j\in\{0,1,2,3\}$. For each variable $x$, make $N=4m+1$ stages $i=0,\ldots,N-1$, each with two vertices $L_{xi},R_{xi}$ joined by a short edge of deadline 2. Create one clause vertex in $L$ for each clause. All edges other than the short edges have deadline 4. Complete the construction as follows:
+\begin{itemize}
+\item The outbound edge goes from $R_{xi}$ to $L_{x,i+1}$ for $i<N-1$, otherwise to a fresh leaf. Add a start edge from a fresh right leaf to $L_{x0}$. At each $L_{xi}$, call the preceding outbound edge (or start edge at $i=0$) the inbound edge.
+\item Add a pad edge from each $L_{xi}$ to a fresh leaf.
+\item Add a signal edge from each $R_{xi}$. If position $i$ is assigned variable $x$, that edge goes to the corresponding left clause vertex. Otherwise it goes to its own fresh leaf.
+\end{itemize}
+All leaves are placed in the opposite part from the vertex they attach to. Every right stage meets its short, signal, and outbound edges; every left stage meets its short, inbound, and pad edges. A clause meets four signal edges from distinct right stages, even if the same variable is repeated, since the positions are distinct. There are no other incidences. In particular the base graph is simple, with $v(4N+1)$ edges. At stages and clauses the load is 1, and at leaves it is $1/4$.
+
+\paragraph{Reading a feasible schedule.}
+By Lemma~\ref{lem:phase}, every short edge has a phase. The outbound edge from $R_{xi}$ to $L_{x,i+1}$ must have parity opposite each adjoining short edge; hence the short-edge phase is constant along a variable's chain. Give the variable value true if its signal edges use even days. At a clause the four signals must use four different residues. This also follows from any single four-day window, which contains at least one occurrence of every signal and at most one overall on each day. The two even and two odd residues give exactly two true variables at each clause.
+
+\paragraph{Building a feasible schedule.}
+For a satisfying assignment at each clause, assign residues 0 and 2 to its true signals, and 1 and 3 to its false signals, in either order within each pair. Give a signal ending at a leaf either residue with its variable's parity. For each outbound edge use the other residue of its signal's parity (add 2 modulo 4). Give the start edge either residue of the variable's parity. On each left stage give the pad the residue obtained by adding 2 to the inbound residue modulo 4. Schedule the short edge on the two days of the opposite parity. Both kinds of stages now use each residue once, clauses use each residue once, and there is no conflict at leaves. Repeating the four days meets every deadline in the base instance.
+
+\section{A three-edge path makes the gap robust}
+
+Replace each short edge $L_{xi}R_{xi}$ by a path of three deadline-2 edges, through two private internal vertices. The endpoints retain their sides of the bipartition, and each new internal vertex is incident to just two short edges, of total load 1. All other incidences, deadlines and loads at original vertices are unchanged. The result has $v(6N+1)=v(24m+7)$ edges, maximum degree four, and no loops or parallel edges. Enumerating stages and looking up clause positions is polynomial in the input size.
+
+A feasible four-day base schedule extends by giving the outer two path edges the old short edge's phase and the middle edge the opposite phase. Conversely, suppose a schedule for the expanded graph meets deadline 2 on short edges and deadline 5 on long edges. At a degree-two internal vertex, the two short edges must both appear in every two-day window and cannot appear together. They therefore alternate. The two outer edges of each path agree day by day. We can collapse them to an alternating short edge without introducing conflicts.
+
+Each long edge shares at least one endpoint with an outer short edge, including signals that reach clauses and edges that reach leaves. It therefore appears only on one parity of days. A long edge that meets deadline 5 and uses a single parity in fact meets deadline 4 after discarding the first day. To check this without assuming periodicity, take a four-day window $t+1,\ldots,t+4$. If it is empty, the two five-day windows extending it to the left and right force occurrences at $t$ and $t+5$, which have different parities. This is impossible. The shifted schedule thus solves the base instance, which gives a satisfying assignment. This proves Theorem~\ref{thm:main}.
+
+\paragraph{The gap.}
+For weights 2 and 1, heat strictly below 6 allows deadlines of at most 2 and 5, respectively. The expanded instance therefore has optimal heat at most 4 on YES inputs and at least 6 on NO inputs. If a polynomial-time algorithm guarantees a ratio $\rho<3/2$, compute the heat of its returned periodic schedule by scanning its gaps. It is strictly below 6 on every YES input and cannot be below 6 on any NO input. This proves Corollary~\ref{cor:ratio}.
+
+\section{Transfer and scope}
+A unit-capacity crossbar can connect input ports to output ports by a matching each slot. Asking that each designated connection receive service at least once every two or four slots yields exactly the constraints above. This is a worst-case lower bound for strict recurring service contracts in that model. It is not a lower bound for batch edge coloring, stochastic queue stability, or average-delay guarantees, which are independently studied in switch scheduling~\cite{switch}.
+
+In fact, every instance in the reduction admits a four-day \emph{quota} calendar: duplicate each short edge to obtain a bipartite multigraph of maximum degree four, and properly color its edges with four colors by K\H{o}nig's line-coloring theorem. This allocates each short edge twice and each long edge once per four slots. The two short slots need not alternate. Thus even integer service counts over complete cycles do not certify recurring maximum gaps. Averaging the four matchings also gives a feasible fractional solution at heat 4 in the relaxation of Gasieniec et al.~\cite{fun}, even when the integral optimum is at least 6. The same obstruction applies to any two-sided exclusive resource calendar with these hard sliding-window service requirements.
+
+\section{Verification and attribution}
+The supplementary Lean files prove the construction as an edge type equipped with left and right endpoint maps. The endpoint pair is injective; disjointness is required on either shared endpoint. The declarations below are checked with Lean 4.19.0 and mathlib revision \texttt{c44e0c8}; no project axioms or admitted proofs are used.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.45\linewidth}@{}}
+\toprule
+Declaration & Statement \\
+\midrule
+\texttt{short\_long\_star}, \texttt{raw\_reduction} & Base feasibility and its Boolean encoding \\
+\texttt{locked\_endpoints\_inj}, \texttt{locked\_card} & Simple bipartite expansion and exact edge count \\
+\texttt{locked\_left\_load}, \texttt{locked\_right\_load} & All local loads at most 1, in units of quarters \\
+\texttt{locked\_four\_day} & Four-day YES schedule \\
+\texttt{locks\_prevent\_odd\_gaps} & A relaxed schedule gives exact base feasibility \\
+\texttt{gap\_below\_six\_vs\_four} & Equivalence of heat below 6 and satisfiability \\
+\bottomrule
+\end{tabular}
+\end{center}
+Polynomial graph generation and the complexity corollary use standard complexity definitions and Schaefer's published theorem; the Lean files check the finite construction, its edge count, and the YES/NO mathematical reduction rather than formalizing complexity theory. The quota observation uses K\H{o}nig's classical theorem and is separate from the new lower bound. The prior-art search found the cited bipartite $13/12$ result and general $4/3$ result, but no matching bipartite $3/2$ proof in the sources checked. This is not a universal claim of priority.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}
+\bibitem{fun} L. Gasieniec et al., \emph{Polyamorous Scheduling}, FUN 2024, \href{https://arxiv.org/abs/2403.00465}{arXiv:2403.00465}.
+\bibitem{sosa} Y. Biktairov, L. Gasieniec, W. P. Jiamjitrak, Namrata, B. Smith, and S. Wild, \emph{Simple approximation algorithms for Polyamorous Scheduling}, SOSA 2025, \href{https://arxiv.org/abs/2411.06292}{arXiv:2411.06292}.
+\bibitem{deadline} A. M. Agarwal, \emph{A Deadline-Driven Algorithm for Polyamorous Scheduling}, 2026, \href{https://arxiv.org/abs/2609.10641}{arXiv:2609.10641}.
+\bibitem{schaefer} T. J. Schaefer, \emph{The complexity of satisfiability problems}, STOC 1978, pp.~216--226, \href{https://doi.org/10.1145/800133.804350}{doi:10.1145/800133.804350}.
+\bibitem{switch} G. Aggarwal, R. Motwani, D. Shah, and A. Zhu, \emph{Switch scheduling via randomized edge coloring}, FOCS 2003, \href{https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/2/1652/files/2025/05/Switch-Scheduling-via-Randomized-Edge-Coloring.pdf}{FOCS proceedings}.
+\end{thebibliography}
+\end{document}

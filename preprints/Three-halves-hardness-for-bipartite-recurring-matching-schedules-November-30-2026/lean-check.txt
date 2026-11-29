@@ -1,0 +1,42 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Saturation.lean: OK
+Reduction.lean: OK
+Graph.lean: OK
+Load.lean: OK
+Locked.lean: OK
+Release.lean: OK
+
+Checking Saturation
+
+Checking Reduction
+'PolyPhase.calendar_iff_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Graph
+'PolyPhase.endpoints_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.raw_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.four_day_schedule_of_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.below_five_quarters_is_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Load
+'PolyPhase.card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.right_load_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.left_load_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Locked
+'PolyPhase.locked_endpoints_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.locks_prevent_odd_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Release
+'PolyPhase.locked_four_day' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.gap_below_six_vs_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.locked_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.locked_left_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyPhase.locked_right_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Saturation.lean: OK
+Reduction.lean: OK
+Graph.lean: OK
+Load.lean: OK
+Locked.lean: OK
+Release.lean: OK
+
+Clean build passed: all 6 modules.
