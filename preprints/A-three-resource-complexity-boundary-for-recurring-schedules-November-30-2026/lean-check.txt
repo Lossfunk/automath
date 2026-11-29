@@ -1,0 +1,31 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+79c7a65eb476573ec857fc51f1b8b0c565cc738b3325f7e20cb408d0b6f71337  Core.lean
+1681d3fea23c7bc0e795a4a112a55f3ae2610e2332d5514ab0c1381de9942f34  Final.lean
+303a300337802b8236f541d6e82def5686a9684f9e9f3c8b2607b728ba41b1a6  Fixed.lean
+45d13dd7905f66011ca4008a74a78d37febc0711b782bfea26277f2db951eb7b  GadgetData.lean
+290f9f672fe5b7cc0eec9eb7ffdd30836206eb63dfa1c51de841eb4d128b116d  Label.lean
+f8dc8b18adccd88dd4e61d86f0673e0763a94c5dfc5cb615aacd4ebf0b7b63ca  Proof.lean
+aa2dfc9e78eaf988f9d5fe9c4228a4a9819cbaac006df14d6f973b83ac308658  Schedule.lean
+8835926bf362ddeb7bb67a3c902f9570b5f3536e8036839b4157d9e65c851042  Split.lean
+'PolyDensity23.alternating_odd_cycle_obstruction' depends on axioms: [propext, Quot.sound]
+'PolyDensity23.calendar_from_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.lab_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.gadget_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.color_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.schedule_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.schedule_color_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.cert_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.fractional_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.explicit_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankThree.explicit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: all eight modules. Source hashes after compilation:
+79c7a65eb476573ec857fc51f1b8b0c565cc738b3325f7e20cb408d0b6f71337  Core.lean
+1681d3fea23c7bc0e795a4a112a55f3ae2610e2332d5514ab0c1381de9942f34  Final.lean
+303a300337802b8236f541d6e82def5686a9684f9e9f3c8b2607b728ba41b1a6  Fixed.lean
+45d13dd7905f66011ca4008a74a78d37febc0711b782bfea26277f2db951eb7b  GadgetData.lean
+290f9f672fe5b7cc0eec9eb7ffdd30836206eb63dfa1c51de841eb4d128b116d  Label.lean
+f8dc8b18adccd88dd4e61d86f0673e0763a94c5dfc5cb615aacd4ebf0b7b63ca  Proof.lean
+aa2dfc9e78eaf988f9d5fe9c4228a4a9819cbaac006df14d6f973b83ac308658  Schedule.lean
+8835926bf362ddeb7bb67a3c902f9570b5f3536e8036839b4157d9e65c851042  Split.lean

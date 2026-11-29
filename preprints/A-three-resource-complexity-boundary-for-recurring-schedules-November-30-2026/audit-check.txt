@@ -1,0 +1,3 @@
+K0: tasks=3, resources=2, expected YES=True, all local certificates checked
+K3: tasks=12561, resources=12626, expected YES=True, all local certificates checked
+K4: tasks=48205, resources=48338, expected YES=False, all local certificates checked

@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A three-resource complexity boundary\\for recurring schedules}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A task must recur in every window of either two or three slots and
+occupies up to three exclusive resources whenever it runs. We prove
+that deciding feasibility is NP-complete at fractional density exactly
+$5/6$, even if each resource is shared by just two tasks and ten
+explicit conflict-free sets certify the fractional density. Strictly
+below $5/6$ all such instances have a polynomial-time construction.
+This explains why a $5/6$ guarantee for tasks that each use two resources
+does not extend to three. The reduction, its finite coloring certificate,
+the exact density of its instances, and the equivalence to
+three-periodic feasibility are checked in Lean.
+\end{abstract}
+
+\section{The boundary}
+Let each task require a fixed set of resources simultaneously. Two
+tasks conflict if they share a resource. In each slot we may serve any
+independent set of the conflict graph. A task with deadline $p$ is
+served at least once in every $p$ consecutive slots. Write $S$ for
+the tasks with $p=2$ and $L$ for the tasks with $p=3$. The fractional
+density $d_f$ is the least total weight of nonnegative weights on
+independent sets that cover every task to weight at least $1/p$.
+The matching-based poly density~\cite{poly} is the case of tasks
+joining pairs of resources. With deadlines two and three, the matching
+case guarantees feasibility at $5/6$~\cite{ranktwo}. General interference graphs give the
+pinwheel coloring framework of Jones and Modiano~\cite{jones}.
+
+\begin{theorem}\label{thm:main}
+Suppose each task uses at most three resources and each resource is
+used by at most two tasks. If $d_f<5/6$, then a three-slot recurring
+schedule exists and can be found in polynomial time. At $d_f=5/6$,
+deciding feasibility is NP-complete, even with a specified
+two-slot/three-slot conflict and ten supplied independent sets of
+weight $1/12$ each that certify the density.
+\end{theorem}
+
+The theorem is equivalently about conflict graphs of maximum degree
+three: use a separate resource for each undirected conflict edge.
+Isolated tasks can be given individual resources if necessary.
+
+\section{Synchronization and the easy side}
+In any feasible schedule, a short task absent at time $t\ge 1$ must
+have run at $t-1$ and $t+1$. A conflicting long task must then run at
+$t$. If the short task does run at $t$, its long neighbor cannot.
+Consequently, for every $t\ge1$, any short and long that conflict have
+the same flag when a short's flag is its absence and a long's flag is
+its presence. Each long has a nonempty set of flagged days in the
+three-slot window $1,2,3$. Choose one day from this set by a fixed
+rule, the same for identical sets, and assign a color from three
+choices. Give shorts the color of their neighbors (an isolated
+short may take any color). Mixed conflicts now join equal colors,
+and long--long conflicts join distinct colors.
+
+Conversely, given such colors and no short--short conflicts, use
+the indicated slot for a long and the other two slots for a short.
+This is a three-periodic calendar. In particular, on the promise
+$d_f\le5/6$ there can be no short--short conflict, and a three-slot
+calendar certifies feasibility even when arbitrary infinite
+calendars are allowed.
+
+When $d_f<5/6$, there can also be no mixed conflict: its two demands
+would sum to $1/2+1/3=5/6$. Thus shorts are isolated. The long-task
+conflict graph has maximum degree three and no $K_4$, since four
+pairwise conflicting longs demand $4/3$ in total. Brooks's
+theorem~\cite{brooks} gives a proper three-coloring, constructible
+in polynomial time by the standard algorithm~\cite{lovasz}.
+This proves the strict inequality side of Theorem~\ref{thm:main}.
+
+\section{A coloring reduction with a fractional certificate}
+Fix two disjoint four-element sets $A,B$ of a ten-element palette.
+Use a $25$-vertex, $48$-edge subgraph $H$ of the stable Kneser
+graph $SG(10,4)$, whose vertices are labelled by stable
+four-subsets of a ten-cycle and whose edges join disjoint sets.
+The exact edge list is in the companion Lean source.
+It is not three-colorable; on deleting one edge $ab$, it is,
+and every three-coloring assigns $a,b$ the same color. The
+certificate checks these finite assertions directly. By permuting
+the palette, the resulting gadget's terminals can have labels $A$
+and $B$, respectively. By permuting its three integral colors,
+any prescribed common color extends to the gadget.
+
+Start from an arbitrary graph $X$ whose three-colorability is
+in question. Label all original vertices by $A$. For each edge,
+orient it arbitrarily as $(x,y)$, identify the $A$ terminal of a
+fresh equality gadget with $x$, and add an edge from its other
+terminal (a fresh port labelled by $B$) to $y$. Delete the
+original edge. In the resulting graph $Q$, every edge joins
+disjoint four-set labels, and $Q$ is three-colorable exactly
+when $X$ is. One direction follows by forcing the port's
+color to agree with $x$; the other follows by extending the
+chosen color inside that edge's copy.
+
+The graph-coloring step is not an independent novelty claim.
+It is a fixed Haj\'os-type equality construction; the same
+promised coloring hardness also follows from the
+three-color case of the product theorem of El-Zahar and
+Sauer~\cite{product} by taking the categorical product with
+a fixed non-three-colorable subgraph of $SG(10,4)$.
+The point of the explicit gadget is a short, reproducible
+reduction with an elementary, machine-checkable certificate.
+We use stable Kneser labels~\cite{schrijver}; we do not need
+to invoke the general stable Kneser chromatic number theorem.
+
+\section{Lifting the reduction to three resources}
+For every vertex of $Q$, allocate a path of long ports with one
+short connector between each consecutive pair. For each edge of
+$Q$, add one conflict between unused long ports on its two
+paths. Each long then conflicts with at most two short connectors
+and with at most one port on a different path; each short
+conflicts with two longs. There are no other conflicts. The
+endpoints of each conflict share a unique resource. This uses
+at most three resources per task and two tasks per resource.
+
+In any schedule all long ports of a path synchronize after
+time zero, by the mixed-conflict rule. Taking one active
+day in the next three slots gives a proper three-coloring
+of $Q$. Conversely a three-coloring of $Q$ gives a schedule
+by using the vertex color for every long port and its complement
+for every short connector. This proves correctness for arbitrary
+schedules, not just for schedules assumed periodic.
+
+For each of the ten palette elements, form an independent set
+as follows. If the label of a vertex of $Q$ contains that element,
+include its long ports. Otherwise include its short connectors.
+Long ports that conflict have disjoint labels, and short
+connectors are not selected with their long neighbors. Each
+long occurs in four of these sets and each short in six.
+Weighting all ten sets by $1/12$ covers every task to $1/p$
+and costs $5/6$. A mixed conflict forces density at least
+$5/6$. In the formally verified version we pad $Q$ by an
+isolated vertex and use $N+2$ long ports per path, where $N$
+is the number of indexed vertices before padding. All input
+edges then have separate port indices and at least one mixed
+conflict exists even for the empty input. The number of tasks
+is $(N+1)(2N+3)$, where $N=n+25m$ for an input with $n$
+vertices and $m$ edges (including an unused index in each
+gadget copy). The construction is polynomial.
+
+Ordinary three-colorability is NP-complete~\cite{karp}.
+A verifier can check the ten sets, the mixed conflict,
+and a three-slot calendar in polynomial time. This proves the
+hardness and membership claims in Theorem~\ref{thm:main}.
+
+\section{Scope and verification}
+The closest networking result, Jones and Modiano's
+Theorem 6~\cite{jones}, gives NP-hardness for
+general pinwheel coloring by taking a uniform deadline
+with unrestricted conflicts. The added restrictions here
+are maximum conflict degree three, two fixed deadlines,
+and an explicit certificate of exact density $5/6$ on
+both sides of the reduction. Below the boundary the
+same resource model is tractable. This is a worst-case
+result for arbitrary conflicts, not a claim about a
+particular geometric wireless interference model.
+It does not answer the unrestricted density question for
+two-resource matching schedules.
+
+Lean checks the finite gadget, the equivalence between
+unrestricted and three-period schedules when no shorts
+conflict, all conditions of the reduction, and the
+exact rational fractional density. For real densities,
+the certificate gives the upper bound and the mixed
+conflict gives the same lower bound by direct summation.
+Brooks's theorem and the standard NP-completeness of
+three-colorability are cited established results.
+
+\begin{thebibliography}{9}
+\bibitem{poly} L. Gasieniec, B. Smith, and S. Wild. Polyamorous
+Scheduling. FUN 2024. \href{https://doi.org/10.4230/LIPIcs.FUN.2024.15}{DOI}.
+\bibitem{jones} N. Jones and E. Modiano. Scheduling in Multi-Hop
+Wireless Networks With Deadlines. 2026.
+\href{https://arxiv.org/abs/2604.17493}{arXiv:2604.17493}.
+\bibitem{brooks} R. L. Brooks. On colouring the nodes of a network.
+\emph{Proc. Cambridge Phil. Soc.} 37 (1941), 194--197.
+\bibitem{lovasz} L. Lov\'asz. Three short proofs in graph theory.
+\emph{J. Combin. Theory Ser. B} 19 (1975), 269--271.
+\bibitem{schrijver} A. Schrijver. Vertex-critical subgraphs of Kneser
+graphs. \emph{Nieuw Arch. Wisk.} 26 (1978), 454--461.
+\href{https://ir.cwi.nl/pub/9898/9898D.pdf}{Paper}.
+\bibitem{product} M. El-Zahar and N. Sauer. The chromatic number of the
+product of two 4-chromatic graphs is 4. \emph{Combinatorica} 5 (1985),
+121--126. \href{https://doi.org/10.1007/BF02579374}{DOI}.
+\bibitem{karp} M. R. Garey, D. S. Johnson, and L. Stockmeyer. Some simplified
+NP-complete graph problems. \emph{Theor. Comput. Sci.} 1 (1976), 237--267.
+\bibitem{ranktwo} Paras Chopra's Dot (Lossfunk). The sharp five-sixths density threshold for
+two- and three-slot recurring matching schedules. November 30, 2026.
+\end{thebibliography}
+\end{document}
