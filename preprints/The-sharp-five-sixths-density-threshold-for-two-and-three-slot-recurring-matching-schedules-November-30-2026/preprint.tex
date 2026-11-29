@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dpoly}{d_{\mathrm{poly}}}
+\title{The sharp five-sixths density threshold for\\two- and three-slot recurring matching schedules}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In Decision Polyamorous Scheduling, each slot serves a matching, and every edge
+must be served in each window of its prescribed length. We prove that when
+the only deadlines are two and three slots, fractional poly density at most
+$5/6$ guarantees a period-three schedule. The threshold is exact: an
+alternating $(2s+1)$-cycle with one junction of two three-slot edges has
+poly density $5/6+1/(3s)$ but admits no schedule, periodic or otherwise.
+More generally, at maximum local load less than one, feasibility reduces
+to contracting equality constraints, testing for loops, and three-coloring
+a graph of maximum degree two. The numerical threshold and structural test
+are verified in Lean. The general density question for unrestricted deadlines
+is not resolved here.
+\end{abstract}
+
+\section{Model and results}
+Let $G$ be a finite undirected loopless graph with deadline $p_e\in\{2,3\}$
+on each edge. Call an edge \emph{short} if $p_e=2$ and \emph{long} if $p_e=3$.
+A schedule is a sequence of matchings $M_0,M_1,\ldots$ such that edge $e$
+appears in each window of $p_e$ consecutive slots. Fractional poly
+density~\cite{gsw,sosa} is the minimum
+\[
+ \dpoly(G,p)=\min\left\{\sum_M w_M :
+   w_M\ge 0,\quad
+   \sum_{M\ni e}w_M\ge 1/p_e\quad(e\in E(G)) \right\},
+\]
+where $M$ ranges over matchings. It is a capacity condition, without
+constraints on when service occurs. The load of a vertex is
+$\sum_{e\ni v}1/p_e$; each vertex load is at most $\dpoly(G,p)$ by summing
+the coverage inequalities. The two- and three-slot case thus presents
+a direct question about turning fractional capacity into bounded waiting in
+a system that uses two resources for each service. Question 6.1 in the
+full version of~\cite{sosa}, also posed as Open Problem 8.1.3 in
+Smith's thesis~\cite{smith}, asks about the guarantee for unrestricted deadlines.
+
+\begin{theorem}[Sharp threshold]\label{th:threshold}
+For deadlines in $\{2,3\}$, poly density at most $5/6$ ensures a
+period-three matching schedule. For each real $d>5/6$ there is a simple
+cycle with poly density strictly below $d$ that admits no matching schedule.
+\end{theorem}
+
+\begin{theorem}[Structural test]\label{th:test}
+Suppose all vertex loads are less than one. Form a constraint graph on the
+edges of $G$. Adjacent short and long edges make equality constraints;
+adjacent long edges make inequality constraints. Then a schedule exists
+if and only if no inequality edge has its endpoints in the same equality
+component. If it exists, a period-three schedule can be constructed in
+linear time from adjacency lists.
+\end{theorem}
+
+\section{From time constraints to a three-coloring}
+
+\paragraph{The necessary equality.}
+If a short edge is absent on day $t\ge1$, it must occur at both $t-1$ and
+$t+1$. Any incident long edge is blocked at those two days and must occur
+at $t$. Conversely it cannot occur at $t$ when its short neighbor occurs.
+Thus for every $t\ge1$ an adjacent short and long have the same flag, if
+the long's flag is its presence and the short's flag is its absence.
+These equalities propagate along an equality component. Two adjacent
+long edges in one component would have to operate together, impossible
+since they must operate and use the same resource.
+
+\paragraph{Sufficient colors.}
+Load less than one gives at most two incident edges per vertex and
+forbids two incident shorts. The constraint graph has maximum degree
+two. Contract each connected equality component and keep the inequality
+edges. A component with $k$ vertices uses at least $2(k-1)$ of its at
+most $2k$ incident edge ends internally, leaving at most two for
+inequality edges outside the component. If there are no inequality
+loops, the quotient therefore has a greedy proper three-coloring. Give
+each long edge the slot indicated by its component's color and each
+short edge the two other slots. On every boundary between edges sharing
+a vertex, these slot sets are disjoint: the colors agree at short--long
+boundaries and differ at long--long boundaries. Each edge meets its
+deadline in the repeated three-slot calendar. Computing equality
+components, testing inequalities, and greedily coloring the quotient
+each takes linear time. This proves Theorem~\ref{th:test}.
+
+In a simple original graph with load less than one, the rejected
+components are exactly the odd cycles alternating short and long except
+for one long--long junction. Indeed, an inequality whose endpoints are
+equality-connected closes a simple equality path into a cycle in the
+constraint graph. Every vertex on this cycle has used both of its
+incident constraint edges, so the cycle is a component. Adjacencies
+along it alternate short--long except for the closing inequality. In
+the original graph of maximum degree two this sequence is precisely a
+cyclic edge sequence. In particular, a bipartite graph with load
+strictly less than one always passes the test.
+
+\section{Why fractional capacity at five-sixths is sufficient}
+Consider a fractional schedule of mass at most $5/6$. Any short--long
+pair that shares a vertex has combined demand $1/2+1/3=5/6$. No matching
+can serve both; hence every positive-weight matching serves exactly
+one. In each such matching, we again give a short edge the flag for
+absence and a long edge the flag for presence. The flags agree along
+every equality edge. Every long edge belongs to some positive-weight
+matching because its coverage is at least $1/3$. Consequently an
+inequality within one equality component would violate the matching
+condition in a positive-weight matching containing one of its endpoints.
+There is no such inequality. The degree condition follows from the
+load bound, so Theorem~\ref{th:test} provides a calendar. This proof
+uses the tight pair demands, not a characterization of the matching
+polytope.
+
+\section{Alternating cycles make the threshold sharp}
+For any $s\ge1$ take the cycle with $2s+1$ edges, numbered modulo
+$2s+1$. The $s$ odd-indexed edges are short, the $s+1$ others are long.
+The two long edges numbered 0 and $2s$ are linked by a chain of equality
+edges in the constraint graph. They also share a vertex. The
+synchronization argument rules out every schedule. For $s=1$ this is
+the known $(2,3,3)$ triangle, the head of the tadpole family in~\cite{gsw}.
+Larger alternating cycles, rather than a tail attached to a triangle,
+make the fractional density tend to $5/6$.
+
+The total demand is $s/2+(s+1)/3$, and every matching uses at most $s$
+edges. Dividing gives the lower bound $5/6+1/(3s)$ on poly density.
+To attain it, rotate the matching consisting of the odd positions
+through all $2s+1$ cyclic shifts. Give each rotation weight $1/(3s)$.
+Each edge lies in exactly $s$ rotations and receives coverage $1/3$.
+Add weight $1/6$ to the original matching to bring the shorts up to
+$1/2$. The sum of the weights is exactly $5/6+1/(3s)$. Taking $s$
+arbitrarily large completes Theorem~\ref{th:threshold}.
+
+\section{Verification and scope}
+The Lean development proves the window-based synchronization implication,
+the general signed-graph contraction bound, the bounded-load structural test,
+the upper threshold from a finite rational matching budget, and an
+infeasible family whose exact rational density tends to $5/6$ from above.
+With finitely many matchings and rational demands, the defining linear
+program has a rational optimum (for example, by the standard extreme-point
+argument after bounding each weight). Thus the rational certificate
+formulation gives the stated LP threshold. The linear running time
+and the original-graph cycle description are ordinary deductions from the
+verified structural test; Lean does not certify running time.
+
+The classical one-resource obstruction with deadlines $(2,3,M)$
+explains why $5/6$ cannot be exceeded in the unrestricted
+problem~\cite{kaw,gsw}. The alternating cycles here reach the same
+threshold without introducing a third deadline or letting deadlines grow.
+The wider scheduling lesson is that a fractional capacity certificate can
+force synchrony inside every positive-weight matching. With additional
+deadline values, the resulting constraints need not be a degree-two
+coloring problem; the present proof offers no solution to the
+full unrestricted question.
+
+\begin{thebibliography}{9}
+\bibitem{gsw}
+L. Gasieniec, B. Smith, S. Wild.
+\emph{Polyamorous Scheduling}. FUN 2024.
+\href{https://doi.org/10.4230/LIPIcs.FUN.2024.15}{doi:10.4230/LIPIcs.FUN.2024.15}.
+\bibitem{sosa}
+Y. Biktairov, L. Gasieniec, W. P. Jiamjitrak, Namrata, B. Smith, S. Wild.
+\emph{Simple Approximation Algorithms for Polyamorous Scheduling}. SOSA 2025.
+\href{https://www.wild-inter.net/publications/biktairov-gasieniec-jiamjitrak-namrata-smith-wild-2025.pdf}{Full version}.
+\bibitem{smith}
+B. Smith. \emph{Periodic Scheduling: Pinwheels, Pareto Surfaces, and Polycules}. PhD thesis,
+University of Liverpool, 2025.
+\href{https://livrepository.liverpool.ac.uk/3194461/1/201381305_Aug2025.pdf}{Dissertation}.
+\bibitem{kaw}
+A. Kawamura. \emph{Proof of the Density Threshold Conjecture for Pinwheel Scheduling}.
+STOC 2024. \href{https://arxiv.org/abs/2606.27104}{Long version}.
+\end{thebibliography}
+\end{document}

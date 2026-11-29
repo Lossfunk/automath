@@ -1,0 +1,12 @@
+name = "poly-density-23"
+version = "0.1.0"
+defaultTargets = ["PolyDensity23"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "PolyDensity23"
+roots = ["Core", "Coloring", "Fractional", "Structural", "Sharp"]

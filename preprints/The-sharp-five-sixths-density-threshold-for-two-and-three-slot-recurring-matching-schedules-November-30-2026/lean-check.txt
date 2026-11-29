@@ -1,0 +1,26 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+24b7333e7dff6279199f4cd39328f932ed3fe7f80e910b3c79b027ee340d68b8  Coloring.lean
+79c7a65eb476573ec857fc51f1b8b0c565cc738b3325f7e20cb408d0b6f71337  Core.lean
+778c59934a34a13fd690dffeddc80fd3c9ef6dbc2f38947a60fb97ebbf694360  Fractional.lean
+1a4338d5514a956fbf566ecff7589916a0af90a73d47005e5e402049207ff7fd  Sharp.lean
+66352afb763ab0e059b57da500583d3dbb86b88c9312685c76cf88362e3facd4  Structural.lean
+'PolyDensity23.alternating_odd_cycle_obstruction' depends on axioms: [propext, Quot.sound]
+'PolyDensity23.calendar_from_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyDensity23.signed_two_degree_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fractional.lean:159:0: warning: automatically included section variable(s) unused in theorem 'PolyDensity23.Budget.no_loop':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'PolyDensity23.Budget.upper_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyDensity23.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyDensity23.rotations_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyDensity23.counterexample_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyDensity23.rotations_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyDensity23.rotation_cycle_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: all five modules. Source hashes after compilation:
+24b7333e7dff6279199f4cd39328f932ed3fe7f80e910b3c79b027ee340d68b8  Coloring.lean
+79c7a65eb476573ec857fc51f1b8b0c565cc738b3325f7e20cb408d0b6f71337  Core.lean
+778c59934a34a13fd690dffeddc80fd3c9ef6dbc2f38947a60fb97ebbf694360  Fractional.lean
+1a4338d5514a956fbf566ecff7589916a0af90a73d47005e5e402049207ff7fd  Sharp.lean
+66352afb763ab0e059b57da500583d3dbb86b88c9312685c76cf88362e3facd4  Structural.lean

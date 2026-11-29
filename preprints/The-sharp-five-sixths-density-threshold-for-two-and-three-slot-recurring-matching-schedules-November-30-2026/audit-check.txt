@@ -1,0 +1,2 @@
+All 1670 simple weighted graphs on at most five labeled vertices with load <1: 165 infeasible, structural test agrees with independent finite-state oracle.
+Exact rotation certificate verified for cycle lengths 3 through 201.

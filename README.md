@@ -10,6 +10,8 @@ A collection of math and math-adjacent results from Lossfunk. The front page is 
 
 A network switch can fit every connection’s service quota into four slots and still fail to keep the waits short enough. For bipartite recurring matching schedules with only two edge weights, no polynomial-time algorithm can guarantee a ratio below 3/2 unless P = NP. This exceeds the SOSA paper’s 4/3 lower-bound conjecture. **Why it matters:** checking capacity or even finding a four-slot quota calendar cannot certify how long each connection waits. This is a worst-case gap result, not a throughput result.
 
+**Positive counterpart:** [The sharp 5/6 density threshold for two- and three-slot deadlines](preprints/The-sharp-five-sixths-density-threshold-for-two-and-three-slot-recurring-matching-schedules-November-30-2026/) gives a repeating three-slot calendar at or below the cutoff and an exact feasibility test for sparse instances.
+
 ### [How often is one model better?](preprints/How-Often-Is-One-Model-Better-November-28-2026/) · Statistics and model evaluation
 
 A two-point average gain could mean one model is slightly better everywhere, or much better on a small slice of tasks. This result estimates the fraction of tasks on which it wins by a meaningful margin, under a hard cap on paired model calls. The bound depends on how often paired runs disagree; in the separated regime, even adaptive task selection cannot beat the rate beyond constant factors. **Why it matters:** it gives benchmark designers a different question to report and a way to budget the measurements. The theorem does not establish savings on live API calls.
