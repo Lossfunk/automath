@@ -9,6 +9,12 @@
 
 A deterministic comparison sketch maintains additive rank error at most εn while supporting unrestricted binary merges, without knowing a bound on the eventual input size. It uses O(ε⁻¹ log²(n+2)(1+log log(n+2))²) persistent weighted records. This provides a sublinear construction in the no-foreknowledge model used by [Agarwal et al., Sections 3.1–3.2](https://doi.org/10.1145/2500128). It neither resolves whether the GK sketch itself is fully mergeable nor improves on the smaller capped MRL space bound.
 
+## Prior work and scope
+
+The existence of a deterministic, fully mergeable, polylogarithmic-space construction without a known horizon follows by adapting the class-based combine-and-prune machinery of [Greenwald and Khanna (2004), §3.1](https://doi.org/10.1145/1055558.1055597). Start with exact singleton summaries and combine equal-size blocks by binary carries. When forming class $i\ge 1$, use a prune budget $B_i=\lceil i(i+1)/\varepsilon\rceil$. Along a path, each class incurs at most one prune, and the sum of the per-class losses $1/(2B_i)$ is at most $\varepsilon/2$. With $H=1+\lfloor\log_2 n\rfloor$ classes, the total retained keys are $O(\varepsilon^{-1}H^3)$ for $0<\varepsilon\le 1$. The same earlier machinery also accepts summable schedules of the order used here, so the improved exponent over this simple schedule is not a space separation from that framework.
+
+This archive provides a specific executable weighted compactor and its Lean-checked rank and record bounds, not a first existence result. [Domes and Veselý (2026), §1.5](https://arxiv.org/html/2610.18347v1#S1.SS5) also credit the earlier Manku–Rajagopalan–Lindsay construction with full mergeability for additive error; that comparison alone does not establish the same no-foreknowledge guarantee.
+
 ## Key results
 
 | Result | Lean declaration |
@@ -65,6 +71,6 @@ Independently rebuilt in native Lean 4.19.0 and Mathlib v4.19.0; only standard a
   year         = {2026},
   month        = nov,
   howpublished = {Lossfunk preprint},
-  url          = {https://github.com/Lossfunk/math/tree/main/preprints/Deterministic-fully-mergeable-quantiles-without-a-known-horizon-November-26-2026}
+  url          = {https://github.com/Lossfunk/vibemath/tree/main/preprints/Deterministic-fully-mergeable-quantiles-without-a-known-horizon-November-26-2026}
 }
 ```
