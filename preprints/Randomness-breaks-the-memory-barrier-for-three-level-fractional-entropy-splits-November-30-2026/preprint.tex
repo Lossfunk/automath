@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Randomness breaks the memory barrier for\\ three-level fractional-entropy splits}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider choosing the better of two threshold splits of an insertion-only
+stream over a known three-level feature. The loss of a split is the weighted
+average of the empirical label impurities
+$H_{1/2}(p)=\sum_i p_i\sqrt{\log(1/p_i)}$ in its two leaves.
+An additive-$\varepsilon$ choice with probability at least $2/3$ uses
+$O(\varepsilon^{-2}\log(M+1))$ reservoir records on streams of length at most $M$.
+For a label alphabet of size $C$, a calibrated reduction from one-way
+Gap-Hamming gives a lower bound in bits of order
+$\min\{C,M,\varepsilon^{-2}/\log(1/\varepsilon)\}$ when this minimum is large.
+The upper bound handles the square-root cusp at a pure leaf: a rank-budget
+inequality controls the second moment of ordinary suffix samples without
+a large per-sample maximum bound. The main finite estimates and the
+stream-to-communication reduction are checked in Lean.
+\end{abstract}
+
+\paragraph{Model.}
+The feature levels are known and encoded as $0,1,2$. Cut $c\in\{0,1\}$
+sends features at most $c$ left. Its score to minimize is
+\[
+ L(c)=\frac{m_{c,L}}{m}H_{1/2}(p_{c,L})
+      +\frac{m_{c,R}}{m}H_{1/2}(p_{c,R}),
+\]
+where $m\le M$ is stream length, $m_{c,b}$ is leaf size, and $p_{c,b}$ is the
+empirical label distribution in that leaf. Empty leaves contribute zero;
+the empty stream can return either cut. Logs are natural and the score
+contribution at zero frequency is zero. The guarantee is against a fixed
+stream in arbitrary order, with probability over the scanner's randomness.
+Each reservoir record stores one label and one integer counter at most $M$.
+A word can hold a label or a counter. The lower bound counts state bits.
+
+\section{Upper bound: amortizing the pure-leaf cusp}
+
+\begin{theorem}[Finite upper guarantee]\label{thm:upper}
+Suppose $k\ge1$ and $k\varepsilon^2\ge48(1+2\log M)$, $M\ge1$.
+On each of the four leaves, start $k$ independent reservoir records.
+Use the mean suffix score defined below on a nonempty leaf, and zero on
+an empty leaf. Choose the cut of smaller estimated weighted loss.
+Under exact final score evaluation its true loss exceeds the smaller true
+loss by more than $\varepsilon$ with probability at most $1/3$.
+\end{theorem}
+
+Write $\phi(p)=p\sqrt{\log(1/p)}$ for $p>0$ and $\phi(0)=0$.
+In a leaf of final length $s>0$, choose a uniformly random occurrence.
+Let $r$ be the number of later occurrences of that occurrence's label.
+The sample is
+\[
+ X=s\bigl[\phi((r+1)/s)-\phi(r/s)\bigr].
+\]
+This is the Alon--Matias--Szegedy suffix estimator applied to a different
+kernel \cite{ams}. At tick $t$ within the leaf, choose the new occurrence
+with probability $1/t$. On replacement store its label and set $r=0$.
+Otherwise increment $r$ if the new label matches the saved label.
+A retained index has probability $(1-1/t)/(t-1)=1/t$ and the new index
+also has probability $1/t$. Thus the index is uniform by induction,
+and independent draw streams make the $k$ samples independent.
+
+\begin{lemma}[Suffix moments]\label{lem:moments}
+For every leaf of size $s>0$,
+$\mathbb E X=H_{1/2}(p)$ and $\mathbb E X^2\le1+2\log s$.
+\end{lemma}
+\begin{proof}
+For a label of frequency $f$, its occurrences contribute exactly one
+copy of each suffix rank $0,\ldots,f-1$. The mean follows by telescoping.
+
+For the second moment, fix $0\le q<p\le1$ and let
+$L_p=\log(1/p)$. If $q>0$ and $L_q=\log(1/q)$, the score difference is
+\[
+ \phi(p)-\phi(q)=(p-q)\sqrt{L_p}
+                   -q(\sqrt{L_q}-\sqrt{L_p}).
+\]
+The terms on the right have opposite signs. Moreover
+$\sqrt{L_q}-\sqrt{L_p}\le (L_q-L_p)/\sqrt{L_q}$,
+$q(L_q-L_p)\le p-q$ by $\log t\le t-1$, and $L_q\ge1-q$.
+This proves
+\[
+ (\phi(p)-\phi(q))^2\le(p-q)^2\bigl(L_p+1/(1-q)\bigr),
+\]
+also immediate at $q=0$. At an occurrence of rank $r$ this gives
+$X^2\le \log s+s/(s-r)$.
+
+The remaining average is\[ \sum_i\sum_{r=0}^{f_i-1}1/(s-r).\]
+For any increasing nonnegative weights $w_0,\ldots,w_{s-1}$,
+the sum of the first $a$ weights plus the first $b$ weights is at most
+the sum of the first $a+b$ weights when $a+b\le s$. The second portion
+can be shifted up by $a$ positions. Applying this repeatedly,
+\[
+ \sum_i\sum_{r=0}^{f_i-1}\frac{1}{s-r}\le
+ \sum_{r=0}^{s-1}\frac{1}{s-r}=H_s\le1+\log s .
+\]
+Adding the $\log s$ term proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Given a fixed leaf, its sample mean has variance at most
+$(1+2\log M)/k$. Chebyshev's inequality at error $\varepsilon/2$ bounds
+the probability of an error at least that large by $1/12$. Take a union
+bound over the four leaves. On their joint good event both weighted loss
+estimates have error at most $\varepsilon/2$; the minimizer of the estimates
+is within $\varepsilon$ of the true minimizer. An implementation routes
+each item to its one leaf for each cut. In addition to $4k$ records it
+needs only leaf-length counters and scratch for the final comparison.
+For rounded score evaluation, run with tolerance $\varepsilon/2$ in the
+theorem and compute each weighted estimate to error $\varepsilon/4$.
+The minimizer then loses at most another $\varepsilon/2$. For example,
+each score can be evaluated at sufficiently fine fixed absolute precision
+and accumulated in a fixed-point register; the number of records has the
+same order. No runtime improvement for batch tree training is implied.
+\end{proof}
+
+\section{Lower bound: calibrating a threshold comparison}
+
+\begin{theorem}[Finite reduction]\label{thm:lower}
+Let $d$ be a positive integer. On a stream of $9d$ items over $8d$ labels,
+an $\varepsilon$-accurate cut solves one-way Gap-Hamming on $2d$ bits with
+no additional error, provided
+\[
+ \varepsilon < \frac{2\log 2}{9\sqrt{(2d)\log(6d)}}.
+\]
+Alice sends precisely the state after the first $3d$ items. Bob can
+generate all later items using only his input.
+\end{theorem}
+
+\begin{proof}
+Alice has $x$, Bob has $y$, and $h$ is their Hamming distance. Reserve
+labels $(i,b)$ for each of $2d$ indices and bits $b\in\{0,1\}$.
+Use $d$ more calibration labels, $d$ Alice fillers, and $2d$ Bob fillers,
+all disjoint. The chronological stream is:
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Feature & Coordinate labels & Additional labels \\ \midrule
+$0$ & $(i,x_i)$ & $d$ Alice fillers \\
+$1$ & $(i,y_i)$ & $d$ calibration labels \\
+$2$ & none & $d$ calibration labels and $2d$ Bob fillers \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each block has $3d$ items. The small leaf of either split consists of
+singletons. In the larger leaf, of size $6d$, cut $0$ has $d$ doubletons,
+whereas cut $1$ has $2d-h$ doubletons. Two singletons becoming a doubleton
+improves the weighted loss by
+\[
+ \frac{2}{9d}\left(\sqrt{\log(6d)}-\sqrt{\log(3d)}\right).
+\]
+Subtracting the two losses therefore gives
+\[
+ L(0)-L(1)=\frac{2(d-h)}{9d}
+       \left(\sqrt{\log(6d)}-\sqrt{\log(3d)}\right).
+\]
+The parenthesized factor is at least
+$\log 2/(2\sqrt{\log(6d)})$ by rationalization.
+The Gap-Hamming promise is $h\le d-\sqrt{2d}$ or $h\ge d+\sqrt{2d}$.
+In either case the gap is strictly above $\varepsilon$ under the
+hypothesis, and the identity of the better cut determines the promised
+side. Public randomness, including any initial coins, can be shared:
+Alice scans the first block, sends the state, and Bob continues the scan.
+Every failure of the induced protocol is an optimizer failure.
+\end{proof}
+
+The one-way lower bound of Jayram, Kumar, and Sivakumar \cite{jks}
+implies a worst-case $\Omega(d)$ state-bit requirement at constant
+error $1/3$. For $\log(1/\varepsilon)\ge1$, one sufficient condition
+for the exact margin in Theorem~\ref{thm:lower} is
+\[
+ d\le \frac{(\log 2)^2}{1000\varepsilon^2\log(1/\varepsilon)}.
+\]
+Indeed this implies $6d\le \varepsilon^{-2}$, so
+$\log(6d)\le2\log(1/\varepsilon)$ and
+$81\varepsilon^2(2d)\log(6d)<4(\log 2)^2$. Choosing the integer $d$
+below this bound and below $C/8$ and $M/9$ gives the stated minimum
+in the regime where the minimum grows. The communication theorem
+itself is a cited prior result, not a new formalization here.
+
+\section{What is new, and what is not}
+
+Ubriaco introduced the fractional-entropy family \cite{ubriaco}.
+Ta and Vu analyze streamed split selection for different criteria,
+including binary Gini and misclassification \cite{tavu}. Chakrabarti,
+Cormode, and McGregor use suffix estimation and Gap-Hamming to estimate
+a single Shannon entropy value \cite{ccm}; Harvey, Nelson, and Onak
+approximate Shannon entropy using Tsallis sketches \cite{hno}. Our
+addition is a square-root-kernel moment bound that survives the
+pure-distribution cusp, and a calibrated construction making a
+\emph{comparison} of two legal splits encode Gap-Hamming. The entropy
+definition, reservoir sampling, and communication lower bound are prior
+work. We did not find the same optimizer result in the sources checked.
+
+The deterministic companion result requires exponential space in
+$1/\varepsilon^2$ on suitable large alphabets and horizons. Here, when
+$M$ and $C$ are at most singly exponential in an inverse-error power,
+the randomized upper bound is polynomial in inverse error in words.
+The lower bound shows that the near-quadratic dependence cannot be
+reduced to linear, up to logarithms, even at polynomial horizons.
+These bounds are for a known three-level feature and an oblivious
+insertion-only stream. They say nothing about open-ended cut search,
+turnstile streams, or mergeability.
+
+\paragraph{Lean scope.}
+The accompanying files verify the finite suffix moments, the occurrence
+rank bijection, the reservoir update and its uniform marginal, the
+two-cut probability guarantee, the actual three-block stream and its
+losses, and the failure-preserving reduction with the explicit
+dimension-error condition. The standard random-coin model uses
+independent replacement draws; the proofs state their distributional
+assumptions. The asymptotic lower bound invokes the published Gap-Hamming
+theorem. No floating-point code, timing benchmark, or deployment claim
+is certified.
+
+\begin{thebibliography}{9}
+\bibitem{ams} N. Alon, Y. Matias, M. Szegedy.
+The Space Complexity of Approximating the Frequency Moments.
+\emph{J. Comput. Syst. Sci.} 58(1), 137--147, 1999.
+\href{https://doi.org/10.1006/jcss.1997.1545}{DOI}.
+\bibitem{ubriaco} M. R. Ubriaco. Entropies based on fractional calculus.
+\emph{Phys. Lett. A} 373(30), 2516--2519, 2009.
+\href{https://arxiv.org/abs/0902.2726}{arXiv:0902.2726}.
+\bibitem{jks} T. S. Jayram, R. Kumar, D. Sivakumar.
+The One-Way Communication Complexity of Hamming Distance.
+\emph{Theory of Computing} 4(6), 129--135, 2008.
+\href{https://theoryofcomputing.org/articles/v004a006/}{Article}.
+\bibitem{ccm} A. Chakrabarti, G. Cormode, A. McGregor.
+A Near-Optimal Algorithm for Estimating the Entropy of a Stream.
+\emph{ACM Trans. Algorithms} 6(3), 2010.
+\href{https://people.cs.umass.edu/~mcgregor/papers/07-entropy.pdf}{Author copy}.
+\bibitem{hno} N. J. A. Harvey, J. Nelson, K. Onak.
+Sketching and Streaming Entropy via Approximation Theory.
+FOCS 2008.
+\href{https://onak.pl/download/publications/Harvey_Nelson_Onak-streaming_entropy.pdf}{Author copy}.
+\bibitem{tavu} H. Ta, H. T. Vu. Nearly Optimal Bounds for Computing
+Decision Tree Splits in Data Streams. ESA 2026, 42:1--42:18.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2026.42}{Publisher}.
+\end{thebibliography}
+\end{document}

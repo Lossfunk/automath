@@ -1,0 +1,11 @@
+# Prior-work check, November 30, 2026
+
+The query was an additive-error threshold optimizer for the Ubriaco square-root information kernel, not simply estimation of Shannon or Rényi entropy. We checked the algorithm and the lower bound separately. Queries combined Ubriaco/fractional calculus/fractional Shannon entropy, data stream/insertion-only/sketch/suffix/rank/AMS, threshold/split/multiclass impurity, and Gap-Hamming/calibration. We also traced the closest papers' references and checked titles, terminology variants and subsequent versions.
+
+- [Ubriaco (2009)](https://arxiv.org/abs/0902.2726): defines the impurity family and studies its properties, not the streaming optimization problem.
+- [Ta and Vu, ESA 2026](https://doi.org/10.4230/LIPIcs.ESA.2026.42), including [arXiv v2](https://arxiv.org/abs/2604.20394): near-tight streamed split optimization for regression, Gini and misclassification. Their Lipschitz bounds and binary-class hardness do not give the square-root-kernel answer.
+- [Alon, Matias and Szegedy](https://doi.org/10.1006/jcss.1997.1545) and [Chakrabarti, Cormode and McGregor](https://www.cs.dartmouth.edu/~ac/Pubs/talg-entropy-opt.pdf): the suffix estimator and related entropy-streaming and Gap-Hamming arguments are prior. The new upper step is the harmonic rank budget for a pure-leaf cusp; the new lower step is an explicit fractional-entropy *comparison* with two threshold choices that implements the Gap-Hamming promise.
+- [Harvey, Nelson and Onak](https://onak.pl/download/publications/Harvey_Nelson_Onak-streaming_entropy.pdf) and [Jayaram and Woodruff, APPROX/RANDOM 2019](https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2019.29) concern moment/entropy estimation (including a sharper Shannon estimate lower bound), not this split optimizer. The latter use a Hamming gap; we do not claim a new communication lower bound.
+- [Jayram, Kumar and Sivakumar (2008)](https://theoryofcomputing.org/articles/v004a006/): exact one-way communication lower bound for the promise used here; invoked explicitly, not re-proved.
+
+No matching proof found in the sources checked. This is not a proof that none exists. The deterministic companion is separate; it supplied the three-block setting, but does not imply the randomized upper bound or a lower bound for randomized algorithms.

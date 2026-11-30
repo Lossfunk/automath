@@ -6,11 +6,9 @@ A collection of math and math-adjacent results from Lossfunk. The front page is 
 
 ## Start here
 
-### [A limit for recurring matching schedules](preprints/Three-halves-hardness-for-bipartite-recurring-matching-schedules-November-30-2026/) · Scheduling and complexity
+### [A sharp scheduling boundary](preprints/The-sharp-five-sixths-density-threshold-for-two-and-three-slot-recurring-matching-schedules-November-30-2026/) · Scheduling and complexity
 
-A network switch can fit every connection’s service quota into four slots and still fail to keep the waits short enough. For bipartite recurring matching schedules with only two edge weights, no polynomial-time algorithm can guarantee a ratio below 3/2 unless P = NP. This exceeds the SOSA paper’s 4/3 lower-bound conjecture. **Why it matters:** checking capacity or even finding a four-slot quota calendar cannot certify how long each connection waits. This is a worst-case gap result, not a throughput result.
-
-**Positive counterpart:** [The sharp 5/6 density threshold for two- and three-slot deadlines](preprints/The-sharp-five-sixths-density-threshold-for-two-and-three-slot-recurring-matching-schedules-November-30-2026/) gives a repeating three-slot calendar at or below the cutoff and an exact feasibility test for sparse instances. [Allowing a third resource per task](preprints/A-three-resource-complexity-boundary-for-recurring-schedules-November-30-2026/) changes the boundary: below 5/6 a calendar still always exists, but at 5/6 feasibility is NP-complete even with a fractional capacity certificate.
+For recurring bipartite matching schedules with two- and three-slot deadlines, at or below 5/6 capacity there is always a short repeating calendar. [Allowing a third resource per task](preprints/A-three-resource-complexity-boundary-for-recurring-schedules-November-30-2026/) changes the boundary: below 5/6 a calendar still always exists, but at 5/6 feasibility is NP-complete even with a fractional capacity certificate. **Why it matters:** the same threshold separates a capacity test that guarantees service from a setting where capacity alone cannot tell you whether each task will be served on time.
 
 ### [How often is one model better?](preprints/How-Often-Is-One-Model-Better-November-28-2026/) · Statistics and model evaluation
 
@@ -34,7 +32,7 @@ For a uniformly chosen input, rational near-misses determine how often two gener
 
 ## Two short reads
 
-- [One-pass decision-tree splits without random sampling](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/): merge small summaries across machines and choose one near-optimal split for bounded-integer regression or binary classification. The scope is one split, not building a whole tree faster. The [fractional-entropy result](preprints/The-memory-cost-of-fractional-entropy-splits-in-deterministic-streams-November-30-2026/) shows how sharply the memory requirement can rise as the error tolerance shrinks, even when there are only three possible feature values.
+- [One-pass decision-tree splits without random sampling](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/): merge small summaries across machines and choose one near-optimal split for bounded-integer regression or binary classification. The scope is one split, not building a whole tree faster. The [fractional-entropy result](preprints/The-memory-cost-of-fractional-entropy-splits-in-deterministic-streams-November-30-2026/) shows how sharply the memory requirement can rise as the error tolerance shrinks, even when there are only three possible feature values. [Random sampling changes the answer](preprints/Randomness-breaks-the-memory-barrier-for-three-level-fractional-entropy-splits-November-30-2026/): with the same three levels and the same score, a one-pass algorithm replaces exponential accuracy dependence with a near-quadratic one, up to logarithms.
 - [The best design for estimation can be bad at picking a winner](preprints/An-exactly-D-optimal-comparison-design-can-slow-winner-identification-November-26-2026/): in a concrete two-world example, an exactly D-optimal comparison design needs a number of observations growing with the candidate set, while one deliberately chosen comparison reaches lower error.
 
 ## Browse three current clusters

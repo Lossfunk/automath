@@ -1,0 +1,134 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+2d0d034c895f5832c7294cb5f29a6617cad5e9e87d87da001a8ac84794417500  BlockStream.lean
+92d3981c321ac6623c0548cf50df28bb1501497e5b8b1dbfefd33fe1b21dc698  ChooseCut.lean
+a40a62ebf6b121a2290eb0dcbd8bdf6061c72b8654d9bb82b8603920708e940b  Concentration.lean
+37d638945ea021afa445a96afe20b4068ef06b3a112bc3e4b8729623cb83a574  FinalUpper.lean
+50ad8a228f226e707823b5421a2017c1d30d6ca9715010aefb260a4b5e620b40  Gain.lean
+813c2ad2751aed4fc90fd84129a4509a6cd29b128b071034ae081476592bd46d  GapHamming.lean
+7bac0d7d3abcc6b3ebd1332cff3523789aa290f9e446321eceec95d12fd5f216  OccurrenceLaw.lean
+8ede80733dc740973ba32c2fbc710fa1d70182a84e5b0dce5bd49cf6b3724587  RankBudget.lean
+4562419f5eadff2d0016eaaf1189fbcd6c148d1227924cd1994dba876d069ecd  Regime.lean
+ef63fa3351cac8326bd11f2a407f0546c8e5117650ea70df79423257a120a7e5  Reservoir.lean
+766bb6658e50c6f7b1281e751f9f7ae5a076786d496064cc1e55f579724fb29f  ReservoirLaw.lean
+0747cc25dda0d4efc1caedd164a1bc43df28b7238055032610ea1c1b3c1c2edd  Scalar.lean
+a274026f5abdff2a99bc5d7242ca576d4b0c54578850a600279dd7a8a9dcd0f1  SquareRootGap.lean
+9584944eb266383d9659968b966e11e4b96c8bdb88883475ffc7e9e49ee03434  StreamReduction.lean
+36d4f6991346cf1c229cd4d8955e33334891a25375064a623b7ed6f8a5d03788  StreamReservoir.lean
+083927a25bcab0ebb1d0a5978b8bf9795c4556bafd8ea725755b46e2b894c866  SuffixMoment.lean
+77e393208180f7e792327487c2a08f6eee8d5e93921d879c43cebb86595bd295  SuffixVariance.lean
+d50eaf9995a06619746aaf7c7fb9c87ff5b481bbfae2142d179e76a409dc6da6  ThreeValues.lean
+
+=== Scalar ===
+Scalar.lean:30:97: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Scalar.lean:49:5: warning: unused variable `hp₀`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'FractionalSplits.rare_gain_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Gain ===
+Gain.lean:18:45: warning: unused variable `hp'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'FractionalSplits.nonnegative_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.doubling_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== SuffixVariance ===
+'FractionalSplits.Randomized.sqrt_score_squared_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.suffix_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RankBudget ===
+'FractionalSplits.Randomized.prefix_label_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.rankWeight_full_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== SuffixMoment ===
+'FractionalSplits.Randomized.suffix_uniform_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.suffix_uniform_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Concentration ===
+Concentration.lean:43:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FractionalSplits.Randomized.average_bad_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== OccurrenceLaw ===
+'FractionalSplits.Randomized.randomized_leaf_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ChooseCut ===
+ChooseCut.lean:17:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FractionalSplits.Randomized.two_cut_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Reservoir ===
+Reservoir.lean:56:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Reservoir.lean:100:0: warning: automatically included section variable(s) unused in theorem 'FractionalSplits.Randomized.ranks_card':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'FractionalSplits.Randomized.advance_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.reservoir_uniform_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ThreeValues ===
+'FractionalSplits.Randomized.rankAt_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.three_value_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== StreamReservoir ===
+'FractionalSplits.Randomized.scanned_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.one_pass_reservoir' depends on axioms: [propext, Quot.sound]
+'FractionalSplits.Randomized.reservoir_counter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.streaming_cut_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ReservoirLaw ===
+ReservoirLaw.lean:45:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FractionalSplits.Randomized.nextPosition_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.replay_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== FinalUpper ===
+'FractionalSplits.Randomized.three_value_streaming_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== GapHamming ===
+'FractionalSplits.Randomized.exact_loss_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.block_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.promised_gap_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== SquareRootGap ===
+'FractionalSplits.Randomized.gap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.gap_hamming_handoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Regime ===
+'FractionalSplits.Randomized.square_root_gap_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== BlockStream ===
+BlockStream.lean:13:0: warning: automatically included section variable(s) unused in theorem 'FractionalSplits.Randomized.hist_emit':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BlockStream.lean:49:0: warning: automatically included section variable(s) unused in theorem 'FractionalSplits.Randomized.leaf_append':
+  [Fintype I]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BlockStream.lean:53:0: warning: automatically included section variable(s) unused in theorem 'FractionalSplits.Randomized.leaf_level':
+  [Fintype I]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BlockStream.lean:82:0: warning: automatically included section variable(s) unused in theorem 'FractionalSplits.Randomized.hist_append':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BlockStream.lean:105:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+BlockStream.lean:107:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FractionalSplits.Randomized.gadget_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalSplits.Randomized.exact_gadget_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== StreamReduction ===
+'FractionalSplits.Randomized.stream_to_gap_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: clean build, all main statements use only standard Lean axioms.

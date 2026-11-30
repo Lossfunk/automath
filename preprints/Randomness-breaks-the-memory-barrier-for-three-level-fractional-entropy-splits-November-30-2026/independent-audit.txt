@@ -1,0 +1,2 @@
+3279 streams: exact reservoir laws, means and moment budget; max ratio 0.343614.
+35 margin tests through dimension ten, covering each Hamming distance.
