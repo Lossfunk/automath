@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\title{Integral dihedral homology between the\protect\\ not-2-connected and not-3-connected graph complexes}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $n\geq4$, let $\Delta_n^k$ be the simplicial complex of graphs on $[n]$ that are not $k$-vertex-connected. We identify the integral relative homology of $(\Delta_n^3,\Delta_n^2)$ as the signed polygon lattice, in a single degree. It is induced from the order-$2n$ dihedral stabilizer, with rotations acting trivially and reflections by $(-1)^n$. The proof filters the relative chains by the partitions of vertices left by deleting two vertices. A redundant edge contracts each nonsurviving part; the surviving graphs are precisely polygon dissections. The relative theorem, with the actual vertex-relabeling action, is verified in Lean. As a consequence with published concentration results, the absolute homology groups occur as the kernel and quotient of an integral equivariant short exact sequence. That sequence does not split over the integers.
+\end{abstract}
+
+Let the vertices of the simplicial complexes be the two-element edges on $[n]$. Write $D_n\leq S_n$ for the symmetries of a fixed unoriented Hamiltonian polygon and $\theta_n$ for the rank-one integral character with $\theta_n(\rho)=1$ and $\theta_n(\tau)=(-1)^n$ on a rotation and a reflection generator. Thus the signed polygon lattice has one orientation line for each polygon, not one for each triangulation of it.
+
+\begin{theorem}\label{main}
+For $n\geq4$, as an integral $S_n$-module,
+\[
+\widetilde H_i(\Delta_n^3,\Delta_n^2;\Z)
+\cong
+\begin{cases}
+\Ind_{D_n}^{S_n}\Z_{\theta_n}, & i=2n-4,\\
+0, & i\ne 2n-4 .
+\end{cases}
+\]
+The identification is induced by the inclusion of the polygon-dissection chains. The direct sum of orientation lines is canonical; the coset coordinates require a reference orientation.
+\end{theorem}
+
+The absolute concentration theorems of Babson et al.\ and Jonsson \cite{bblsw,jonsson} give
+\begin{equation}\label{seq}
+0\longrightarrow \widetilde H_{2n-4}(\Delta_n^3;\Z)
+ \longrightarrow \Ind_{D_n}^{S_n}\Z_{\theta_n}
+ \xrightarrow{\partial} \widetilde H_{2n-5}(\Delta_n^2;\Z)
+ \longrightarrow 0 .
+\end{equation}
+Here $\partial$ takes an actual signed dissection cycle to its simplicial boundary in $\Delta_n^2$. This describes the triconnectivity representation by an exact sequence, including the integral lattice. Over characteristic zero, subtracting the known Whitehouse character of the right term from the induced dihedral character evaluates any character value of the left term. It addresses the $k=3$ graph case of the representation question in \cite[Question 9.8]{bblsw} and the closing remarks of \cite{fpsac}; it does not settle the other values of $k$ or the hypergraph cases.
+
+\section{Redundant separating pairs}
+Work in edge degree $r=i+1$. In the relative chain complex, its integral basis consists of the biconnected, nontriconnected graphs with $r$ edges, oriented by a fixed edge order. The boundary is signed edge deletion, omitting graphs that cease to be biconnected. For such a graph $G$, call a pair $u,v$ \emph{eligible} if $G-\{u,v\}$ is disconnected and, with the edge $uv$ suppressed, $u,v$ stay connected after any deletion of at most two other vertices.
+
+Every component of $G-\{u,v\}$ attaches to both poles; otherwise deleting the other pole would disconnect $G$. Thus $u,v$ are eligible if there are at least three components. If there are exactly two components, the pair is eligible precisely when at least one side has a pole-to-pole path after deleting any single vertex of that side. Indeed, a deletion budget of two must hit both sides to break connectivity, and a pair of single-vertex bottlenecks, one in each side, will suffice. These facts use only paths and apply whether or not $uv$ was present.
+
+\begin{lemma}\label{survivors}
+A relative basis graph has no eligible separating pair if and only if it is a Hamiltonian polygon with a set of noncrossing diagonals. Its boundary polygon is unique. Deleting a boundary edge leaves the relative basis, and deleting a diagonal stays with the same polygon.
+\end{lemma}
+\begin{proof}
+Use induction on the number of vertices, with a triangle as the terminal side in the induction. Choose a separating pair. Without an eligible pair there are two sides with a bottleneck on each. Complete each side by adding the virtual edge $uv$. Each completed side is biconnected: paths in the original graph after a single deletion shortcut excursions outside that side through $uv$ (or simply omit an excursion through one pole). Separating pairs in a completed side are separating pairs of the original graph by the same shortcut argument. If a pair in the side were eligible, it would be eligible in the original graph. When the other side is untouched, substitute a real route for the virtual edge. If a deletion hits the other side, at most one deletion is in the completed side, and one can additionally avoid a pole of $uv$ different from both tested vertices, thereby avoiding the virtual edge. A side with more than three vertices is not triconnected: deletion of its bottleneck makes $uv$ a bridge, whereas the result of deleting one vertex in a triconnected graph would be biconnected. By induction both sides are dissections. Their virtual edge is a boundary edge; if it were a diagonal, the complementary arcs would give two internally disjoint routes, contradicting the bottleneck. Glue along the sides and keep $uv$ as a diagonal exactly when it was present in $G$.
+
+Conversely, across a separating pair in a dissection, the interiors of the two arcs of the polygon are the two components. Follow either arc from $u$ to $v$. The last interior neighbor of $u$ is a bottleneck on the arc: an edge jumping from before that neighbor to beyond it would cross the edge from $u$. Thus neither side is robust and the pair is not eligible. After deleting a boundary edge only the complementary arc is left, and its bottleneck destroys biconnectivity. Diagonal deletion plainly keeps the boundary. A Hamiltonian cycle using a diagonal would have to connect its two nonempty sides without passing again through the diagonal's endpoints; that requires a crossing. This proves uniqueness.
+\end{proof}
+
+\section{A filtration by deletion partitions}
+Record, for every two-element set $X$, the partition into connected components of $G-X$. The entire table determines eligibility. For a separating pair $u,v$, it specifies the sides. Fix one side $A$ and $x\in A$. A pole-to-pole path through $A-x$ exists, without $uv$, exactly when some $w\in A-x$ is in the component of $u$ in $G-\{v,x\}$ and also in the component of $v$ in $G-\{u,x\}$. For the reverse implication choose paths and stop at the relevant pole, so each path remains within $A-x$ until then. Concatenate them. This recovers each single-deletion bottleneck from the table, so the preceding test recovers the eligible pairs.
+
+Toggling an eligible edge preserves every row. Rows deleting one of its endpoints do not see the edge; in any other row, reroute its uses through a path avoiding the edge. The analogous rerouting for up to one deletion preserves biconnectivity, and the cut remains a cut. Thus toggling stays in the relative basis. It also leaves the set of eligible pairs unchanged because that set depends only on the table.
+
+By Lemma~\ref{survivors}, the surviving chains form a relabeling-invariant subcomplex. In the quotient by that subcomplex, filter by the sum of the numbers of connected unordered pairs in the rows. Edge deletion never coarsens any row, and if the score remains the same every row remains the same. The associated graded complex therefore decomposes by table. Each of these tables has an eligible pair. Choose one corresponding edge $e$ in each table. Within the table let $h$ be left exterior multiplication by $e$, with the signs obtained by reordering to the chosen edge order. It vanishes on graphs already containing $e$. For terms deleting a different edge, adding $e$ commutes with membership in the table: a term in the table containing $e$ still belongs to it after removing $e$. Thus the usual cancellation of paired exterior boundary terms applies within the table, and deleting $e$ gives the identity term. Hence $dh+hd=1$ in each graded summand. The finite filtration gives acyclicity of the quotient, so the inclusion of the survivor subcomplex is a quasi-isomorphism. This argument does not require choosing the contracting edges equivariantly: the inclusion itself is equivariant.
+
+\section{Polygon orientation lines}
+For a fixed boundary polygon, the dissection chains are the augmented chains on noncrossing diagonals shifted by $n$ in edge degree and tensored with the boundary-edge orientation line. Put the fixed boundary block first, then the diagonals, reordering with its exterior sign when returning to the global edge order.
+
+Here is an integral computation on the diagonal chains, with vertices numbered $0,\ldots,n-1$. Delete the ear diagonal $(1,n-1)$ from the diagonal complex. In this deletion subcomplex filter by the number of diagonals outside the fan based at vertex $0$. At fixed filtration degree the differential preserves the face outside that fan. In each such fiber there is a compatible fan pivot: use $(0,b)$ if $(1,b)$ is the diagonal of greatest endpoint among those starting at $1$, and $(0,2)$ if there is none. The ear is excluded, so the chosen pivot is a diagonal. In the first case a crossing would either contradict the maximal choice of $b$ or cross $(1,b)$ as well. In the second case a crossing would have to start at $1$. Every other fan edge shares vertex $0$, so the same pivot works throughout the fiber. The signed exterior contraction makes the deletion subcomplex acyclic. In the quotient, faces contain the ear, which can be stripped off; the remaining diagonals are exactly the noncrossing faces of the polygon without vertex $0$. This shifts edge degree by one. Iterating reduces to the triangle's empty face. Thus the diagonal homology has one primitive class in edge degree $n-3$, detected by the coefficient at the fan ending at vertex $n-1$.
+
+We use the dihedral orientation formula for the diagonal sphere from Hess and Hirsch \cite[Proposition 5.1]{hh}. The rotation on the diagonal sphere has sign $(-1)^{n-3}$; the reflection fixing the back fan reverses the order of its $n-3$ diagonals, giving $(-1)^{\lfloor(n-3)/2\rfloor}$. On the boundary-edge line the signs are respectively $(-1)^{n-1}$ and $(-1)^{\lfloor n/2\rfloor}$, obtained by reflecting the cyclic list of boundary edges. Their products are $1$ and $(-1)^n$. In Lean the diagonal and boundary signs, including the interleaving of the two blocks, are computed instead from signed fan coefficients and explicit boundary witnesses.
+
+The only surviving degree is thus edge degree $2n-3$. Relabelings act transitively on the polygon keys, each stabilized by exactly the rotations and reflections of its boundary. Transport a primitive reference class to each key by a chosen transporter $g_M$; the result is primitive since inverse relabeling transports the same rank-one line back. For $p\in S_n$, its scalar in this basis at the arrow $M\mapsto pM$ is $\theta_n(g_{pM}^{-1}p g_M)$. This is the coset model of the induced integral module and proves Theorem~\ref{main}.
+
+\section{A consequence for integral splitting}
+Let $W$ be the right term in \eqref{seq} and let $\pi$ be its quotient map. The following trace argument is independent of modular representation theory. Suppose there is an equivariant map $s$ with $\pi s=a\,\mathrm{id}_W$ for $a\in\Z$. The diagonal entries of $s\pi$ in the polygon basis are a common integer, because signed permutation conjugation preserves diagonal entries up to permuting them and acts transitively. Cyclicity of rectangular matrix trace and the known rank $(n-2)!$ of $W$ give
+\[
+a(n-2)!=\operatorname{tr}(\pi s)=\operatorname{tr}(s\pi)
+ \in \frac{(n-1)!}{2}\Z.
+\]
+Consequently $n-1\mid 2a$. Taking $a=1$ proves integral nonsplitting for every $n\ge4$. The proof gives divisibility of the integral obstruction, not a classification of modular splitting.
+
+\paragraph{Relation to prior work.}
+The polygon cycles are not new: Shareshian's basis theorem for the not-2-connected complex uses such cycles and yields their spanning there \cite{sh,book}. Jonsson's absolute concentration and rank theorem is also prior work \cite{jonsson}. The claim here is that all \emph{relative} homology is accounted for by the polygon lines, equivariantly and over the integers, with the actual connecting map. The partition-table filtration gives a structural proof, not merely an alternating count. Related decomposition and edge-cycle-index enumeration appear in \cite{gllw}. We found no prior proof of the stated relative identification in the sources checked.
+
+\paragraph{Verification.}
+\texttt{RelativeDihedralHomology.lean} checks Theorem~\ref{main} on the actual signed edge-chain quotient, in edge degree $i+1$. It uses the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. \texttt{EquivariantGraphSegment.lean} checks exactness and equivariance at the middle for the actual maps. \texttt{GraphPairSequence.lean} checks injectivity and surjectivity conditional on the respective adjacent absolute vanishings; their published inputs are not formalized here. The trace corollary is an ordinary proof, not part of the Lean verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{bblsw} E. Babson, A. Bj\"orner, S. Linusson, J. Shareshian, V. Welker, \emph{Complexes of not $i$-connected graphs}, Topology 38 (1999), 271--299. \href{https://arxiv.org/abs/math/9705219}{arXiv:math/9705219}.
+\bibitem{jonsson} J. Jonsson, \emph{On the topology of simplicial complexes related to 3-connected and Hamiltonian graphs}, J. Combin. Theory Ser. A 104 (2003), 169--199. \href{https://doi.org/10.1016/j.jcta.2003.07.001}{doi:10.1016/j.jcta.2003.07.001}.
+\bibitem{fpsac} J. Jonsson, \emph{Complexes of not 3-connected graphs}, FPSAC, 1999. \href{https://fpsac-archive.github.io/FPSAC99/ARTICLES/26Jonsson.pdf}{Proceedings}.
+\bibitem{sh} J. Shareshian, \emph{Discrete Morse theory for complexes of 2-connected graphs}, Topology 40 (2001), 681--701. \href{https://doi.org/10.1016/S0040-9383(99)00076-2}{doi:10.1016/S0040-9383(99)00076-2}.
+\bibitem{book} J. Jonsson, \emph{Simplicial Complexes of Graphs}, Lecture Notes in Mathematics 1928, Springer, 2008, Chapters 17, 19 and 21.
+\bibitem{hh} D. Hess, B. Hirsch, \emph{On the topology of weakly and strongly separated set complexes}, 2011. \href{https://www-users.cse.umn.edu/~reiner/REU/HessHirsch2011.pdf}{Preprint}.
+\bibitem{gllw} A. Gagarin, G. Labelle, P. Leroux, T. Walsh, \emph{Structure and enumeration of two-connected graphs with prescribed three-connected components}, Adv. Appl. Math. 43 (2009), 46--74. \href{https://arxiv.org/abs/0712.1869}{arXiv:0712.1869}.
+\end{thebibliography}
+\end{document}
