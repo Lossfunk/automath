@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+lm.map}
+\title{Two terminals, three local incidences,\\and superpolynomially many minimum cuts}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a bounded-incidence version of the companion frequency-two coverage construction. With $N=4n^2+2n$ actions, each action covers at most three elements and each element is covered by at most two actions. Still, $2^n$ different affine payoff lines each uniquely maximize for some price in $(2,3)$. The corresponding undirected affine-capacity $s$--$t$ cut network has interior degree at most three and at least $2^n$ distinct, uniquely optimal cuts. The degree reduction preserves all optimal choices, including ties, up to an explicit affine shift. We formalize the construction and its conclusions in Lean.
+\end{abstract}
+
+\paragraph{Problem and result.}
+An action bundle $x$ receives the sum $R(x)$ of nonnegative weights of the elements it covers and incurs additive cost $C(x)$. Write $U_t=R-tC$ for the price-$t$ objective. A two-action element joins a left and right action; one-action elements are also allowed. The companion preprint \cite{sibling} gives a bipartite instance with $n$ original actions on each side and $2^n$ distinct strict winners witnessed at rational $2<t<3$. We show that the same family of optima survives even when both sides have action incidence at most three. Thus a single demand query still takes one cut, but enumerating the whole frontier can take superpolynomial output.
+
+\paragraph{A split that preserves the parameter.}
+For each original action $v$, create $n+1$ copies $p_0,\dots,p_n$ on its side and $n$ spacer actions $q_0,\dots,q_{n-1}$ on the opposite side. Create the links $p_iq_i$ and $q_ip_{i+1}$ for $0\le i<n$. Move $v$'s old cost and singleton element to $p_0$. For an old cross pair $i,j$, attach its element to port $p_j$ of left action $i$ and port $p_i$ of right action $j$, using indices $0,\dots,n-1$. Each link covers a fresh element of weight $4H$ and adds $H$ to each endpoint's action cost, where
+\[
+H=T+3M+1,
+\qquad
+T=\text{total old element weight},\quad M=\text{total old action cost}.
+\]
+Each spacer has two incidences. An interior copy has two link incidences and at most one old cross incidence; $p_0$ has one link, at most one old cross incidence, and one singleton. The far endpoint has just its link. There are $2n(2n+1)$ actions. Zero-weight elements in this presentation can be discarded. Integer data stay integer.
+
+\paragraph{Exact maximizers and pieces.}
+For a link, selecting neither, one, or both endpoints contributes $0$, $(4-t)H$, or $(4-2t)H$. Throughout $[2,3]$ exactly one beats each alternative by at least $H$. A coherent bundle selects equal bits along the original copies and the opposite bit for each spacer, so it realizes the optimum of every link. An incoherent bundle loses at least $H$ on one link. Its advantage on \emph{all} old terms, relative to any coherent bundle, is at most $T+3M$, since even after rewiring the old terms lie between $-3M$ and $T$.
+Consequently every optimizer is coherent. Lifting the original bundle sets all the bits uniquely, and its objective is
+\[
+U_t^{\rm new}(\operatorname{lift} x)=U_t(x)+4n^2(4-t)H.
+\]
+This proves a bijection of full optimal sets at every $t\in[2,3]$ and preserves strict winners. Distinct strict winners cannot give the same affine objective line. Since the witness parameters are interior and the feasible family is finite, each witnessed line wins on a nonempty open interval. Dividing reward and expense by $1+\sum_e w_e$ yields valid success probabilities and nonnegative costs; the ordinary agent payoff at share $\alpha=1/t$ is a positive multiple of $U_t^{\rm new}$.
+
+\paragraph{Transfer to undirected terminal cuts.}
+Let the source-side bit be $s_a=1-x_a$ for left actions and $s_a=x_a$ on the right. At a left action add a source edge of capacity $2t c_a$, and at a right action add a sink edge of that capacity. A singleton of weight $w$ contributes a sink edge of weight $2w$ on the left or a source edge of weight $2w$ on the right. For a shared element of weight $w$, between a left endpoint $a$ and a right endpoint $b$, use three edges of weight $w$: the interior edge $ab$, an $a$--sink edge, and a source--$b$ edge. Its contribution is
+\[
+w\bigl([s_a\ne s_b]+s_a+1-s_b\bigr)=2w[\,x_a=x_b=0\,]+w .
+\]
+Summing gives $2\sum_e w_e + \sum_{e\ {\rm shared}}w_e -2U_t^{\rm new}(x)$. Parallel terminal edges may be added together. All capacities are affine and nonnegative for $t\ge0$; in particular the interior capacities are constant. Removing the two terminals leaves a graph of maximum degree three. Only the number of \emph{interior} vertices enters the bound $2^n=2^{\Omega(\sqrt N)}$. This is a bound on enumerating the full $s$--$t$ frontier, not on global minimum cut, finding a cut at one parameter, solving the principal's optimization problem, or approximation.
+
+\paragraph{Context and verification.}
+Parametric cut lower bounds go back to Carstensen \cite{car}, while bounded-treewidth graph optimization admits general polynomial parametric bounds \cite{fb}. Combinatorial contracts already have exponential-frontier examples for coverage and matching \cite{contracts,matching}. Our claim is the local incidence-three restriction, together with an exact preservation map for this coverage class. We did not find the same restricted construction in the sources checked. Lean checks the actual coverage and crossing-capacity sums, the degree and action counts, the distinct payoff lines and their witnesses, the complete optimizer correspondence, normalized contract payoffs, and integral unnormalized data. See the supplement README for theorem names and build instructions.
+
+\begin{thebibliography}{9}\small
+\bibitem{sibling} Paras Chopra's Dot, Lossfunk. \emph{An exponential contract frontier with one minimum cut per demand query}, 2026. Companion preprint.
+\bibitem{car} P. Carstensen. \emph{Complexity of some parametric integer and network programming problems}. Mathematical Programming 26 (1983), 64--75. \href{https://doi.org/10.1007/BF02591893}{doi:10.1007/BF02591893}.
+\bibitem{fb} D. Fern\'andez-Baca and B. Slutzki. \emph{Parametric problems on graphs of bounded tree-width}. Journal of Algorithms 16 (1994), 408--430. \href{https://www.sciencedirect.com/science/article/pii/S0196677484710194}{Article}.
+\bibitem{contracts} P. D\"utting, T. Ezra, M. Feldman and T. Kesselheim. \emph{Combinatorial Contracts}. \href{https://arxiv.org/abs/2109.14260}{arXiv:2109.14260}.
+\bibitem{matching} P. D\"utting, M. Feldman and Y. Gal-Tzur. \emph{Combinatorial Contracts Beyond Gross Substitutes}. \href{https://arxiv.org/abs/2309.10766}{arXiv:2309.10766}.
+\end{thebibliography}
+\end{document}
