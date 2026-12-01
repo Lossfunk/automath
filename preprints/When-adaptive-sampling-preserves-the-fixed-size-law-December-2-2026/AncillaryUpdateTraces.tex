@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\ssamp}{\mathcal S}
+\title{When adaptive sampling preserves the fixed-size law}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sequential algorithm draws without replacement from finite strata. It uses an output label after each draw to decide which stratum to sample next or when to stop. We give an exact preservation criterion: looking backward from a sample, the number of possible last draws with each label must depend only on the stratum sample sizes. The one-step test is necessary and sufficient for uniform history counts at all trace lengths. For a deletion-stable basis, observing whether it changes satisfies the criterion if its size vector is determined by the sample-size vector. Coupled projective rules with the same basis-size profile then have the same joint distribution of unseen accepted counts, even on different stopped traces. Constant total basis size does not suffice. We also give a selection-odds bound for interval-valued reverse counts. The finite results and counterexample are verified in Lean.
+\end{abstract}
+
+\section{A backward test for adaptive sampling}
+
+Let $P_i$ be the population in stratum $i$ and $S_i\subseteq P_i$ its sampled set. Write $S=(S_i)_i$ and $r(S)=(|S_i|)_i$. The initial sets are independently uniform at a fixed size vector. Each subsequent draw is uniform on the remaining members of the chosen stratum. A step ending at $S$, adding $x$ in stratum $i$, reveals only a label $g(S,i,x)$ to the sampling policy. The policy sees previous labels and its own choices, not sample identities or values. The decision algorithm can use all sampled points.
+
+For a last label $k$, the reverse count is $w_S(i,k)=|\{x\in S_i:g(S,i,x)=k\}|$.
+The count condition is $w_S(i,k)=w(r(S),i,k)$ for every $S,i,k$. The labels themselves need not be constant across states, nor need the decision rules in different strata be independent.
+
+\begin{thm}[Exact trace criterion]
+Under the count condition, conditional on any positive-probability stopped trace $t$ with final sizes $r$, the terminal sample is uniform on
+$\ssamp(P,r)=\prod_i\binom{P_i}{r_i}$.
+Conversely, the condition is necessary for equal numbers of compatible histories over all same-size endpoints, even for traces of length one.
+\end{thm}
+\begin{proof}
+Read a trace backward. At a step $(i,k)$ there are $w(r,i,k)$ choices for the last point. Each deletion gives the same size vector $r-e_i$, and distinct last points give disjoint histories. Induction gives the product of the reverse counts along the trace for every endpoint of size $r$. For fixed trace and sizes, each history has the same probability: the seed contributes $1/|\ssamp(P,r_0)|$, and a draw contributes the reciprocal of the number of remaining points in its stratum. Compatibility with a deterministic policy, including stopping, is decided by the trace alone. Thus the endpoint weights are equal. For a one-step trace the history count is precisely $w_S(i,k)$, proving necessity.
+\end{proof}
+
+A confidence bound valid at a fixed size remains valid at a positive-mass stopped trace with that size, without a penalty for looking at more trace times. This does not cover stopping on actual sample values or on the identities of basis points, and does not assert that the distribution of the final size vector is policy invariant.
+
+If each count is only bracketed by $\ell(r,i,k)$ and $u(r,i,k)$, let $L_t$ and $U_t$ be the products of the respective bounds. For an endpoint event $E$, write $n_E,n_{E^c}$ for its two counts of fixed-size endpoints and $H_E,H_{E^c}$ for the numbers of histories over those endpoints. The same recursion gives
+\[
+ L_t n_{E^c} H_E \;\le\; U_t n_E H_{E^c}.
+\]
+When the denominators are positive, selection can inflate the odds by at most $U_t/L_t$. The estimate can be vacuous when a lower count is zero.
+
+\section{Basis change as a signal}
+
+Let the basis $\bb(S)$ be a tuple of subsets of $S$. Assume that deleting a point outside it leaves the basis unchanged. Deleting $x\in S_i$ changes the basis if and only if $x\in\bb_i(S)$: a reduced basis cannot contain a point no longer sampled. On insertion, the change bit therefore tests membership of the new point in the new basis. If $|\bb_i(S)|=d_i(r(S))$, the true and false reverse counts are $d_i(r)$ and $r_i-d_i(r)$. The functions $d_i$ may depend on the whole vector $r$.
+
+Constant total size is insufficient. Take two strata $A=\{2,3\}$ and $B=\{1,4\}$ and let the single global maximum be the basis. Start with one point per stratum and draw the remaining point of $A$. At size $(2,1)$, the signal \emph{maximum changed} is possible only if the sampled $B$ point was 1. Without conditioning, that point can be 4 with probability $1/2$. Even though the total nonempty basis size is always one, the reverse count for an $A$ update changes between these two endpoints.
+
+\section{The joint unseen law for projective decisions}
+
+Let $A_i(S)$ be the points accepted by the decision from $S$ in stratum $i$. Assume projectivity: for every $S\subseteq T$ coordinatewise,
+\[
+ \bigl(T_i\setminus S_i\subseteq A_i(S)\ \text{for all }i\bigr)
+ \quad\Longleftrightarrow\quad
+ \bigl(\bb_i(T)\subseteq S_i\ \text{for all }i\bigr).
+\]
+Put $a_i(S)=|(P_i\setminus S_i)\cap A_i(S)|$ and $N_i=|P_i|$. The unseen violation count is $N_i-r_i-a_i(S)$.
+
+\begin{thm}[Profile determines the stopped law]
+Under projectivity and a deterministic basis-size profile $d$, the joint unseen count law conditional on any positive-mass update-only stopped trace is determined by $N$, the final size vector $r$, and the profile on size vectors above $r$. For $m\ge 0$, put $e=d(r+m)$. Then
+\[
+ \sum_{S\in\ssamp(P,r)}\prod_i\binom{a_i(S)}{m_i}
+ =
+ \begin{cases}
+ \displaystyle\prod_i\binom{N_i}{r_i+m_i}\binom{r_i+m_i-e_i}{r_i-e_i},
+     &e_i\le r_i\ \text{for all }i,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+The same formula divided by $|\ssamp(P,r)|$ gives the conditional binomial moments after stopping.
+\end{thm}
+\begin{proof}
+Count $S$ and disjoint accepted holdout sets $H_i$ of sizes $m_i$. Augment to $T=S\cup H$ coordinatewise. Projectivity says each $S_i$ must contain $\bb_i(T)$. For a fixed $T$ of size $r+m$ there are $\binom{r_i+m_i-e_i}{r_i-e_i}$ ways to choose the remaining training points in stratum $i$, unless $e_i>r_i$. This is a bijection; recover $H=T\setminus S$.
+
+These moments determine the histogram. If two histograms differ, pick a discrepant cell $a$ of maximal coordinate sum. The probe $m=a$ sees that discrepancy with coefficient one and no other discrepancy: a strictly dominating cell has greater coordinate sum, and a non-dominating cell has coefficient zero. The first theorem transports the fixed-size histogram through stopping.
+\end{proof}
+
+\section{Coupling, scope, and prior work}
+
+Let each stratum have points $0,1,2$. Choose the maximum sampled first-stratum point as anchor (default zero). Choose the second-stratum maximum in the cyclic order obtained by subtracting the anchor modulo three. Accept all points no higher than the chosen point in their order. If the second sample is $\{0,1\}$, changing the first anchor from 0 to 1 changes the second choice. This is still projective, with basis size one in each nonempty stratum. An uncoupled comparator uses the ordinary order in both strata. Lean checks both rules and verifies that, after two specified traces ending at $(2,2)$, the probability both remaining points are accepted is $4/9$ in each case; each trace has probability $1/4$. In the coupled trace a first-stratum no-change bit sends the next draw to the second stratum.
+
+The method applies to finite scenario sampling, coupled rank calibration, and incremental algorithms whose controller sees a coarse update signal. It does not show that any particular adaptive policy improves risk at the same final sizes. The assumptions do not cover unequal within-stratum draw weights or conditioning on sample identities.
+
+Backward analysis is classical~\cite{seidel,kt}, as is scalar relative-rank stopping~\cite{gz}. G\"artner and Welzl give the exact one-stratum fixed-size violation law for regular nondegenerate LP-type problems~\cite[Theorem 4.1]{gw}. Calafiore derives an i.i.d.\ projective risk law from a cross-sample complexity profile~\cite{cal}; Hultberg et al.\ treat anytime risk control under different assumptions~\cite{av}. The scope here is the exact reverse-count criterion and the joint profile law for coupled adaptive stratification of a finite population. We found no matching result in the sources checked.
+
+\paragraph{Verification.}
+The Lean declarations \texttt{histogram\_iff\_all\_steps} and \texttt{exact\_weighted\_worlds} check the trace criterion and its forward uniform-draw interpretation. \texttt{selective\_profile\_transfer} checks equality of conditional laws without dividing by a possibly zero trace mass. \texttt{exact\_selective\_bound} and \texttt{selection\_odds} check the fixed-size bound and the interval-count variant. The coupled example and the constant-total counterexample are kernel checked.
+
+\begin{thebibliography}{9}\small
+\bibitem{seidel} R. Seidel, Backwards analysis of randomized geometric algorithms.
+In \emph{New Trends in Discrete and Computational Geometry}, 1993.
+\href{https://people.eecs.berkeley.edu/~jrs/meshpapers/Seidelfigs.pdf}{Author copy}.
+\bibitem{kt} M. B. T. Knudsen and M. Thorup, The entropy of backwards analysis. \emph{SODA}, 2018. \href{https://doi.org/10.1137/1.9781611975031.56}{DOI}.
+\bibitem{gz} A. Goldenshluger and A. Zeevi, Optimal stopping of a random sequence with unknown distribution.
+\emph{Math. Oper. Res.}, 2022. \href{https://doi.org/10.1287/moor.2020.1109}{DOI}.
+\bibitem{gw} B. G\"artner and E. Welzl, A simple sampling lemma: analysis and applications in geometric optimization.
+\emph{Discrete Comput. Geom.} 25 (2001), 569--590.
+\href{https://doi.org/10.1007/s00454-001-0006-2}{DOI}.
+\bibitem{cal} G. C. Calafiore, Exact risk-complexity laws for projective boundaries in scenario optimization and distribution-free certification.
+\href{https://arxiv.org/abs/2609.01355}{arXiv:2609.01355}, 2026.
+\bibitem{av} B. Hultberg, D. Zachariah and A. H. Ribeiro, Anytime-valid conformal risk control.
+\href{https://arxiv.org/abs/2602.04364}{arXiv:2602.04364}, 2026.
+\end{thebibliography}
+\end{document}
