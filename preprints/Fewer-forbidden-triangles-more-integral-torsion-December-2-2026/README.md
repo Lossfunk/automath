@@ -4,6 +4,8 @@
 
 [Preprint PDF](TriangleExclusions.pdf) · [Lean project](lean/) · [Download Lean project](TriangleExclusions-Lean.zip)
 
+**Follow-up:** [One integral presentation for all directed triangle exclusions](uniform-orientations/) works for any subset of the 70 orientations, not just the two families below.
+
 ### Abstract
 
 Start with loopless partial permutations of seven labels. For a chosen family of three-label supports, remove both orientations of every directed triangle on those supports. Relative homology detects what the exclusions change. An explicit family of 21 supports gives three independent order-two torsion classes. Forbidding triangles on all 35 supports instead gives only two, even though it adds 50 free directions. The complete integral groups are checked in Lean.
