@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ftwo}{\mathbb Z/2}
+\title{Fewer forbidden triangles, more integral torsion}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $B$ be the complex of loopless partial permutations of seven labels, and let $A_F$ forbid both oriented triangles on each support in a chosen family $F$. For one explicit family of 21 supports, $H_4(B,A_F;\ZZ)$ is $(\Ftwo)^3$. Forbidding triangles on all 35 supports instead gives $\ZZ^{50}\oplus(\Ftwo)^2$. Both exact relative groups are certified in Lean. The proof reduces the signed chain complex to four integer coordinates per forbidden oriented triangle and only then computes the remaining integral relations.
+\end{abstract}
+
+\section{Two exclusion families}
+Put $V=\ZZ/7$. A face of $B$ is a set of arcs $i\to j$, $i\ne j$, using any tail at most once and any head at most once. In particular, a face can contain a directed digon, a path, or a directed cycle. For $F\subseteq \binom{V}{3}$ let $A_F$ be the subcomplex of faces containing no directed triangle whose support belongs to $F$. The two families are
+\[
+ F_{21}=\bigl\{\{i,i+2k,i+4k\}:i\in V,\ k\in\{1,2,3\}\bigr\},
+ \qquad F_{35}=\binom{V}{3}.
+\]
+
+\begin{theorem}
+The fourth simplicial relative homology, over the integers, satisfies
+\[
+ H_4(B,A_{F_{21}};\ZZ)\cong(\Ftwo)^3,
+ \qquad
+ H_4(B,A_{F_{35}};\ZZ)\cong\ZZ^{50}\oplus(\Ftwo)^2 .
+\]
+\end{theorem}
+
+Here $H_4$ uses faces with five arcs for its generators of chains; the Lean names index the same group by arc count. Because $F_{21}\subset F_{35}$, this gives a decrease in the number of order-two torsion factors when the forbidden family grows. The assertion concerns relative homology. It makes no claim that the same torsion survives in either absolute subcomplex.
+
+\section{Integral compression}
+A directed triangle uses the head and tail capacity at each of its vertices. Thus every other arc of a face containing it lies on the four complementary labels. Two distinct directed triangles in a face must be vertex disjoint. Faces with four or five arcs and at least one selected triangle therefore belong to a unique triangle block. A six-arc face can belong to two blocks; these are the only columns in which deleting an arc from one triangle can preserve another selected triangle.
+
+Order arcs lexicographically and delete the $j$th arc, starting with $j=0$, with coefficient $(-1)^j$. A term is retained precisely when a selected triangle remains. A residual face is embedded in its block using the sign of the shuffle that puts the three triangle arcs before the remaining arcs. On a face with a single triangle, the induced boundary on the residual face is the negative of the arc-deletion boundary. This accounts for the signs in the compression.
+
+The residual loopless four-label board with all eight triangle masks removed has 12 one-arc cells, 42 two-arc cells and 36 three-arc cells. The two-arc cycles modulo the three-arc boundaries form $\ZZ^4$. In fact, the local certificate provides maps $P,J,U,T$ with
+\[
+ PJ=1,\qquad dJ=0,\qquad dU+Td+JP=1
+\]
+on the indicated degrees. Here $P$ is the four-coordinate projection, $J$ lifts its basis to two-arc cycles, $U$ fills in degree three, and $T$ corrects chains which are not cycles. The maps are tested on signed basis columns and hence hold on every integral chain. Shuffling and transporting the maps produces these identities on the relative five-arc chains. Their validity is checked against the actual global deletion rule. In particular $P$ induces an isomorphism
+\[
+ H_4(B,A_F;\ZZ) \;\cong\; \ZZ^{4\cdot 2|F|}/\operatorname{im}(P\,d_6).
+\]
+Indeed, a cycle and its lift after projection differ by a boundary. Also $PJ=1$ and $J$ lands in cycles, so every compressed class is attained. The remaining relation columns come from the six-arc faces. These include faces with an allowed residual triangle as well as faces with two forbidden triangles; omitting the allowed ones would change the presentation.
+
+\section{Exact normal forms}
+The compressed matrix is integral. The sizes and diagonal relations for each case are:
+\begin{center}
+\begin{tabular}{lrrrrr}
+\hline
+Support family & Rows & Nonzero columns & Unit & Double & Free\\
+\hline
+$F_{21}$ & 168 & 252 & 165 & 3 & 0\\
+$F_{35}$ & 280 & 280 & 228 & 2 & 50\\
+\hline
+\end{tabular}
+\end{center}
+The certificate checks an explicit read map to the remaining coordinates and a lift back. Their composite on the remaining coordinates is the identity. Each old generator differs from the lift of its readout by a certified combination of actual columns. Every column maps to an even multiple of the selected double coordinates and to zero on the free coordinates. Conversely, twice each double coordinate is the readout of an explicit combination of columns. These tests give the exact diagonal quotient over $\ZZ$; neither the integer elimination program nor a rank calculation over a field is an assumption of the proof.
+
+The compatibility graph on supports is the disjointness graph $KG(7,3)$. The selected supports of $F_{21}$ induce three disjoint 7-cycles, a known graph construction~\cite{li-lin}. The graph of all supports is connected. The compatibility viewpoint suggests why adding missing supports changes the global relations rather than simply adding independent torsion. The exact groups here are for the two stated families; a formula for arbitrary $F$ is outside the scope of this formal result.
+
+\newpage
+\section{Verification and related work}
+The ending Lean declarations are \texttt{ExactTriple.exactOnly21} and \texttt{ExactFull.exactAll35}. Both describe the actual quotient of integral cycles by integral boundaries. The formalization proves the face atlas complete, identifies each differential column with signed deletion and verifies $d^2=0$. It compresses the chain complex using the local certificates, then checks the diagonal relations in both directions. The certificate data can be regenerated with the included Python code, but Lean checks the data independently.
+
+Vre\'cica and \v{Z}ivaljevi\'c~\cite[\S9]{vz} already use a cycle-count filtration of the chessboard complex for the subcomplex excluding all directed cycles. Shareshian and Wachs~\cite[Table 8.1]{sw} give ambient loopless-board information. Neither statement supplies these selected-triangle relative groups. Further work on multipath complexes~\cite{cdt} also concerns forbidding all directed cycles. We did not find an earlier statement of the two exact relative groups in the sources checked. The transferable step here is the certified compression by saturated supports. A corresponding four-cycle exclusion test for undirected degree-two graph complexes~\cite{babson} is a separate setting; its homology is not asserted by this formalization.
+
+\begin{thebibliography}{9}\small
+\bibitem{vz} S. T. Vre\'cica and R. T. \v{Z}ivaljevi\'c,
+Cycle-free chessboard complexes and symmetric homology of algebras,
+\emph{European J. Combin.} 30 (2009), 542--554.
+\href{https://arxiv.org/abs/0710.5252}{arXiv:0710.5252}.
+\bibitem{sw} J. Shareshian and M. L. Wachs,
+Torsion in the matching complex and chessboard complex,
+\emph{Adv. Math.} 212 (2007), 525--570.
+\href{https://arxiv.org/abs/math/0409054}{arXiv:math/0409054}.
+\bibitem{li-lin} H. Li and Y. Lin, On the boundary inequality for bandwidth of graphs,
+\emph{Ars Combin.} 42 (1996), 251--258.
+\href{https://combinatorialpress.com/article/ars/Volume\%20042/volume-42-paper-20.pdf}{Published paper}, $K(7,3)$ construction.
+\bibitem{babson} E. Babson, A. Bj\"orner, S. Linusson, J. Shareshian and V. Welker,
+Complexes of not $i$-connected graphs, \emph{Topology} 38 (1999), 271--299.
+\href{https://arxiv.org/abs/math/9705219}{arXiv:math/9705219}.
+\bibitem{cdt} L. Caputi, C. Collari and J. P. Smith, Multipath complexes of bidirectional polygonal digraphs,
+\href{https://arxiv.org/abs/2601.05670}{\mbox{arXiv:2601.05670}}.
+\end{thebibliography}
+\end{document}
