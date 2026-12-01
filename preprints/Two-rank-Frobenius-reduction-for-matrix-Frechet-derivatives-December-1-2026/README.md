@@ -16,6 +16,10 @@ Over a field of characteristic (p), take (P=p^a) and (f(z)=F(z^P)), with arbitra
 
 [Preprint](preprint.pdf) · [Lean source archive](lean.zip) · [Build instructions](lean/BUILD.md) · [Prior-work notes](NOVELTY.md)
 
+## Unaligned block sizes
+
+[Lean-verified supplement](unaligned/README.md): arbitrary nilpotent block sizes and all powers, using at most `P` explicit residue blocks with coarse coefficient lookup. The two-rank formula above remains stronger for aligned sizes.
+
 ## Citation
 
 ```bibtex

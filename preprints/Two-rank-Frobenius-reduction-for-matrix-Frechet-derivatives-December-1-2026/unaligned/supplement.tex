@@ -1,0 +1,42 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dd}{\Delta}
+\title{Unaligned Jordan blocks: exact Frobenius rank matrices}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $f(z)=F(z^P)$, where $P$ is a power of the characteristic, we extend the rank reduction for the matrix Fr\'echet derivative to nilpotent Jordan blocks of arbitrary sizes. Every derivative power has rank equal to the sum of at most $P$ smaller block ranks, with entries obtained from binomial coefficients and one coarse polynomial. The method does not require the field to be perfect. It complements the stronger two-rank formula when both sizes are multiples of $P$.
+\end{abstract}
+
+Fix a field $K$ of characteristic $p>0$ and $P=p^a$. For $F\in K[z]$, put $f(z)=F(z^P)$ and write $\dd F(x,y)$ for the polynomial divided difference. Let $D_f(E)=\sum_{k\ge1} f_k\sum_{i=0}^{k-1} J_m^i E J_n^{k-1-i}$ on $m\times n$ matrices, with $J_s$ the nilpotent shift. All ranks are over $K$.
+
+\begin{theorem}
+For $\ell\ge0$, let $(Q,r)$ be the quotient and remainder of $(P-1)\ell$ modulo $P$, and set $B(X,Y)=(X-Y)^Q(\dd F(X,Y))^\ell$. Write $I_g=\{(u,v):0\le u<m,\ 0\le v<n,\ u+v\equiv g\pmod P\}$. For each $g\in\{0,\ldots,P-1\}$, form a matrix with columns in $I_g$ and rows in $I_{g+r\bmod P}$. For the entry at row $(x,y)$ and column $(u,v)$ put $A=x-u$ and $C=y-v$. The entry is zero if either difference is negative or if $(A\bmod P)+(C\bmod P)\ne r$. Otherwise put $k=A\bmod P$ and set the entry equal to
+\[
+  (-1)^{r-k}\binom r k\,
+   [X^{\lfloor A/P\rfloor}Y^{\lfloor C/P\rfloor}]B.
+\]
+Then $\rk D_f^\ell$ equals the sum of the ranks of these matrices. Every residue class has at most $m\lceil n/P\rceil$ elements. No condition is imposed on $m,n$ or $\ell$.
+\end{theorem}
+
+\begin{proof}
+Identify the perturbation block with $K[x,y]/(x^m,y^n)$ so that left multiplication by $J_m$ is multiplication by $x$ and right multiplication by $J_n$ is multiplication by $y$. For example, use $x^u y^v\mapsto E_{u,n-1-v}$ with rows and columns numbered from zero. The derivative is multiplication by $\dd f(x,y)$. In the polynomial ring,
+\[
+  (\dd f(x,y))^\ell=(x-y)^r B(x^P,y^P).
+\]
+Indeed $x^P-y^P=(x-y)^P$, and cancellation by $x-y$ before passing to the quotient gives the equality.
+
+A matrix entry of multiplication on the monomial basis extracts the coefficient at the pair of exponent differences. In the binomial expansion of $(x-y)^r$, the fine exponents $k,r-k$ are both strictly below $P$, so at most one term can contribute to that entry. This gives the stated coefficient expression. Each nonzero entry raises the total residue by $r$. Permuting the row residue classes gives a block diagonal linear map; its image is the direct sum of the block images. Finally, in any fixed row $u$, the allowable $v$ is in one residue class modulo $P$, so there are at most $\lceil n/P\rceil$ of them. 
+\end{proof}
+
+\noindent\textbf{Example.} Over $\mathbf F_2$ with $P=4$, take $f(z)=z^4+z^8$ and $(m,n)=(11,13)$. The original space has dimension $143$; the four degree-residue spaces have sizes $36,36,36,35$. The ranks at powers $0,1,2,3,4$ are $143,110,81,56,32$. At power $1$ the four block ranks are $27,28,28,27$. This illustrates the size reduction, not a benchmark or a claim of speedup.
+
+\medskip
+\noindent\textbf{Scope and verification.} The novelty claim is the explicit coefficient and rank reduction for arbitrary unaligned sizes within this Frobenius family, not the general characteristic-$p$ Fr\'echet--Jordan problem or the principle of grading a monomial basis. Noferini's \href{https://arxiv.org/html/2512.08399v5}{characteristic-zero model} and the work of \href{https://arxiv.org/abs/1401.2748}{Glasby, Praeger and Xia} on modular Jordan partitions are the closest points of comparison. Our aligned theorem remains stronger in the aligned case. The main Lean declaration is \texttt{arbitrary\_matrix\_derivative\_coarse\_entries}, with a separate checked bound \texttt{boxGrade\_card\_le}. Independent finite-field elimination is a cross-check, not the general proof.
+\end{document}
