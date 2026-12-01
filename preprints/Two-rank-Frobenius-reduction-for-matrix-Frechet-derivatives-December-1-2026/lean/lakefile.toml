@@ -1,0 +1,60 @@
+name = "aligned-frobenius-rank"
+version = "0.1.0"
+defaultTargets = ["AlignedMatrixRank"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "PrimeGeneral"
+
+[[lean_lib]]
+name = "DerivativeModel"
+
+[[lean_lib]]
+name = "CoordinateModel"
+
+[[lean_lib]]
+name = "MatrixModel"
+
+[[lean_lib]]
+name = "MatrixDerivative"
+
+[[lean_lib]]
+name = "FrobeniusFactor"
+
+[[lean_lib]]
+name = "RectangularResidues"
+
+[[lean_lib]]
+name = "FrobeniusRank"
+
+[[lean_lib]]
+name = "CyclicRank"
+
+[[lean_lib]]
+name = "TiltedCarry"
+
+[[lean_lib]]
+name = "TriangularCoordinates"
+
+[[lean_lib]]
+name = "TiltedCoefficients"
+
+[[lean_lib]]
+name = "TiltedBasis"
+
+[[lean_lib]]
+name = "TiltedBasisEquiv"
+
+[[lean_lib]]
+name = "AlignedFullRank"
+
+[[lean_lib]]
+name = "RectMatrixBridge"
+
+[[lean_lib]]
+name = "AlignedMatrixRank"
+

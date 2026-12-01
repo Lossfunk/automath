@@ -1,0 +1,80 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\DD}{\Delta}
+\title{A two-rank Frobenius reduction for matrix Fr\'echet derivatives}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $K$ have characteristic $p>0$, let $P$ be a power of $p$, and let $f(z)=F(z^P)$ with $F\in K[z]$ arbitrary. On a rectangular perturbation block between nilpotent Jordan blocks of sizes $PM$ and $PN$, we express the rank of every power of the formal Fr\'echet derivative of $f$ using at most two multiplication ranks in the $MN$-dimensional algebra $K[X,Y]/(X^M,Y^N)$. This replaces the original $P^2MN$-dimensional rank problem by smaller ones and determines the nilpotent Jordan partition in this aligned setting. The proof uses a change of residue basis and counts one possible carry. It does not require $K$ to be perfect. The rank identities, including the rectangular matrix identification, are checked in Lean.
+\end{abstract}
+
+\section{Statement}
+For $g\in K[z]$ write $\DD g(x,y)=(g(x)-g(y))/(x-y)$, interpreted as a polynomial. Write $J_s$ for the nilpotent $s\times s$ shift with ones on the lower subdiagonal. For $f(z)=\sum_k f_kz^k$, its formal Fr\'echet derivative on the $m\times n$ perturbation block between $J_m$ and $J_n$ is the linear map
+\[
+ D_f(E)=\sum_{k\ge1} f_k\sum_{i=0}^{k-1} J_m^i E J_n^{k-1-i}.
+\]
+This is the first-order coefficient of a matrix polynomial on a block-diagonal matrix with a perturbation supported in that block. No analytic differentiability is invoked.
+
+\begin{theorem}
+Let $K$ be a field of prime characteristic $p$, let $P=p^a$ with $a\ge0$, and let $M,N\ge1$. Set $m=PM$, $n=PN$ and $f(z)=F(z^P)$ for arbitrary $F\in K[z]$. Given $\ell\ge0$, write $(P-1)\ell=Pq+r$ with $0\le r<P$, and define
+\[
+ A=K[X,Y]/(X^M,Y^N),\qquad B=(X-Y)^q\bigl(\DD F(X,Y)\bigr)^\ell\in A.
+\]
+If $\mu_C$ denotes multiplication by $C$ on $A$, then
+\[
+ \rk D_f^\ell=P\bigl((P-r)\rk \mu_B+r\rk \mu_{(X-Y)B}\bigr).
+\]
+The same formula gives the rank of multiplication by $(\DD f)^\ell$ on $R=K[x,y]/(x^m,y^n)$.
+\end{theorem}
+
+\section{Proof}
+Identify the basis monomial $x^iy^j$ of $R$ with the matrix unit in row $i$ and column $n-1-j$, using zero-based indices. Multiplication by $x$ increments the row index, and multiplication by $y$ decrements the column index, with zero at the respective boundaries. These are precisely left multiplication by $J_m$ and right multiplication by $J_n$. Thus the identification conjugates multiplication by $\DD f$ to $D_f$, and applies to all powers.
+
+The substitution $X\mapsto x^P$, $Y\mapsto y^P$ embeds $A$ into $R$. Indeed its surviving monomials have distinct exponent pairs. From $x^P-y^P=(x-y)^P$ we get
+\[
+ \DD f(x,y)=(x-y)^{P-1}\DD F(x^P,y^P).
+\]
+If $u=x-y$, then $u^P=x^P-y^P$ and therefore
+\[
+ (\DD f(x,y))^\ell=u^r B(x^P,y^P).
+\]
+These are polynomial identities before passage to the quotient.
+
+The usual $A$-basis of $R$ consists of $x^iy^j$ for $0\le i,j<P$, by division of each exponent by $P$. The elements $u^iy^j$ for the same index pairs form another $A$-basis. To see this, expand $(x-y)^i y^j$: the term of $x$-degree $i$ is $x^i y^j$, and all other terms have smaller $x$-degree. Reducing powers of $y$ modulo $P$ moves the quotient power into the coefficient in $A$ and does not change $x$-degree. The change of basis is block triangular with identity diagonal, hence invertible over $A$.
+
+In that basis multiplication by $u^rB$ sends the $(i,j)$ component to $((i+r)\bmod P,j)$. The component map is multiplication by $B$ if $i+r<P$, and by $(X-Y)B$ otherwise. Distinct input components land in distinct output components, so their ranks add. For each of the $P$ choices of $j$ there are $P-r$ no-carry indices and $r$ carry indices. This gives the asserted weights and completes the proof.
+
+\section{What the reduction gives}
+For $a>0$ the derivative on this block is nilpotent, since its multiplier is divisible by $x-y$ and the ideal $(x,y)$ is nilpotent in $R$. For a nilpotent operator with ranks $s_\ell=\rk D_f^\ell$, the multiplicity of blocks of size $t$ is $s_{t-1}-2s_t+s_{t+1}$: a block of size $b$ contributes $\max(b-\ell,0)$ to $s_\ell$. Thus the formula specifies the entire partition on the aligned blocks. This rank-to-partition observation is elementary; the Lean entry point proves the rank identity itself.
+
+For instance, in characteristic two take $P=2$, $M=N=4$, and $f(z)=z^4+z^6$. The original block has dimension $64$; the two subsidiary ranks are taken in dimension $16$. Direct elimination on the monomial bases gives:
+\[
+\begin{array}{c|rrrrr}
+\ell &0&1&2&3&4\\ \hline
+\rk \mu_B&16&12&4&2&0\\
+\rk \mu_{(X-Y)B}&12&8&0&0&0\\
+\rk D_f^\ell&64&40&16&4&0
+\end{array}
+\]
+The partition has four blocks of size $4$, eight of size $3$, and twelve of size $2$. The table is illustrative, not a runtime benchmark.
+
+\section{Relation to prior work}
+Noferini~\cite{noferini} treats characteristic zero and raises the prime-characteristic extension in his conclusions. We use the same divided-difference perspective but keep the entire coefficient polynomial $F$. Modular tensor products of Jordan blocks~\cite{glasby} and Jordan types in Artinian algebras~\cite{iarrobino} give related settings for characteristic-dependent partitions and ranks. Our claim is the weighted two-rank reduction for the full divided difference on prime-power-aligned rectangles. It is not a classification for general polynomials or general block sizes. We did not find this reduction in the literature checked.
+
+\section*{Verification}
+The included Lean sources check the polynomial factorization, residue basis, carry and rank identities, and the explicit rectangular matrix action. The terminal theorems are\par
+\texttt{PrimeGeneral.aligned\_divided\_power\_rank} and\par
+\texttt{PrimeGeneral.aligned\_matrix\_derivative\_rank}.
+The accompanying build instructions pin Lean and mathlib.
+\begin{thebibliography}{9}
+\bibitem{noferini} V. Noferini, \emph{The Jordan canonical form of the Fr\'echet derivative of a matrix function and the bivariate Jordan problem}, \href{https://arxiv.org/abs/2512.08399}{arXiv:2512.08399}.
+\bibitem{glasby} S. P. Glasby, C. E. Praeger and B. Xia, \emph{Decomposing modular tensor products, and periodicity of Jordan partitions}, J. Algebra 450 (2016), \href{https://arxiv.org/abs/1401.2748}{arXiv:1401.2748}.
+\bibitem{iarrobino} A. Iarrobino, P. Macias Marques and C. McDaniel, \emph{Artinian algebras and Jordan type}, \href{https://arxiv.org/abs/1802.07383}{arXiv:1802.07383}.
+\end{thebibliography}
+\end{document}

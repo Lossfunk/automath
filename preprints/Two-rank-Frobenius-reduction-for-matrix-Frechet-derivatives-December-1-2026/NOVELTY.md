@@ -1,0 +1,8 @@
+# Scope and literature check
+
+The claimed contribution is the *weighted two-rank identity* for arbitrary (F) in the family (f(z)=F(z^P)), simultaneously for every power of the formal Fréchet operator, on aligned rectangles. It is not the first quotient-algebra treatment of Jordan types, a claim of runtime improvement, or a general modular Fréchet–Jordan classification. The change to the basis indexed by ((x-y)^iy^j), the Frobenius identity and rank additivity are standard ingredients; the theorem is their exact application to this rank problem.
+
+- [Vanni Noferini, arXiv:2512.08399v5](https://arxiv.org/html/2512.08399v5), §3, §4 and §5: the same bivariate model, a characteristic-zero classification, and the positive-characteristic extension as future work. We do not claim priority for his bivariate model or the characteristic-zero problem.
+- [Glasby–Praeger–Xia, arXiv:1401.2748](https://arxiv.org/abs/1401.2748) and [arXiv:1403.4685](https://arxiv.org/abs/1403.4685): modular tensor products and prime-power structure of the corresponding Jordan partitions. These do not state the weighted reduction with the arbitrary polynomial multiplier that occurs here.
+- [Iarrobino–Macias Marques–McDaniel, arXiv:1802.07383](https://arxiv.org/abs/1802.07383): ranks of powers and Jordan types for multiplication on Artinian algebras.
+- Searches on December 1, 2026 combined “divided difference”, “Fréchet derivative” and Noferini’s identifier with “prime characteristic”, “Frobenius”, “Jordan type”, “truncated polynomial”, and “rank”. No matching theorem was found in the sources checked. This is a literature-search conclusion, not a guarantee of priority.
