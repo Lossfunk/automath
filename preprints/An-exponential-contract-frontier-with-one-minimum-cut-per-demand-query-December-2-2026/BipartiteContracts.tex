@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An exponential contract frontier\\with one minimum cut per demand query}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A demand oracle can be easy even when the linear-contract frontier is
+exponentially large. For each $k$, we give an explicit weighted coverage
+instance with $2k$ actions, in which each element is covered by at most
+two actions and the pairs form a bipartite graph. At any item prices
+its demand is a single minimum-cut computation. Yet one positive price
+ray has at least $2^k$ intervals with different unique optimal bundles.
+The same construction gives $2^k$ unique minimum $s$--$t$ cuts on an
+undirected network with nonnegative affine capacities and only
+terminal edges varying. Lean checks the family, encoding bounds,
+distinct witness lines, and the cut identities.
+\end{abstract}
+
+\section{A small instance, a large frontier}
+Let $L,R$ be disjoint sets of $k$ actions. A coverage reward has a
+nonnegative private weight $a_v$ at each action $v$ and a nonnegative
+shared weight $w_{ij}$ for each $i\in L,j\in R$. Selecting either endpoint
+covers the shared weight once. Write $f(S)$ for the resulting reward
+and $c(S)=\sum_{v\in S}c_v$ for additive cost. At a linear contract
+$\alpha>0$, the agent maximizes $\alpha f(S)-c(S)$, or equivalently
+$U_t(S)=f(S)-tc(S)$ at $t=1/\alpha$.
+
+\begin{theorem}
+For each $k\geq 0$ there are nonnegative integer parameters
+$a_v,w_{ij},c_v$, of $O(k)$ bits each, such that $U_t$ has at least
+$2^k$ different unique maximizers on $2<t<3$. The maximizers yield
+distinct affine lines, so there are at least $2^k-1$ breakpoints in
+that interval. At arbitrary rational item prices, the demand
+problem for this coverage class reduces to one minimum cut on
+$2k+2$ vertices.
+\end{theorem}
+
+All weights have polynomial total encoding length. To obtain probabilities
+in $[0,1]$ divide rewards and costs by one plus the sum of all coverage
+weights; this leaves the maximizing bundles unchanged. The theorem
+is about the cost of listing all changes. It does not imply hardness
+of finding just the best contract for the principal.
+
+\newpage
+\section{Two gates copy the old frontier}
+Start with the empty instance. For an old instance, let $M=\sum_v c_v$.
+Add one gate to each side of the bipartition. Give each cost
+$C=12M+6$ and private reward $5C/2=30M+15$.
+Keep all old shared weights, increase the private reward of each old
+action $v$ by $4c_v$, and triple its cost. Give $v$ one new shared
+element of weight $2c_v$ with the gate on the opposite side. The gates
+do not share an element with each other.
+
+For any fixed old bundle, adding a gate has utility gain
+$(5/2-t)C$ plus a sum of uncovered shared weights between $0$ and $2M$.
+These two marginal gains are independent of the other gate. Thus,
+\begin{itemize}
+\item If $2\leq t\leq 7/3$, both gates must be on. Their shared weights
+are all covered, leaving the old utility $U_{3t-4}$ plus a constant.
+\item If $8/3\leq t\leq 3$, both gates must be off: each gain is at most
+$-C/6+2M=-1$. Their shared weights then act as private bonuses, leaving
+$U_{3t-6}$.
+\end{itemize}
+Both new windows map onto $[2,3]$ for the old instance. Starting at
+$t=5/2$ for the empty instance, send each old witness $u$ to
+$(u+4)/3$ and $(u+6)/3$. Every old strict winner appears twice,
+distinguished by the two gate bits. In particular, all $2^k$ choices
+that turn on both members or neither member of each successive gate
+pair occur, at distinct rational parameters in the open interval.
+A strict maximum of finitely many affine lines remains strict nearby;
+two different strict winners cannot have identical affine utility.
+This proves the breakpoint bound.
+
+The total cost $M$ obeys $M'=27M+12$ and the total coverage weight $T$
+obeys $T'=T+66M+30$. From $M=T=0$ they give
+$2M+1\leq 27^k$ and $T\leq 3\cdot27^k$, so every nonnegative
+integer weight and cost uses $O(k)$ bits.
+
+\section{One minimum cut, at any prices}
+Encode a bundle by vertex bits $x_i,y_j$. On the cut, the left action
+vertex is on the source side iff $\ell_i=1-x_i$; the right vertex is
+on the source side iff $r_j=y_j$. Give arc $i\to j$ capacity $w_{ij}$:
+it crosses exactly when the shared element is \emph{uncovered}.
+Use terminal arcs to represent the private costs minus rewards.
+At prices $p_i,q_j$ their contributions, up to constants, have
+coefficients $a_i-p_i$ on $\ell_i$ and $q_j-a_j$ on $r_j$. To represent
+$h z$ use a capacity $\max(h,0)$ from the vertex to the sink and
+$\max(-h,0)$ from the source to the vertex, paying the same constant
+shift for every cut. The total cut weight differs from price loss
+$\sum_{v\in S}p_v-f(S)$ by a bundle-independent constant. This also
+shows that explicitly showing all phases is the bottleneck of an
+enumeration procedure, not that either fixed-price optimization or
+principal-optimal contracting is NP-hard.
+
+\newpage
+\section{Undirected terminal cuts}
+Along the price ray use terminal capacities $a_i$ to the sink and
+$tc_i$ from the source for each left vertex. For a right vertex use
+$tc_j$ to the sink and $a_j$ from the source. Then the directed
+cut capacity is $T-U_t(S)$. All nonterminal capacities are constant.
+
+For bits $\ell,r$, the identity
+\[
+ \frac w2\bigl(|\ell-r|+\ell+1-r\bigr)
+ = w\,\mathbf 1\{\ell=1,\ r=0\}+\frac w2
+\]
+replaces the directed cross arc by an undirected cross edge and
+two terminal edges, all of weight $w/2$. Terminal arcs already have
+the same contribution as undirected terminal edges on valid
+$s$--$t$ cuts. The conversion preserves all comparisons and adds
+only a common constant. Thus a single nonnegative undirected
+network has at least $2^k$ distinct unique minimum $s$--$t$ cuts
+as only terminal-incident weights vary. This assertion is about
+prescribed terminals, not the global minimum cut without terminals.
+
+\section{Relation to prior work and verification}
+D\"utting, Ezra, Feldman, and Kesselheim\cite{defk} prove an exponential
+frontier for general coverage by introducing a gate that can be
+added to the covering set of every old element. That construction
+does not keep incidence frequency two. The same paper distinguishes
+efficient evaluation of demand from efficient enumeration and
+discusses settings outside coverage where they separate. Baldwin
+et al.\cite{asc} bound the number of critical points for a different
+valuation class; we do not resolve their demand-type maximality
+conjecture or the exact complexity of optimizing the principal's
+contract. Carstensen\cite{car} gives classical parametric network
+lower bounds. Source--sink monotone min-cut\cite{ggt} has a small
+frontier, and the two-parameter lower bounds of Allman
+et al.\cite{alm} address a different parameter setting.
+Our cut transfers use a single parameter and do not impose
+source--sink monotonicity. We found no earlier match for the
+frequency-two bipartite coverage construction in the sources checked.
+
+The terminal Lean results are \texttt{compact\_exponential\_family},
+\texttt{exponential\_strict\_replies}, and \texttt{cut\_min\_iff}.
+They check the utilities, integer encoding, count of distinct
+lines, strict witnesses, and exact crossing-capacity objectives.
+Polynomial-time minimum cut and the elementary affine-envelope
+interpretation are used as standard facts. A separate Python check
+exhausts all competing bundles through $k=5$.
+
+\begin{thebibliography}{9}\small
+\bibitem{defk} P. D\"utting, T. Ezra, M. Feldman, and T. Kesselheim.
+Combinatorial Contracts. SIAM J. Comput.; Theorem 5.1 and Claim A.1.
+\href{https://doi.org/10.1137/23M1611828}{doi:10.1137/23M1611828}.
+\bibitem{asc} E. Baldwin, P. D\"utting, M. Feldman, and M. Schlesinger.
+Combinatorial Contracts Through Demand Types.
+\href{https://arxiv.org/abs/2604.15125}{arXiv:2604.15125}.
+\bibitem{car} P. Carstensen. Complexity of some parametric integer and
+network programming problems. Math. Programming 26 (1983), 64--75.
+\href{https://doi.org/10.1007/BF02591893}{doi:10.1007/BF02591893}.
+\bibitem{ggt} G. Gallo, M. D. Grigoriadis, and R. E. Tarjan.
+A Fast Parametric Maximum Flow Algorithm and Applications.
+\href{https://doi.org/10.1137/0218003}{SIAM J. Comput. 18 (1989), 30--55}.
+\bibitem{alm} M. Allman, V. H. L. Lo, and S. T. McCormick.
+Complexity of Source-Sink Monotone 2-Parameter Min Cut.
+\href{https://arxiv.org/abs/2107.09743}{arXiv:2107.09743}.
+\end{thebibliography}
+\end{document}
