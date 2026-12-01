@@ -1,0 +1,6 @@
+import PolicyProgram
+#print axioms UniformPolicy.two_protocol_hard_cap
+#print axioms UniformPolicy.actual_band_law
+#print axioms UniformPolicy.twoBracketQuery_capped
+#print axioms UniformPolicy.panel_variation
+#print axioms UniformPolicy.finite_outcomes_whole_interval

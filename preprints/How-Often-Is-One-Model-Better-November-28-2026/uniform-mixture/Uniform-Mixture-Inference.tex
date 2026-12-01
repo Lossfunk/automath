@@ -1,0 +1,86 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\title{One experiment, every mixture:\\Uniform paired-outcome inference under a hard budget}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite panel of tasks, suppose each repeat produces paired differences under two protocols. We estimate the fraction of tasks where the mean difference under a mixture of the protocols exceeds a threshold, simultaneously for every mixture weight. Arbitrary dependence between the two outcomes in a repeat is allowed. The procedure stops under a deterministic query cap with the same order in error, confidence, transition width and joint discordance as the fixed-protocol bound. No extra samples are needed to choose a mixture after seeing the confidence band. The constants are theoretical; we do not claim a speedup on measured workloads. This is a supplement to \emph{How Often Is One Model Better?}
+\end{abstract}
+
+\section{The guarantee}
+Let $T$ be a nonempty finite panel with the uniform distribution. Sampling task $i$ returns $D=(D_0,D_1)\in\{-1,0,1\}^2$ from its fixed law, independently of earlier observations conditional on the queried task. A joint draw counts as one vector query; if implemented as two paired protocol observations, count two observations per draw. The joint law can encode common shocks or paired reruns. Put $\mu_i(t)=\E[(1-t)D_0+tD_1\mid i]$ and $v_i=\Prb(D_0\ne0\text{ or }D_1\ne0\mid i)$. Assume $q\ge |T|^{-1}\sum_i v_i$. Fix a threshold $\tau$ and a positive transition width $\Delta$. The target and the local ambiguity are
+\[
+ \theta(t)=\frac{\#\{i:\mu_i(t)>\tau\}}{|T|},
+ \qquad
+ W(t)=\frac{\#\{i:|\mu_i(t)-\tau|\le\Delta\}}{|T|}.
+\]
+Here $t$ is a single global mixture weight, not a separate adaptive setting for every task. The goal is to estimate a curve, not the mean outcome of one policy.
+\begin{theorem}
+Let $\varepsilon>0$ and integers $m,N,B,k\ge1$, $J\ge0$ satisfy
+\begin{align*}
+ m\Delta&\ge1, & N\varepsilon^2&\ge15{,}863{,}955{,}456,\\
+ B&\ge8N(3m+2m^2q), & 4\,2^{-J}&\le\varepsilon/8.
+\end{align*}
+There is a procedure using at most $2kB$ joint queries on every run. With probability at least $1-2(7/8)^k$ it returns intervals $I(t)$ such that, simultaneously for every real $0\le t\le1$,
+\[
+          \theta(t)\in I(t),\qquad |I(t)|\le W(t)+\varepsilon .
+\]
+The procedure uses the same queried data for all $t$. In particular, for $0<\Delta,\varepsilon,\delta\le1/2$ one can choose parameters with cap
+$O((q+\Delta)/(\varepsilon^2\Delta^2)\log(1/\delta))$.
+\end{theorem}
+The band remains valid at a data-selected $t$. Taking the supremum of lower and upper endpoints also brackets the best achievable fraction. The ambiguity term is genuine near ties. For example, take two equally common environments with endpoint gaps $(.005,-.015)$ and $(-.015,.005)$. Either pure protocol wins in half the environments; the equal mix wins in neither. Looking only at two endpoint estimates cannot determine the interior.
+\section{Construction}
+Use the quadratic ramp $r(x)=2(x_+)^2-4((x-1/2)_+)^2+2((x-1)_+)^2$. It is increasing from $0$ to $1$ on $[0,1]$ and constant outside. For either origin $a=\tau$ or $a=\tau-\Delta$ write $R(x)=r((x-a)/\Delta)$.
+A single random curve is constructed as follows.
+\begin{enumerate}
+\item Draw a uniform task $i$ and a level $j\in\{0,\ldots,J\}$ with mass $p_j=(2/3)3^{-j}$. The remaining mass returns the zero curve without a query.
+\item Query $m$ pilot observations. If $K$ of them have nonzero signed outcome in either coordinate, set $b_0=m(K+1)$.
+\item At level zero use a new sample of $b_0$ vectors and return $R(X(t))/p_0$, where $X(t)$ is the mixture of its two coordinate means.
+At level $u+1$, take two fresh samples of $b=b_0 2^u$ vectors each. Return
+\[
+ \frac{R((X(t)+Y(t))/2)-(R(X(t))+R(Y(t)))/2}{p_{u+1}}.
+\]
+\end{enumerate}
+Use the mean of $N$ independent curves per block; if another query would exceed $B$, stop and use the zero curve for that block. Take pointwise medians of $k$ independent blocks for each origin, producing $\widehat L,\widehat U$. Use $[\widehat L-\varepsilon/4,\widehat U+\varepsilon/4]$ wherever its endpoints are ordered, and $[0,1]$ otherwise. Curves can be stored by their coefficients and breakpoints; there is no policy grid to query.
+
+\section{Why the bound is uniform}
+\paragraph{Bias and cost.}
+For fixed $t$, the antithetic expectations telescope after conditioning on the pilot, leaving the expected ramp of a sample of size $b_0 2^J$. The variance of a single mixed observation is at most $v_i$. The ramp has a second-order remainder bounded by $4$ times the squared increment in its argument. For $K\sim\mathrm{Bin}(m,v_i)$ the inverse pilot moments give
+\[
+ \E\left[\frac{v_i}{b_0\Delta^2}\right]\le1,
+ \qquad
+ \E\left[\left(\frac{v_i}{b_0\Delta^2}\right)^2\right]\le2 .
+\]
+These follow by comparing $(K+1)^{-2}$ with $2/((K+1)(K+2))$ and shifting the binomial coefficients. The bias is at most $4\,2^{-J}$ for every $t$. The cost of a level-$j$ curve averages $m+2^j(m+m^2v_i)$; the level weights give expected cost at most $3m+2m^2q$.
+\paragraph{The antithetic curve.}
+Its unscaled absolute height is at most
+$H=\max_{a=0,1}|(X_a-Y_a)/\Delta|^2$ by the ramp's second-order remainder. It is a sum of nine squared hinges of affine functions of $t$. Between consecutive knots it is quadratic; therefore it has at most twenty monotone pieces. Its anchored total variation, including its starting absolute height, is at most $41H$ on every increasing grid. The base ramp has anchored variation at most $2$. For either endpoint, the fourth moment of the normalized difference of the two half-means is bounded before averaging over the pilot by
+\[
+ \frac{12b^2v_i^2+8bv_i}{b^4\Delta^4}.
+\]
+Indeed an individual difference is centered, has second moment at most $2v_i$ and fourth moment at most $8v_i$. The last bound and the pilot inverse moments imply an upper bound $32\,4^{-u}$ for each endpoint after pilot averaging. Summing the two bounds and accounting for the level weights gives a second moment of anchored variation at most
+$6+41^2\cdot1152=1{,}936{,}518$.
+\paragraph{Concentration and truncation.}
+For independent finite-support random curves $F_i$ on a finite ordered grid, the expected squared supremum of their centered sum is at most $16\sum_i\E[V(F_i)^2]$, where $V$ is anchored variation. For completeness: condition on each curve, represent it as the mean of a single signed jump chosen proportionally to the absolute increments, and use Jensen. Independent random signs then give a maximal partial-sum bound with constant $4$ after ordering jump locations (ties do not hurt). Ghost symmetrization gives the factor $16$. This is a finite form of a bounded-variation type-2 inequality due to Zaman \cite{zaman}. Markov's inequality gives probability at most $1/8$ that the ordinary block mean misses its expectation by more than $\varepsilon/8$ somewhere on the grid. Markov on total cost contributes at most another $1/8$ for an abort. The grid bound applies to the entire interval: there are only finitely many possible uncapped transcripts, so take one witness value of $t$ for each transcript that fails anywhere, sort the union, and apply the finite-grid bound. This introduces no factor in sample complexity and does not presume a margin at every $t$.
+
+With the bias bound, each block fails the uniform $\varepsilon/4$ tolerance with probability at most $1/4$. For $k$ independent blocks, the probability that at least half fail is at most $2^{-k}(1+3/4)^k=(7/8)^k$, using the fourth power per bad block in Markov's inequality. Outside the two failure events both medians sandwich the indicator via the lower and upper ramps. The two population ramps differ only within the threshold band, so the padding gives the displayed width. The query cap holds before any probabilistic argument.
+\section{Scope and prior work}
+Uniform function-valued multilevel Monte Carlo, nested risk estimation and generic bounded-variation concentration are existing techniques \cite{zaman,kn,gh,knsv,sc}. Our scope is their specific combination with the joint sparse pilot, a deterministic cap, and simultaneous inference on the signed two-protocol prevalence curve, including its pointwise ambiguity. We did not find a result with that exact guarantee in the sources checked. Taking the two outcomes identical embeds the fixed-protocol problem; no general improvement in order over its separated lower bound is claimed or needed. The motivating transfer is from paired evaluations to sensitivity analysis of a stochastic decision under an uncertain mixture of fallback procedures. Neither empirical transfer nor the constants' use in a production workload is established.
+\begin{thebibliography}{9}
+\bibitem{zaman} A. Zaman, A type 2 inequality for functions of bounded variation, \emph{Journal of Multivariate Analysis} (1988), \href{https://doi.org/10.1016/0047-259X(88)90101-7}{DOI}.
+\bibitem{kn} S. Krumscheid and F. Nobile, Multilevel Monte Carlo approximation of functions, \emph{SIAM/ASA Journal on Uncertainty Quantification} (2018), \href{https://doi.org/10.1137/17M1135566}{DOI}.
+\bibitem{gh} M. B. Giles and A.-L. Haji-Ali, Multilevel nested simulation for efficient risk estimation, \emph{SIAM/ASA Journal on Uncertainty Quantification} (2019), \href{https://doi.org/10.1137/18M1173186}{DOI}.
+\bibitem{knsv} K. Kirchner, F. Nobile, C. Schwab and T. Vanzan, Optimized multilevel Monte Carlo methods in Banach spaces (2026), \href{https://arxiv.org/abs/2605.24620}{arXiv:2605.24620}.
+\bibitem{sc} D. Sinha and S. P. Chakrabarty, Multilevel Monte Carlo in sample average approximation: convergence, complexity and application (2024), \href{https://arxiv.org/abs/2407.18504}{arXiv:2407.18504}.
+\end{thebibliography}
+\end{document}
