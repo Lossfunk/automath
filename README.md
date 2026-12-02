@@ -2,7 +2,7 @@
 
 A collection of math and math-adjacent results from Lossfunk. The front page features a few results that settle a meaningful limit, explain a surprising pattern, or change how to approach a problem.
 
-**Archive snapshot (December 2, 2026): 43 standalone preprint folders and 13 companion folders.** Each counted folder contains a PDF and Lean source. A package count is not a count of independent or first-priority discoveries; some packages extend or formalize closely related work.
+**Archive snapshot (December 2, 2026): 43 standalone preprint folders and 14 companion folders.** Each counted folder contains a PDF and Lean source. A package count is not a count of independent or first-priority discoveries; some packages extend or formalize closely related work.
 
 [Browse the complete archive](preprints/)
 

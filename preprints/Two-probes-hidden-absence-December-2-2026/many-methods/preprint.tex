@@ -1,0 +1,45 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Many methods, two probes: sharp ambiguity over an expanding menu}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An item has a vector of $K$ detection rates. If it is not absent, at least one rate is at least $e>0$. With only two calls per item, even the exact observation laws under every adaptive policy can fail to distinguish markedly different absent fractions. We prove that the worst-case difference is exactly $((K-e)/(K+e))^2$ for odd $K$, and for even $K$ when $e\le K/(K+1)$. The same expression is an upper bound in the other regime, where we do not claim sharpness. A scalar quadratic supplies the upper bound; an explicit mixture of two middle-level profiles matches the additional repeated-method observations and attains the bound in the stated regimes. Both directions are checked in Lean.
+\end{abstract}
+
+\paragraph{Model and statement.}
+A finite mixture selects $r\in[0,1]^K$. Calls are independent conditional on $r$ and are Bernoulli with the chosen coordinates as their success probabilities. We allow the same method twice. Each item has $r=0$ or $\max_i r_i\ge e$, where $0<e\le1$ and $K\ge1$. An analyst may stop, call once, or use the first outcome to select the next method. Write $W_K(e)$ for the largest possible difference in the probability of $r=0$ over pairs of populations that agree in the laws of all these policies. The results here are:
+\[
+\begin{array}{ll}
+\text{all }K: & W_K(e)\le ((K-e)/(K+e))^2,\\
+\text{$K$ odd, or $K$ even and $e\le K/(K+1)$:} &
+W_K(e)=((K-e)/(K+e))^2.
+\end{array}
+\]
+The formulas concern ideal population laws, not confidence intervals or a finite-data estimator. When $e$ is fixed below one, the exact worst-case ambiguity tends to one as $K$ grows. At $e=1$ it tends to one along odd $K$.
+
+\paragraph{What two calls measure.}
+The single and pair probabilities determine $\mathbb E r_i$ and $\mathbb E r_i r_j$, including $i=j$. Conversely, the possible terminal probabilities are constants, single factors $r_i$ or $1-r_i$, or products of two such factors. Thus agreement of these moments implies equality of all terminal laws, including those under adaptive stopping or selection. A mixture over independently randomized policies preserves this equality.
+
+\paragraph{Upper bound.}
+Put $s=\sum_i r_i$ and $B=(K-e)^2/4$. The observable polynomial
+\[
+ g(s)=\frac{(s-e)(s-K)+B/2}{eK+B}
+\]
+approximates the absence indicator uniformly to $B/(2(eK+B))$. At absence the error is exactly that number; elsewhere $e\le s\le K$, so $(s-e)(s-K)\in[-B,0]$. Populations with the same two-call law agree on $\mathbb E g(s)$, and the difference in absence shares is at most twice the approximation error. Simplifying gives the stated bound.
+
+\paragraph{Matching populations.}
+Let $m=(K+e)/2$, $t=(1+e)/2$ and $w=4eK/(K+e)^2$. The positive-absence population uses the zero profile with weight $1-w$ and profiles of total rate $m$ with weight $w$. The zero-absence population uses the single spike $(e,0,\ldots,0)$ with weight $K/(K+e)$ and the all-ones profile with weight $e/(K+e)$. Randomly permute labels in both populations. For a vector $r$, put $q=\sum_i r_i^2$. Symmetry implies the moments agree precisely when $\mathbb E s$, $\mathbb E s^2$, and $\mathbb E q$ agree: first, diagonal second, and off-diagonal second moments are separately constant. The first two agreements follow from the weights. The third requires mean $q=mt$ among the profiles of total $m$.
+
+Use the low profile $(t,1/2,\ldots,1/2)$. For odd $K=2h+1$, the high profile has $h$ ones, one $t$, and $h$ zeros. Its squared sum exceeds $mt$ by $(K-1)(1-e)/4$, while that of the low profile falls short by $(K-1)e/4$. Giving the high profile conditional weight $e$ yields the exact required mean. For even $K=2h$, use $h$ ones, one $e/2$, and $h-1$ zeros as the high profile. Its excess is $(K-(K+1)e)/4$. Through $e=K/(K+1)$, use high-profile conditional weight $(K-1)e/(K-2e)$, which lies in $[0,1]$, to match the desired mean. All nonzero profiles respect the floor. Thus the two populations have identical available laws and differ in absence share by $1-w$.
+
+\paragraph{Example and scope.}
+For three methods and $e=1$, one population is 25\% absent and otherwise has exactly two certain methods. The other has one certain method on 75\% of items and all three on the rest. With labels uniformly permuted, the two-call data agree under every policy. This instance is the classical binary parity witness; the bound throughout the stated continuous-rate regimes is the result here. The scope is benchmark policy portfolios or occupancy studies when the heterogeneous conditional-independence and detection-floor assumptions are justified. It does not say that giving an analyst a better method makes any fixed population harder to study: the model class and worst-case role of the method portfolio also change.
+
+\paragraph{Verification and related work.}
+Lean checks the transcript-to-moment reduction, the universal upper certificate, permutation symmetrization, explicit probability laws, and matching lower bounds in the stated regimes. The proof reuses the scalar approximation and moment matching themes familiar from nonparametric mixture problems. Compare \href{https://doi.org/10.1111/j.1365-2664.2008.01509.x}{Nichols et al., multi-method occupancy estimation}, \href{https://doi.org/10.1214/12-EJS758}{Heterogeneous capture--recapture identifiability}, and \href{https://arxiv.org/abs/1504.01227}{Wu and Yang, polynomial approximation for unseen populations}. Unlike assuming all $K$ detection histories are observed, here every site has at most two calls, although all choices of pair law are known across the population. The finer even, high-floor case is not asserted in this supplement.
+\end{document}

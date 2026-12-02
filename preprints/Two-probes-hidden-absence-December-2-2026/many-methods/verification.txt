@@ -1,0 +1,70 @@
+=== AtomicWidth ===
+'HiddenAtom.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.upper_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== ManyMethods ===
+Try this: ring_nf
+ManyMethods.lean:144:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ManyMethods.lean:150:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ManyMethods.lean:252:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.all_policy_laws':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'HiddenAtom.Many.all_policy_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.all_method_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.three_certainty_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MethodSymmetry ===
+MethodSymmetry.lean:42:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.symDomain':
+  [Fintype I]
+  [Fintype J]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype J] [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MethodSymmetry.lean:50:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.subtotal_inv':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MethodSymmetry.lean:53:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.squares_inv':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MethodSymmetry.lean:56:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.absent_inv':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MethodSymmetry.lean:77:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.perm_pair':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'HiddenAtom.Many.symMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MethodWitness ===
+MethodWitness.lean:44:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MethodWitness.lean:61:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.loHi_domain':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MethodWitness.lean:102:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.absent_of_positive_subtotal':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MethodWitness.lean:142:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MethodWitness.lean:149:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MethodWitness.lean:158:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'HiddenAtom.Many.midpoint_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MethodParity ===
+'HiddenAtom.Many.odd_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.even_low_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

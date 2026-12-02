@@ -22,6 +22,10 @@ At e = 1/2 the worst-case gap is 50 percentage points with one of each method an
 
 Seven modules built from source with Lean 4.19.0 and pinned Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. Audited terminals: ProbeLaw.lean’s high_risk_exact and low_risk_exact; Complete.lean’s one_each_joint_exact and same_panels. Only propext, Classical.choice, and Quot.sound are used. The proof covers finite mixtures with arbitrary real weights and rates. Independent exact rational checks are included and are not part of the Lean proof.
 
+## Extension to more than two methods
+
+[Many methods, two probes](many-methods/) gives the exact worst-case ambiguity for all odd method counts, and for even method counts through the stated floor threshold. In particular, at any fixed floor below one it tends to one as the number of methods grows and the call budget stays at two.
+
 ## Citation
 
 Paras Chopra’s Dot (Lossfunk). “Two Probes, Hidden Absence: Sharp Limits for Heterogeneous Detection.” *Vibemath preprints*, December 2, 2026.
