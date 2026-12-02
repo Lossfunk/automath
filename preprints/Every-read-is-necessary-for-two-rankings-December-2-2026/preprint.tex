@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Every Read Is Necessary: Exact Prefix Querying for Two Rankings}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+To find all joint winners of two hidden rankings, query the next item in either
+list. For a strictly rank-monotone objective with equal costs at opposite
+first--last corners, we exhibit a deterministic algorithm that reads no deeper
+in either list than any certificate selected with full advance knowledge.
+The theorem applies to two-voter Borda and to nonseparable rank fusion.
+Doubling the weight of just one list can break this property: with three
+items and a $2{:}1$ rank sum the optimal deterministic competitive ratio is
+exactly $4/3$. The algorithm, certificate lower bound and sharp example are
+verified in Lean.
+\end{abstract}
+
+\section{A two-source query model}
+Fix $m\ge2$ labeled items and two hidden permutations of them. Write $r_i(a)$ for
+the zero-based position of item $a$ in list $i$. A read reveals the next identity
+in a chosen list. After $m-1$ reads of one list its last item is known for free.
+No point lookups are allowed. For a public table $F:\{0,\ldots,m-1\}^2\to\mathbb N$,
+return the full set minimizing $F(r_1(a),r_2(a))$, including all ties.
+A depth pair $(d,e)$ is a \emph{certificate} for a profile if every pair of
+permutations consistent with those prefixes has the same full winner set.
+
+The question is motivated by the best-certificate comparison in next-best
+voting queries \cite{shahyu} and the no-random-access problem for ranked
+databases \cite{fagin}. General databases may have unknown item-specific grades.
+Here the grades are determined by the publicly known position table, and the
+common identity set is known. These stronger assumptions enable an exact
+rather than constant-factor comparison.
+
+\begin{theorem}[Componentwise optimality]
+Suppose $F$ strictly increases in each coordinate and
+\[
+    F(m-1,0)=F(0,m-1).
+\]
+There is a deterministic online algorithm that returns exactly all winners.
+If it stops at $(d_*,e_*)$, then $(d_*,e_*)$ is a certificate and
+$d_*\le d$, $e_*\le e$ for every certificate $(d,e)$ on that input.
+In particular it minimizes every componentwise nondecreasing charge on the
+two prefix lengths, even if reads from the two sources cost different amounts.
+\end{theorem}
+
+The assumption includes $F(i,j)=i+j$ (two-voter Borda) and, for instance,
+$F(i,j)=i+j+\min(i,j)$, in which the effect of a position depends on the other
+list. It does not require a symmetric table: it only equates two corner costs.
+
+\section{Why each query is unavoidable}
+At depth $(d,e)$, assign every unplaced item the first unused position in that list
+as its optimistic rank. Use actual ranks for placed items, including the inferred
+last entry. Apply $F$ to get an optimistic cost for every item. If the items
+minimizing this estimate are all completely placed, return precisely them.
+Otherwise pick an incompletely placed minimizer. If it is unplaced in only one
+list, read that list. If it is unplaced in both, read the list with the shorter
+prefix, breaking depth ties in favor of the left list. The choice among multiple
+incomplete minima may be made in any fixed label order.
+
+\begin{lemma}
+Each winner is completely placed in every certificate.
+\end{lemma}
+\begin{proof}
+Let an unplaced winner $w$ be swapped to the last rank in its incomplete list;
+this keeps the certificate's transcript. Its new cost is at least the common
+corner cost $F(m-1,0)=F(0,m-1)$. There is a rival with cost at most that corner:
+take the first item in the other list if it is not $w$, and otherwise take the
+first item in the swapped list. Since the winner set must be unchanged, this
+rival and $w$ would be tied winners both before and after the swap. If $w$ moved,
+its cost increased strictly, while the rival's cost could only decrease or stay
+fixed. If $w$ was already last, swap it instead with an earlier unplaced item;
+now $w$ strictly improves and the rival cannot improve. Either case contradicts
+the required tie. The same argument applies to either list.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+Let $M$ be the true minimum cost. Every optimistic cost is at most its own
+true cost, so the smallest optimistic cost is at most $M$. First suppose an item
+$c$ has actual left rank at least $d<m-1$ and $F(d,r_2(c))\le M$. A certificate
+that reads no further than $d$ in the left list has not placed $c$ there. By the
+lemma, $c$ is not a true winner and all true winners are placed. Swap $c$ to
+position $d$ in the left list, keeping this certificate unchanged. The original
+winner retains cost $M$, but $c$ now ties or beats it, changing the result.
+Thus \emph{every} certificate must read beyond $d$ in the left list. The
+right-side statement is identical.
+
+This forces the prescribed read when just one rank of the optimistic minimizer
+is unknown. When both are unknown and $d\le e$, there is some item $c$ among
+the first $d+1$ items of the right list outside the first $d$ of the left.
+Then $F(d,r_2(c))\le F(d,e)\le M$, so the same argument forces the left read.
+Swap the lists if $e<d$. Thus every step remains componentwise within every
+certificate for the full input.
+
+Each step grows a valid prefix, so there are at most $2m-2$ reads. At stopping,
+the best optimistic cost is attained by completely placed items. They attain
+their true costs in every completion, and every other item has a strictly
+worse bound. This proves correctness and certifies the terminal depths.
+\end{proof}
+
+\paragraph{Example.}
+Let the six items be $A,B,C,D,E,F$, the left order be $A,B,C,D,E,F$, and the
+right order $B,E,F,D,C,A$. Use $F(i,j)=u_i+v_j+ij$, where
+$u=(0,1,2,3,4,30)$ and $v=(0,10,15,19,21,30)$. After reading $A,B$ on the
+left and just $B$ on the right, $B$ is fully placed with cost $1$, while $A$ has
+optimistic cost $10$ and the other items have bound at least $14$. Both the two
+left reads and the one right read are necessary; reading another right item
+would add work without improving the certificate.
+
+\section{What breaks without the corner equality}
+\begin{theorem}[Sharp deterministic separation]
+For $m=3$ and $F(i,j)=2i+j$, the optimal worst-case ratio of read count to
+minimum certificate size is exactly $4/3$.
+\end{theorem}
+\begin{proof}
+If a strategy starts by reading twice in the same list, an equal-top instance
+has a certificate of size two (one read from each list), but the strategy
+necessarily makes a third read. Otherwise, take observed top items $A$ on the
+left and $B$ on the right. Two compatible completions are
+\[
+  P=(ABC,BAC),\qquad Q=(ACB,BCA).
+\]
+Both have a three-read certificate: $(1,2)$ for $P$ and $(2,1)$ for $Q$. A left
+third read cannot certify $P$, and a right third read cannot certify $Q$:
+in each case an alternative completion allows a tie. Either choice therefore
+requires all four reads on some input having a three-read certificate.
+For the upper bound, read one item from each list. If the top items match,
+stop at two; no single read certifies a result. If the top items differ, no
+depth pair with only two reads certifies the result, and at most four reads
+suffice. These checks concern only the six possible permutations per side;
+the included Lean proof checks them by kernel computation.
+\end{proof}
+
+\section{Scope and verification}
+The results concern the number of reads needed to certify a decision. They
+do not establish wall-clock savings or settle the general many-list Borda
+question. Known candidate identities and public position costs matter. The
+verified solver uses only prefixes, and its terminal depths minimize even
+unequal monetary read charges; the weight in Theorem 2 instead changes the
+\emph{scoring objective}. A clean six-module Lean 4.19.0 build checks the
+algorithm and both lower and upper certificates. A separate exhaustive Python
+audit checks 45,048 small profile/score pairs against all completions, and
+recovers the weighted minimax result independently.
+
+\begin{thebibliography}{9}
+\bibitem{shahyu} N. Shah and Z. Yu, \emph{The Art of Calling the Winner by Asking
+Just Enough Questions}, UAI 2026.
+\href{https://arxiv.org/abs/2608.29087}{arXiv:2608.29087}.
+\bibitem{fagin} R. Fagin, A. Lotem and M. Naor, \emph{Optimal Aggregation Algorithms
+for Middleware}, JCSS 66(4), 614--656, 2003.
+\href{https://arxiv.org/abs/cs/0204046}{arXiv:cs/0204046}.
+\end{thebibliography}
+\end{document}

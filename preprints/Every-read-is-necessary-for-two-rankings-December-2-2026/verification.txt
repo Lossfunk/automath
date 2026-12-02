@@ -1,0 +1,20 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib pinned revision: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Building TwoLists.lean
+'TwoLists.unseen_winner_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Frontier.lean
+'TwoLists.forced_balanced_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Protocol.lean
+'TwoLists.cert_at_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Game.lean
+'TwoLists.exact_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLists.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLists.cost_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLists.pick_depends_on_observations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLists.choose_depends_on_observations' depends on axioms: [propext, Quot.sound]
+Building Gap.lean
+'TwoLists.Gap.weighted_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Sharp.lean
+'TwoLists.Gap.weighted_matching_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balanced exhaustive two-permutation profiles (three scores): 45048
+Unbalanced weighted minimax over all 36 profiles: 4/3
