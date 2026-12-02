@@ -1,0 +1,64 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+lm.map}
+\title{Degree fifty-five with eight matrix multiplications}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the Zariski closure of complex matrix-polynomial evaluation programs with eight nonscalar products contains the entire degree-at-most-$55$ coefficient plane. In the real model, a nonempty open set of degree-at-most-$55$ polynomials admits exact eight-product programs. The same method proves the complex closure lower bounds $20$ with five products and $32$ with six, and exact real open sets at those degrees. With Zariski closure, degree $32$ is covered over the reals as well, refuting the proposed real maximum of $30$. The proof checks the rank of explicit Jacobian minors on scalar dual numbers over $\mathbb{F}_{101}$ and transfers it to full coefficient spaces. The circuits, rank certificates, and analytic and algebraic implications are checked in Lean.
+\end{abstract}
+
+\paragraph{Setting.}
+Start from $1,x$. Any linear combination of available polynomials is free, and each product of two such combinations costs one gate. Let $\mathcal P_m$ be the set of outputs after $m$ product gates, viewed by its coefficients in the full space $K^{2^m+1}$. Lower budgets are included by padding with zero products. The polynomial interpretation also covers matrix evaluation: substitution of a square matrix for $x$ and the identity for $1$ preserves the computation. This is an exact algebraic result, not an ordering of numerical algorithms or a rounding-error guarantee.
+
+Jarlebring and Lorentzon \cite{jl} study the largest $d_m$ for which the complex degree-at-most-$d_m$ plane is contained in $\overline{\mathcal P_m}^{\,\mathrm{Zar}}$. Their Conjectures 11 and 12 propose $d_5=20$ and complex $d_6=32$, and Conjecture 12 proposes a real maximum of $30$. Section 2.2 defines closure in the Zariski sense. For this closure we obtain the lower bound $32$ also over the reals, so the real equality $30$ fails. This does not refute an analogous assertion about Euclidean closure. Sastre et al. give a different five-product construction at degree $20$ \cite{sastre}. We include the five-product bound as a benchmark for the certificate method. For seven products, Stepaniants has verified coverage through $44$, and Webb subsequently reports the exact value $47$ \cite{clopen,webb}. Our main new lower bound is $d_8\ge55$; no maximality is asserted.
+
+\paragraph{The programs.}
+Index the initially available polynomials by $g_0=1$ and $g_1=x$. For each pair $(a,b)$ in the following table, append
+\[
+g_{\rm new}=\left(g_a+\sum_{i<a}\theta_i g_i\right)
+              \left(g_b+\sum_{i<b}\theta'_i g_i\right),
+\]
+using fresh scalar parameters in each displayed factor. Allow an arbitrary final linear combination of all available $g_i$. The listed bound holds for every parameter vector, not merely at the witness point.
+\begin{center}
+\small
+\begin{tabular}{ccl}
+\toprule
+Products & Bound & Ordered pairs $(a,b)$ \\
+\midrule
+5 & 20 & $(1,1),(2,2),(1,3),(4,4),(5,5)$\\
+6 & 32 & $(1,1),(2,2),(3,3),(3,4),(3,5),(6,6)$\\
+8 & 55 & $(1,1),(2,2),(1,3),(4,4),(4,5),(4,6),(6,7),(7,8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For eight products the successive degree bounds are $2,4,5,10,15,20,35,55$. Intermediate degree bounds follow by taking the maximum degree in a linear form and adding the two factor bounds for a product.
+
+\paragraph{Exact rank rather than a fitted example.}
+Write $F$ for the map from all scalar parameters to the coefficient vector through degree $d$ of the bounded family. Choose $d+1$ coordinate directions from that parameter space. At the displayed integer parameter point in the Lean data, let $J$ be the square coefficient Jacobian in those directions. To avoid symbolic expansion, evaluate the circuit at each scalar $t=0,\ldots,d$ with dual scalars $a+b\varepsilon$, $\varepsilon^2=0$. Start $x$ at $(t,0)$, use the chosen parameter direction as the $\varepsilon$ coefficients of the inputs, and propagate via
+\[
+(a,b)(c,e)=(ac,ae+bc).
+\]
+The $\varepsilon$ coordinate of the final output is the scalar evaluation of the corresponding column of $J$. Thus the scalar-sampled matrix is exactly $VJ$, where $V_{t,k}=t^k$. This is an identity over the integers; it does not rely on interpolation at floating-point nodes.
+
+We reduce the scalar computation modulo $101$. In each case the kernel checks every sampled entry and checks the product of the resulting matrix with an explicit right inverse. Independent elimination yields sample determinants $72,67,33$ modulo $101$ for $m=5,6,8$. In particular the integer determinant of $VJ$ is nonzero, so $\det J\ne0$. The numerical determinants themselves are informational; the proof uses the exact identity with the supplied inverse. The eight-product certificate has $75$ scalar parameters and a $56\times56$ minor.
+
+\paragraph{From rank to the full plane.}
+The parametric map has a surjective strict derivative at the witness. This follows by the sum and product rules, since the same dual-number computation gives each directional derivative. Thus its image contains an ordinary neighborhood of the corresponding coefficient vector over $\mathbb{C}$, and separately over $\mathbb{R}$. The real analytic statement concerns a nonempty open set, not the entire Euclidean closure.
+
+For either coefficient field, suppose a polynomial in all $2^m+1$ ambient coefficients vanishes on $\mathcal P_m$. Restricting it to the degree-$d$ plane gives a polynomial on the first $d+1$ coordinates that vanishes on the neighborhood just proved to consist of outputs. Given any point of the plane, restrict again to the affine line from the neighborhood center through that point. The univariate polynomial vanishes for infinitely many parameters near zero, hence also at parameter one. Therefore the original ambient equation vanishes throughout the degree-$d$ plane. This argument does not deduce full closure from a projection of unbounded-degree outputs: the witness families have the correct high coefficients identically zero.
+
+\paragraph{Scope and verification.}
+The same certificates address local variation of real operator-polynomial schemes and dominance of a bounded-degree scalar arithmetic-circuit family. Lean checks that the chronological list of actual polynomials uses the claimed number of products, that arbitrarily chosen outputs use the full degree bound $2^m$, that polynomial substitution into a general algebra preserves the program, and that the sampled minors imply the stated closures. The pinned project and build order are in the companion files. The exact case of eight products beyond degree $55$, the upper halves of the smaller conjectures, and stability for numerical implementations are left open here. We found no previous proof of the eight-product bound or of real Zariski coverage through degree $32$ in the sources checked.
+
+\begin{thebibliography}{9}\small
+\bibitem{jl} E. Jarlebring and G. Lorentzon. The Polynomial Set Associated with a Fixed Number of Matrix-Matrix Multiplications. \emph{SIAM J. Applied Algebra and Geometry}, 10 (2026), 549--581. \href{https://arxiv.org/abs/2504.01500}{arXiv:2504.01500}.
+\bibitem{sastre} J. Sastre, J. Ib\'a\~nez, J. M. Alonso, and E. Defez. Beyond Paterson--Stockmeyer: Advancing Matrix Polynomial Computation. \emph{WSEAS Trans. Math.}, 24 (2025), 684--693. \href{https://doi.org/10.37394/23206.2025.24.68}{doi:10.37394/23206.2025.24.68}.
+\bibitem{clopen} G. Stepaniants. MF-14: Degree44 closure coverage refutes the original seven-product degree42 equality. Source and verification indexed at \href{https://clopen.solutions/OP-00094/}{OP-00094}, September 2026.
+\bibitem{webb} M. Webb. The exact seven-product closure degree is forty-seven. Preprint indexed at \href{https://clopen.solutions/submissions/openproblemsinnla-webb-mf14-degree47-2026-09-17-proof/v1/}{OP-00094}, September 2026.
+\end{thebibliography}
+\end{document}
