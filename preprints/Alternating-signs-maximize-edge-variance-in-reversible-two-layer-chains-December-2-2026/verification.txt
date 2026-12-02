@@ -1,0 +1,71 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+=== Reversible ===
+fa0fe6f04053ff16501d8e4e420cfdb90b6b2f19ed56b9ec721d3575ebf47c6c  Reversible.lean
+'EdgeVariance.lag_offdiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeVariance.edgeMean_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Moments ===
+ccdc4f4a7ac08ef37f5b180f11faf45c1fe4ef8be739c2f2af930d50904ba443  Moments.lean
+'EdgeVariance.moment_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeVariance.weighted_mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Alternating ===
+374e74590b6d797aaec53efae162e0590f2b67770c86ba06698ff06c1614a984  Alternating.lean
+'EdgeVariance.max_alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeVariance.alternating_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== PathExpectation ===
+8e2d0f74729d24e9163d08e9978de14d052eddace90d53337d910d49801f3cff  PathExpectation.lean
+'EdgeVariance.exact_worst_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Gradient ===
+a806ee5671222d0b33da829544feb283e1444363ac9a467c5dfaa8d4014b998b  Gradient.lean
+Gradient.lean:9:0: warning: automatically included section variable(s) unused in theorem 'EdgeVariance.gradient_anti':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'EdgeVariance.exact_harmonic_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeVariance.endpoint_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Reflected ===
+78a6156b2020454de48e793ac873a4b220541586fd4f78708a654c0bd45adb5f  Reflected.lean
+Reflected.lean:49:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Reflected.lean:151:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Reflected.lean:152:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Reflected.lean:166:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'EdgeVariance.Reflected.worst_stationary_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Conductance ===
+5945511c83c0b66f7a41e76e084acf58da9feda635b187cba4fcc21b7b1631be  Conductance.lean
+Conductance.lean:57:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conductance.lean:61:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conductance.lean:78:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'EdgeVariance.Conductance.exact_network_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeVariance.Conductance.law_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ReflectedFinal ===
+6a773f625bb73391373151aae480ce08ff163cbf318230d5aa944b4b6801eeb9  ReflectedFinal.lean
+ReflectedFinal.lean:40:70: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+ReflectedFinal.lean:40:70: warning: 'norm_num' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+ReflectedFinal.lean:45:63: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+ReflectedFinal.lean:45:63: warning: 'norm_num' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+'EdgeVariance.Reflected.reflected_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeVariance.Reflected.sharp_centered_HT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeVariance.Reflected.endpointSecond_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== StartMatters ===
+f2d754b1c37fca3ac5ad0567516d49b2070357738cace8c7b6294787645baca5  StartMatters.lean
+'EdgeVariance.Reflected.balanced_start_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

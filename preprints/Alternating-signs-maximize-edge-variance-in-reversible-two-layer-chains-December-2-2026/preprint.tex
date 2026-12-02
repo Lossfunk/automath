@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\pdfmapfile{+lm.map}
+\setlength{\textwidth}{6.4in}\setlength{\oddsidemargin}{0in}
+\setlength{\textheight}{8.8in}\setlength{\topmargin}{-0.45in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Alternating signs maximize finite-horizon edge variance\\in reversible two-layer chains}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact finite-horizon maximizer for a weighted sum of edge observations of a stationary reversible Markov chain. The chain alternates between two parts, the observation is antisymmetric on edges, and its conditional drift vanishes on one part. Under these hypotheses even positive lags have zero covariance and odd lags have nonpositive covariance. Alternating deterministic coefficients maximize variance over the full cube of coefficients in $[-1,1]$, with optimal variance $2n$ times the one-step second moment minus the variance of the unweighted sum. For gradients the latter term uses only the initial and final states. We verify the general theorem and its application to weighted two-layer networks and the stationary initialization of Big Stick randomization end to end in Lean.
+\end{abstract}
+
+\section{The general finite-horizon theorem}
+Let $V$ be a finite state space, $P$ a stochastic kernel, and $\pi$ a probability distribution satisfying detailed balance, $\pi(x)P(x,y)=\pi(y)P(y,x)$. Sample $X_0$ from $\pi$, and then use kernel $P$. Let $A(x,y)=-A(y,x)$ be a real edge observation, set $Z_i=A(X_i,X_{i+1})$, and write
+\[
+g(x)=\sum_y P(x,y)A(x,y),\qquad
+\sigma^2=\sum_{x,y}\pi(x)P(x,y)A(x,y)^2.
+\]
+For $w=(w_0,\dots,w_{n-1})$, set $V_n(w)=\Var(\sum_{i=0}^{n-1}w_i Z_i)$.
+
+\begin{theorem}
+Suppose $P$ moves only between the two parts of a partition of $V$, and $g$ vanishes on one part. For every $n$ and $|w_i|\le 1$,
+\[
+V_n(w)\le V_n\bigl(((-1)^i)_{i=0}^{n-1}\bigr)
+=2n\sigma^2-V_n(\boldsymbol{1}).
+\]
+\end{theorem}
+\begin{proof}
+Reversibility implies stationarity and makes $P$ self-adjoint for
+$\langle f,h\rangle_\pi=\sum_x\pi(x)f(x)h(x)$. Pairing directed edges in opposite directions gives $\E Z_i=0$. For a lag $\ell\ge1$, condition on the first edge and then use the Markov property:
+\[
+\E[Z_iZ_{i+\ell}]=
+\sum_{x,y}\pi(x)P(x,y)A(x,y)(P^{\ell-1}g)(y)
+=-\langle g,P^{\ell-1}g\rangle_\pi.
+\]
+The last step uses detailed balance and antisymmetry to sum the incoming signed flow at $y$, which is $-\pi(y)g(y)$. For odd $\ell=2k+1$, the expression is $-\langle P^kg,P^kg\rangle_\pi\le0$. For even $\ell$ it is zero: each application of $P$ switches support between parts, and $g$ is supported in just one part. In the variance expansion, a diagonal term is at most $\sigma^2$ and a nonzero off-diagonal term is maximized by giving its two times opposite signs. Alternation achieves every such maximum simultaneously. The unweighted sum has the opposite off-diagonal contribution, so the two variances add to $2n\sigma^2$.
+\end{proof}
+
+\section{Two applications}
+\paragraph{Potential differences on weighted networks.}
+Let $A(x,y)=H(y)-H(x)$. Then $g=PH-H$, so it suffices for $H$ to be harmonic on one part. The unweighted sum telescopes to $H(X_n)-H(X_0)$, and the maximum is
+\[
+2n\sigma^2-\sum_{x,y}\pi(x)P^n(x,y)\bigl(H(y)-H(x)\bigr)^2.
+\]
+Thus an endpoint transition calculation suffices; no search over the $2^n$ sign sequences is needed. A concrete general model is any nonnegative conductance array between vertex sets $U,W$ with positive row and column sums. The walk moves along an incident edge with probability proportional to conductance. Its reversible law is proportional to weighted degree. Put any values on $U$ and at each vertex of $W$ take the weighted average of its neighbors. This constructs the required harmonic part. In particular, subdivide every edge of an arbitrary undirected weighted network into two equal-conductance edges, and interpolate at the added vertices. Unlike a path, this includes branching and cycles. In a finite network with fixed potential range this optimal variance is $2n\sigma^2$ minus a bounded correction.
+
+\paragraph{Big Stick in stationarity.}
+Use states $-m,\dots,m$ for $m\ge1$, with steps $\pm1$ equally likely inside, and forced inward steps at the two boundaries \cite{soares,zhao}. The stationary law puts mass $1/(4m)$ at each boundary and $1/(2m)$ at each interior state. The boundary states have the same parity, so both points of nonzero drift lie in one part, with $\sigma^2=1$. Writing $D_i$ for the imbalance state, the exact maximum is
+\[
+2n-\E[(D_n-D_0)^2].
+\]
+The endpoint correction is between zero and $4m^2$. In this initialization the state has a symmetric distribution at every time and the marginal allocation probabilities are each one half. For fixed binary potential outcomes $Y_i(+) ,Y_i(-)$, the centered inverse-probability estimator error is
+\[
+  \frac1n\sum_{i=0}^{n-1} Z_i\bigl(Y_i(+)+Y_i(-)-1\bigr)
+\quad(n\ge1).
+\]
+Every coefficient is in $[-1,1]$, and alternating coefficients are realized by setting both potential outcomes to one at even times and both to zero at odd times. Hence the exact worst-case variance over fixed binary potential-outcome schedules is the displayed maximum divided by $n^2$. This example is a sequence of potential outcomes, not a deterministic rule for assigning treatments.
+
+\paragraph{Stationary is essential.}
+Starting the width-two chain at exact balance instead, an exact finite enumeration, also verified in Lean, at $n=3$ gives variance $3$ for $(1,-1,1)$ and $5$ for $(1,1,-1)$. The equilibrium result does not replace the balanced-start analysis or recommend a trial randomization design. The supplied independent audit propagates rational masses of each (state, accumulated score) pair, and separately checks all sign sequences for several short horizons in both the reflected chain and a weighted branched network.
+
+\section{Verification and scope}
+The Lean model enumerates finite paths recursively using their step probabilities. It checks normalization, first and second moments, the reversible drift identity, the variance maximizer on the real coefficient cube, the endpoint identity for gradients, and both applications with their actual kernels. The stationary Big Stick calculation includes the binary-outcome algebra and an attaining schedule. Lean 4.19.0 and the pinned Mathlib revision are recorded with the sources. The theorem concerns stationary, finite, reversible chains, deterministic coefficients, and a one-sided drift support condition. It does not assert the same extremizer for arbitrary initialization, nonreversible kernels, or data-dependent weights.
+
+The reversible edge measure and Big Stick equilibrium law are prior \cite{aldous,zhao}; the contribution here is the signed finite-lag identity as an exact worst-variance criterion, together with the stated applications. No prior proof of this exact statement was found in the sources checked.
+\begin{thebibliography}{9}
+\bibitem{aldous} D. Aldous and J. Fill. \emph{Reversible Markov Chains and Random Walks on Graphs}. Unfinished monograph, 2002, Chapter 3.
+\bibitem{soares} J. Soares and C. F. J. Wu. Some restricted randomization rules in sequential designs. \emph{Communications in Statistics: Theory and Methods}, 12:2017--2034, 1983.
+\bibitem{zhao} W. Zhao and collaborators. Steady-state statistical properties and implementation of randomization designs with maximum tolerated imbalance restriction for two-arm equal allocation clinical trials. Statistics in Medicine, 43:1194--1212, 2024. doi:10.1002/sim.10013.
+\end{thebibliography}
+\end{document}
