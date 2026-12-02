@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\pdfmapfile{+lm.map}
+\setlength{\textwidth}{6.4in}\setlength{\oddsidemargin}{0in}
+\setlength{\textheight}{8.8in}\setlength{\topmargin}{-0.45in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{An oblivious lower bound for online fair chores\\with eligibility constraints}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a growing lower bound for randomized online allocation of unit chores with eligibility-aware proportionality up to one item. For an explicit family with $m=s^{2s+2}$ agents, any randomized online rule has a fixed instance on which it fails with probability at least one half for approximation factor $\alpha<s/2$. This yields an $\Omega(\log m/\log\log m)$ lower bound along the family. Every instance admits an exact up-to-one allocation offline. The same construction gives a finite probability bound for limited recourse, even if final repairs are chosen with full knowledge of the input. We verify the allocation model, the fixed-input averaging argument, the recourse count and the logarithmic rate in Lean.
+\end{abstract}
+
+\section{Model and context}
+Unit chores arrive sequentially. Each must be assigned to one eligible agent. The eligibility-aware proportional share $S_i$ of agent $i$ sums one over the size of the eligible set for each chore for which $i$ is eligible. The allocation is $\alpha$-Prop1 if $L_i-1\le\alpha S_i$ for all agents of positive load $L_i$, with no restriction on agents of load zero. For $\alpha\ge0$ these conventions are equivalent to requiring the inequality for all agents. Consider the standard online model: eligibility is revealed at arrival, the horizon may be known, and an irrevocable assignment must be made immediately. An oblivious input is fixed before the algorithm's random bits.
+
+Biburger, Megow and Shahkarami \cite{bms} give a sharp deterministic $\Theta(\sqrt m)$ result and ask about randomized algorithms and limited recourse in their conclusion. Their deterministic adversary uses earlier assignments to select a later eligibility set. That is not in itself a fixed-input lower bound for randomized algorithms. We use a finite product of hidden eligibility tests to avoid observing the algorithm's private random bits.
+
+\section{A fixed hard input}
+For integers $s\ge2$ and $b\ge1$, use $b$ disjoint blocks of $s^2$ agents, processed consecutively. In a block, the first $s$ jobs are eligible for every agent in the block. The last job is eligible for a hidden set of exactly $s$ agents. To choose this set, draw a uniform ordered $s$-tuple from the $s^2$ agents. Use its image if all entries differ, and a fixed $s$-set otherwise. Draw independently across blocks. Denote the number of tuples by $N=(s^2)^s$. No job is eligible outside its own block, so the final proportional share of each agent is at most $2/s$.
+
+\begin{theorem}
+For $0\le\alpha<s/2$ and any randomized online rule, some fixed input from this family has probability of $\alpha$-Prop1 success at most $(1-1/N)^b$. The same family always admits exact Prop1 offline.
+\end{theorem}
+\begin{proof}
+Fix a deterministic rule, and condition on a previous block history. Write $p$ for the ordered tuple of recipients of the first $s$ jobs in the current block. It cannot depend on the hidden tuple $d$. If $p$ repeats, some agent already has load at least two. If $p$ is injective, the single draw $d=p$ makes every eligible agent for the final job already have load one. In either case, when $d=p$, some agent necessarily has load at least two and fails $L_i-1\le \alpha S_i$. Thus at most $N-1$ of the $N$ draws allow success at each node of the input tree. Induction counts at most $(N-1)^b$ successful input words out of $N^b$.
+
+Fixing an algorithm's random tape yields a deterministic rule. The input family and horizon are finite, so the induced distribution over the finitely many decision tables can be used in the same count. Averaging over the random rule and the input distribution and then choosing one input proves the probability bound. We may even reveal previous tuples, rather than only their eligibility sets, before the next block. The hard input found this way is a fixed eligibility instance; no choices are made in response to the algorithm's random bits.
+
+Offline, assign the first $s$ jobs injectively outside the hidden eligibility set and the last job inside it. The complement has size $s^2-s\ge s$, so no agent receives two jobs and exact Prop1 holds.
+\end{proof}
+
+\begin{corollary}
+For $b=N$, $m=s^{2s+2}$, and $\alpha<s/2$, failure probability is at least $1/2$. In particular this holds when
+\[
+\alpha < \frac{\log m}{6\log\log m}
+\]
+along the stated family.
+\end{corollary}
+Indeed $(1-x)^b(1+bx)\le1$ for $0\le x\le1$ by induction. For $x=1/N$ and $b=N$ it gives success at most $1/2$. Also $\log m=(2s+2)\log s$ and $\log\log m\ge\log s$ for $s\ge2$, giving the displayed sufficient factor. The result does not match the deterministic upper bound or determine the exact randomized rate.
+
+\section{Limited recourse}
+To allow a stronger repair model, take a snapshot of the first $s$ assignments of each block before its last eligibility set is revealed. The snapshot may depend on past tuples. Once the whole input is known, the rule may choose the final assignments with arbitrary foresight. Charge one unit for each first job whose final recipient differs from its snapshot. Actual reassignment operations are at least this many.
+
+Call a block \emph{captured} when its draw equals its snapshot tuple. If a completed assignment is eligible and $\alpha$-Prop1, each captured block needs a change to at least one of its first jobs by the same local argument. Therefore success using at most $r$ changes implies at most $r$ captures.
+
+Let $T(N,b,r)$ be the number of input words with at most $r$ captures:
+\[
+\begin{split}
+T(N,0,r)&=1,\\
+T(N,b+1,0)&=(N-1)T(N,b,0),\\
+T(N,b+1,r+1)&=(N-1)T(N,b,r+1)+T(N,b,r).
+\end{split}
+\]
+This count is independent of the snapshot rule: at every node exactly one child is marked, and the induction applies to any subsequent history. Equivalently the fraction $T/N^b$ is the probability that a binomial random variable with parameters $b,1/N$ is at most $r$. Averaging again, for every randomized rule there is a fixed input on which the chance of both fairness and at most $r$ changes is no greater than $T(N,b,r)/N^b$. The proof counts the capture event exactly, but gives only an upper bound on success.
+
+\section{Verification and scope}
+The Lean code uses actual unit-job loads and shares, actual finite eligibility sets, the full table of hidden input words, and arbitrary finite mixtures of deterministic rules. Separate declarations check the one-block obstruction, exact word counts with and without recourse, the logarithmic corollary and offline feasibility. No floating-point arithmetic or experimental data is part of the proof. This does not cover a random arrival order, advance knowledge of all final local shares, or pre-reveal reassignment that depends on the unseen tuple. An independent enumeration checks small cases and the finite recurrence.
+
+\begin{thebibliography}{9}
+\bibitem{bms} J. Biburger, N. Megow, and G. Shahkarami.
+Online Fair Division under Eligibility Constraints. arXiv:2610.08064, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,42 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+=== Gadget ===
+829631bf5c286e5d327c145210be072394f118a55f30160c6001941945704ee6  Gadget.lean
+'ObliviousChores.fail_at_own_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== InputTree ===
+92c1898ec2b45424d11f27f0b9350b016c01809806e4f0d8b7e06e56910d7ceb  InputTree.lean
+'ObliviousChores.success_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== MixedLower ===
+3c9baef1880111ab363f04048b44090e731741a7cdc92c5eb36d487263aa59ef  MixedLower.lean
+'ObliviousChores.hard_fixed_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RecourseCount ===
+572a2e7859a9c815702e2750c3dee48043d87a33ebd8417825652bc65ea9da4c  RecourseCount.lean
+'ObliviousChores.count_tolerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Repair ===
+d6b1c4e44950e4026871dad07a593c6844b1b75282a978b1dd646a11b6fa8ac8  Repair.lean
+'ObliviousChores.hit_requires_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObliviousChores.averaged_resilient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Offline ===
+7b4236add6322296b3469675275226d71eb1c939ee94d92f0543da07b7da90b9  Offline.lean
+'ObliviousChores.offline_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Rate ===
+85b96a6e8999975ed8476dfdc915d9bd80dff57750e679ab88bfb70fea072084  Rate.lean
+Rate.lean:7:35: warning: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Rate.lean:72:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ObliviousChores.hard_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObliviousChores.log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Final ===
+03cc6b3a4eae16b8241afe06cd17e316e7be594969d9782b7af5b152ceb986b8  Final.lean
+'ObliviousChores.beyond_constant_randomized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObliviousChores.exact_agent_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObliviousChores.averaged_resilient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObliviousChores.offline_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
