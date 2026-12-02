@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Two Probes, Hidden Absence:\\Sharp Limits for Heterogeneous Detection}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An object has two success probabilities, both zero or at least one above a
+known positive floor. We determine the largest difference in the mass at
+zero between finite mixtures that agree on every experiment using at most
+two probes per object. Allowing repeats and mixing the two methods yields a
+sharp piecewise formula with a change of extremizer at floor $2/3$. Using
+one probe of each method on every object has strictly worse worst-case
+identification under the same probe budget. Matching mixtures give the
+same law even for adaptive choices. The exact statements are verified in Lean.
+\end{abstract}
+
+\section{Model and main result}
+Let $(x,y)$ be an object's two latent detection probabilities. Responses
+are independent conditional on $(x,y)$, and repeated use of a method
+preserves its conditional rate. The population is a finite mixture with
+arbitrary real weights and rates. For a given $0<e\le1$, its support is contained in
+\[
+  D_e=\{(0,0)\}\ \cup\ \{(x,y)\in[0,1]^2:\max(x,y)\ge e\}.
+\]
+The target $\theta$ is the mixture mass at $(0,0)$. In a no-false-positive
+occupancy model it is the fraction of sites truly unoccupied, provided every
+occupied site has a method detecting it with probability at least $e$.
+In another application it is the fraction of benchmark tasks that neither
+of two protocols can ever solve in the model. These interpretations require
+the stated gap and independence assumptions.
+
+Compare populations using the exact outcome laws, before sampling noise.
+The identification diameter is the largest possible difference between their
+targets among populations with the same laws. We compare a design constrained
+to one of each method per object with a design free to allocate the two
+probes. Three independent cohorts assigned respectively $xx,xy,yy$ suffice to
+expose the entire two-probe law in the population limit. The moments
+\[
+   E[x],\quad E[y],\quad E[x^2],\quad E[xy],\quad E[y^2]
+\]
+determine every possible two-probe leaf probability, even if the second
+method or stopping depends on the first outcome. Conversely these moments
+are marginals and joint successes of the three cohorts. With one of each
+only, the observable moments reduce to $E[x],E[y],E[xy]$. Independence of
+objects lets per-object likelihoods multiply along a fixed panel transcript.
+
+\begin{theorem}
+The exact one-of-each diameter is $1-e$. The exact diameter with all
+two-probe experiments is
+\[
+  \Delta(e)=
+  \begin{cases}
+    (2-e)^2/(2+e)^2, & 0<e\le 2/3,\\[2pt]
+    (1-e)/(2-e), & 2/3\le e\le 1.
+  \end{cases}
+\]
+In particular, $\Delta(e)<1-e$ for $0<e<1$.
+\end{theorem}
+At $e=1/2$, the difference is 36 percentage points rather than 50.
+These are worst-case widths, not estimated rates for an actual dataset.
+
+\section{Upper bounds}
+Let $N$ be in the span of the observable moments together with the constant.
+Suppose $N(0,0)=D>0$ and $|N|\le A$ on the remainder of the allowed domain.
+Then $N/(D+A)$ differs from the indicator of $(0,0)$ by at most $A/(D+A)$
+uniformly. Its expectation is fixed across each observational fiber, so the
+diameter is at most $2A/(D+A)$.
+
+For one of each method, take
+\[
+ N=(1+e-2x)(1+e-2y),\quad
+ D=(1+e)^2,\quad A=(1+e)(1-e).
+\]
+The factor corresponding to a coordinate at least $e$ is bounded by $1-e$
+in absolute value; the other is bounded by $1+e$.
+For the lower regime of the full experiment, use the quadratic in the sum,
+\[
+ N=2(2(x+y)-2-e)^2-(2-e)^2,\qquad A=(2-e)^2.
+\]
+On the allowed nonzero domain $e\le x+y\le2$, so $|N|\le A$.
+Here $D+A=2(2+e)^2$.
+
+For $e\ge2/3$, put $\delta=1-e$, $D=e^2(3-e)$, $A=e^2\delta$ and use
+\[
+ N=D+2e(e-2)(x+y)+2\delta(x^2+y^2)-2(3e^2-6e+2)xy.
+\]
+By symmetry work on $0\le x\le1$, $e\le y\le1$. The polynomial is convex
+in each coordinate, so the upper bound is checked at the four corners.
+Two corners, $(0,e)$ and $(1,1)$, attain $A$; the other two are below it.
+Along $x+y$ constant the quadratic coefficient is $2(e-2)(3e-2)\le0$,
+so the minimum lies on a rectangle edge. On the edges $y=1$ and $y=e$,
+respectively,
+\[
+ N(x,1)+A=2\delta(x-\delta)^2,\qquad
+ N(x,e)+A=2\delta\big((x-e)^2+e(3e-2)x\big).
+\]
+The $x=1$ edge follows by symmetry. On $x=0$ the minimum is at $y=1$,
+with $N(0,1)+A=2\delta^3$. Thus $|N|\le A$ throughout.
+The resulting diameter bound is $(1-e)/(2-e)$.
+
+\section{Matching indistinguishable populations}
+For each signed witness below, the total signed mass is zero and all
+observable moments vanish. Normalize the positive and negative parts
+separately by their common total mass. These are two genuine populations
+with the same data. Their difference at the origin is its signed weight
+divided by the total positive weight. Where a representative point has
+distinct coordinates, give its stated aggregate weight equally to the
+point and its transpose, except in the one-of-each example.
+
+For one of each method, use the population assigning masses $1-e,e$ to
+$(0,0),(0,1)$, and compare with the point mass at $(0,e)$.
+For the full experiment with $e\ge2/3$, use the following orbit weights:
+\[
+\begin{array}{c|rrrr}
+\text{representative} &(0,0)&(0,e)&(1,1-e)&(1,1)\\
+\hline
+\text{weight}&1-e&-1&1&-(1-e)
+\end{array}
+\]
+The positive mass is $2-e$. For the lower regime let $S=(2+e)/2$ and
+$B=(2-e)^2$. Use
+\[
+\begin{array}{c|rrrrr}
+\text{representative}&(0,0)&(0,e)&(S/2,S/2)&(1,S-1)&(1,1)\\
+\hline
+\text{weight}&B^2&-2(e+2)B&16e(2-3e)&8e^2(e+2)&-e(e+2)B .
+\end{array}
+\]
+The interior diagonal orbit remains admissible exactly when $S/2\ge e$;
+its weight goes to zero at $e=2/3$. Direct substitution verifies cancellation
+for the constant, first moments, and all second moments. The positive mass
+is $(2+e)^2 B$, yielding the claimed diameter. Thus the difference can
+persist even when infinitely many sites make the observable laws known.
+
+\section{Scope and verification}
+Occupancy under imperfect detection is a classical problem
+\cite{mackenzie,link}; polynomial approximation and signed moment matching
+are standard tools for unseen-mass questions \cite{wu}. Replication design
+also matters in prompted latent-label measurements \cite{chen}. The
+two-method geometry and exact comparison of equal-cost designs here are
+different from these settings. The Lean statements concern finite mixtures
+with real rates and weights. The argument does not choose a field protocol,
+justify a detection floor from data, or give a finite-panel confidence band.
+
+Seven pinned Lean modules verify both extremal constructions, the
+polynomial bounds, equivalence to the experiment laws, and the strict
+design comparison. Independent exact rational checks of the certificates
+are also included.
+
+\begin{thebibliography}{9}
+\bibitem{mackenzie}
+D. I. MacKenzie et al., \emph{Estimating Site Occupancy Rates When Detection
+Probabilities Are Less Than One}, Ecology 83, 2248--2255, 2002.
+\bibitem{link}
+W. A. Link, \emph{Nonidentifiability of Population Size from Capture-Recapture
+Data with Heterogeneous Detection Probabilities}, Biometrics 59, 1123--1130, 2003.
+\bibitem{wu}
+Y. Wu and P. Yang, \emph{Chebyshev Polynomials, Moment Matching, and Optimal
+Estimation of the Unseen}, Annals of Statistics 47, 857--883, 2019.
+\href{https://arxiv.org/abs/1504.01227}{arXiv:1504.01227}.
+\bibitem{chen}
+X. Chen, A. Rambachan, and E. Tamer, \emph{Partial Identification from LLM Prompts},
+2026. \href{https://arxiv.org/abs/2606.15031}{arXiv:2606.15031}.
+\end{thebibliography}
+\end{document}

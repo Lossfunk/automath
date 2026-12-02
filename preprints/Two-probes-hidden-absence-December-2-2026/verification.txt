@@ -1,0 +1,41 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib pinned revision c44e0c8ee63ca166450922a373c7409c5d26b00b
+Building AtomicWidth.lean
+'HiddenAtom.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.upper_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TwoProbeBound.lean
+TwoProbeBound.lean:151:31: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+TwoProbeBound.lean:151:42: warning: unused variable `he'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'HiddenAtom.high_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building AtomWitness.lean
+AtomWitness.lean:36:34: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+AtomWitness.lean:36:34: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+'HiddenAtom.high_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.low_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WidthExact.lean
+WidthExact.lean:57:76: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+WidthExact.lean:57:76: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+WidthExact.lean:123:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'HiddenAtom.low_upper_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.high_upper_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ProbeLaw.lean
+'HiddenAtom.law_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.high_risk_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.low_risk_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OneEach.lean
+'HiddenAtom.one_each_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.one_each_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.strict_gain_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.strict_gain_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Complete.lean
+'HiddenAtom.one_each_joint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.same_panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+64 gap levels; 1024 exact transcript checks; 14528 exact polynomial checks
