@@ -1,7 +1,10 @@
-=== AtomicWidth ===
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+--- AtomicWidth ---
 'HiddenAtom.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HiddenAtom.upper_width' depends on axioms: [propext, Classical.choice, Quot.sound]
-=== ManyMethods ===
+
+--- ManyMethods ---
 Try this: ring_nf
 ManyMethods.lean:144:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -16,7 +19,8 @@ note: this linter can be disabled with `set_option linter.unusedSectionVars fals
 'HiddenAtom.Many.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HiddenAtom.Many.all_method_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HiddenAtom.Many.three_certainty_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-=== MethodSymmetry ===
+
+--- MethodSymmetry ---
 MethodSymmetry.lean:42:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.symDomain':
   [Fintype I]
   [Fintype J]
@@ -45,7 +49,8 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'HiddenAtom.Many.symMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
-=== MethodWitness ===
+
+--- MethodWitness ---
 MethodWitness.lean:44:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 MethodWitness.lean:61:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.loHi_domain':
@@ -65,6 +70,75 @@ note: this linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 MethodWitness.lean:158:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 'HiddenAtom.Many.midpoint_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
-=== MethodParity ===
+
+--- MethodParity ---
 'HiddenAtom.Many.odd_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HiddenAtom.Many.even_low_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- MethodPacking ---
+'HiddenAtom.Many.pack_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.packed_score_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- TwoProbeBound ---
+TwoProbeBound.lean:151:31: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+TwoProbeBound.lean:151:42: warning: unused variable `he'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'HiddenAtom.high_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- MethodCorners ---
+MethodCorners.lean:13:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.corner_rounding':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'HiddenAtom.Many.score_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- HighPhase ---
+HighPhase.lean:61:45: warning: unused variable `he`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+HighPhase.lean:75:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+HighPhase.lean:85:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'HiddenAtom.Many.High.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.High.slope_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.High.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- HighUpper ---
+HighUpper.lean:24:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+HighUpper.lean:29:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+HighUpper.lean:141:4: warning: 'change c * ((h : ℝ) + x) ^ 2 + a * ((h : ℝ) + x) + e * K - l * ((h : ℝ) + x ^ 2) = _' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+'HiddenAtom.Many.High.score_le_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.High.score_ge_neg_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- HighWitness ---
+HighWitness.lean:91:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+HighWitness.lean:98:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+HighWitness.lean:105:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'HiddenAtom.Many.High.shifted_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- HighExact ---
+HighExact.lean:10:0: warning: automatically included section variable(s) unused in theorem 'HiddenAtom.Many.High.squares_mean':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+HighExact.lean:57:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'HiddenAtom.Many.High.high_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.High.even_high_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- HighSummary ---
+'HiddenAtom.Many.High.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.High.even_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenAtom.Many.High.even_certainty_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean source rebuild: 13 modules; axiom audit passed.
+{'exact_root_cases': 493, 'law_checks': 12567, 'score_checks': 34510, 'e1_examples': [(2, '0'), (4, '1/3'), (6, '1/2'), (8, '3/5'), (10, '2/3'), (12, '5/7')]}

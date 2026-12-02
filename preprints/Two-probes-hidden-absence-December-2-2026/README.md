@@ -24,7 +24,7 @@ Seven modules built from source with Lean 4.19.0 and pinned Mathlib c44e0c8ee63c
 
 ## Extension to more than two methods
 
-[Many methods, two probes](many-methods/) gives the exact worst-case ambiguity for all odd method counts, and for even method counts through the stated floor threshold. In particular, at any fixed floor below one it tends to one as the number of methods grows and the call budget stays at two.
+[Many methods, two probes](many-methods/) gives the exact worst-case ambiguity for every positive method count and every detection floor, including the high-floor phase for even method counts. In particular, at any fixed floor below one it tends to one as the number of methods grows and the call budget stays at two.
 
 ## Citation
 
