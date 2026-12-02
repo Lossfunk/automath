@@ -1,0 +1,180 @@
+===SixSupport===
+'KneserIntegral.SixSupport.interaction_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+===SixSupportLocal===
+'KneserIntegral.SixSupport.local_interaction_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+===StagedAcyclic===
+'KneserIntegral.earliest_stage_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+===ToggleMatching===
+'KneserIntegral.Toggle.matching_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+===AcyclicDet===
+'KneserIntegral.Toggle.matched_det_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+===SquareZeroHomology===
+'KneserIntegral.SquareZero.Complex.homologyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+===SquareZeroCancellation===
+'KneserIntegral.SquareZero.Complex.blockCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+===MatchedBlock===
+'KneserIntegral.SquareZero.Complex.criticalEquiv' depends on axioms: [propext, Quot.sound]
+===SignedFaces===
+'KneserIntegral.SignedFaces.matrix_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+===RelativeFaces===
+RelativeFaces.lean:25:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.SignedFaces.restrict_extend':
+  [LinearOrder I]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder I] [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'KneserIntegral.SignedFaces.relative_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+===FiniteConeComparison===
+'KneserIntegral.SquareZero.Complex.acyclic_of_peeling' depends on axioms: [propext, Quot.sound]
+'KneserIntegral.SquareZero.Complex.homologyEquiv_of_acyclic_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+===RelativeCone===
+RelativeCone.lean:36:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.SignedFaces.lower_upper':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+RelativeCone.lean:42:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.SignedFaces.upper_lower':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+RelativeCone.lean:48:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.SignedFaces.sign_sq_mul':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+RelativeCone.lean:60:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.SignedFaces.insertMap_at':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'KneserIntegral.SignedFaces.relative_cone_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+===KneserColumn===
+KneserColumn.lean:13:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.KneserColumn.intersects_symm':
+  [LinearOrder (Triple I)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder (Triple I)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+KneserColumn.lean:102:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.KneserColumn.large_eq_at_support':
+  [LinearOrder (Triple I)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder (Triple I)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'KneserIntegral.KneserColumn.column_acyclic_or_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.KneserColumn.global_acyclic_or_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.KneserColumn.nonacyclic_local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+===FanoGeometry===
+'KneserIntegral.Fano.marked_global_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.face_fano_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.local_blocking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.swapped_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.face_intersect' depends on axioms: [propext, Classical.choice, Quot.sound]
+===CubeCycle===
+'KneserIntegral.CubeCycle.integral_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.CubeCycle.weight_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+===FanoPaired===
+'KneserIntegral.Fano.geometry_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.marked_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.other_mark_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+===CubeChain===
+'KneserIntegral.CubeCycle.chainVector_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+===RelabelOrientation===
+'KneserIntegral.Relabel.orientation_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Relabel.orientation_unit' depends on axioms: [propext, Quot.sound]
+===RelabelBoundary===
+RelabelBoundary.lean:34:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.Relabel.inj_collision':
+  [LinearOrder B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder B] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+RelabelBoundary.lean:54:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.Relabel.erase_injOn':
+  [LinearOrder B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder B] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'KneserIntegral.Relabel.entry_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+===ConeExactSequence===
+'KneserIntegral.SquareZero.Complex.exact_in_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.SquareZero.Complex.exact_out_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.SquareZero.Complex.exact_delta_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+===RelabelChain===
+RelabelChain.lean:18:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.Relabel.mat_mul_source':
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+RelabelChain.lean:37:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.Relabel.mat_mul_target':
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+RelabelChain.lean:83:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.Relabel.entry_grade':
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'KneserIntegral.Relabel.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Relabel.homology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Relabel.entry_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+===FanoAmbientCycle===
+FanoAmbientCycle.lean:16:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.Fano.lift_inj':
+  [Fintype I]
+  [LinearOrder (Triple I)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [LinearOrder (Triple I)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+FanoAmbientCycle.lean:22:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.Fano.mapped_facet':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'KneserIntegral.Fano.pairedCycle_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.paired_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.marker_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.paired_not_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+===FanoOrbit===
+'KneserIntegral.Fano.row_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.edge_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.edge_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.rows_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+===FanoAmbientRows===
+'KneserIntegral.Fano.cycle_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.cycle_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+===MatrixPeeling===
+MatrixPeeling.lean:25:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.MatrixPeeling.filtration_zero':
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MatrixPeeling.lean:29:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.MatrixPeeling.filtration_top':
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MatrixPeeling.lean:48:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.MatrixPeeling.layerRestrict_extend':
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MatrixPeeling.lean:52:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.MatrixPeeling.layerExtend_in_filtration':
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'KneserIntegral.MatrixPeeling.acyclic_of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+===HeightHomology===
+HeightHomology.lean:94:0: warning: automatically included section variable(s) unused in theorem 'KneserIntegral.HeightHomology.cut_commutes':
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'KneserIntegral.HeightHomology.grade_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.HeightHomology.homogeneous_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+===FanoSplit29===
+'KneserIntegral.Fano.marker_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.frame_det_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.split_rank29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KneserIntegral.Fano.rank29_each_seven_support' depends on axioms: [propext, Classical.choice, Quot.sound]

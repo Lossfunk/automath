@@ -1,0 +1,57 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Why 29? Fano-plane cycles in degree six of Kneser independence complexes}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each seven-element subset of a finite ground set, we construct 29 signed cycles in the simplicial complex of pairwise-intersecting triples. Their integral classes, taken over all seven-element subsets, generate a free direct summand in degree six. On one seven-set, the cycles correspond to the edges of a spanning tree on its 30 labeled Fano planes. A cross-polytope cycle meets exactly two marked Fano faces with unit coefficients. Reading those coefficients gives an invertible triangular matrix after deleting the root row. This supplies the seven-set part of Feng's Question 21. The integral splitting, including independence across different supports, is checked in Lean.
+\end{abstract}
+
+\paragraph{The question.}
+Let $X_m$ be the simplicial complex with vertices the three-element subsets of a ground set of size $m$ and faces the pairwise-intersecting families. This is the independence complex of the disjointness graph on triples. Feng computed
+\[
+\dim_{\mathbb Q} \widetilde H_6(X_m;\mathbb Q)=29\binom m7+\binom{m-1}7
+\]
+and asked for a combinatorial basis, in particular an explanation of the 29 classes per seven-set \cite[Question 21]{feng}. We prove the following part integrally.
+
+\medskip
+\noindent\textbf{Theorem.} There are explicit maps of abelian groups
+\[
+  \bigoplus_{|S|=7}\mathbb Z^{29}
+  \ \xrightarrow{\;\iota\;}\ \widetilde H_6(X_m;\mathbb Z)
+  \ \xrightarrow{\;\pi\;}\ \bigoplus_{|S|=7}\mathbb Z^{29}
+  \qquad\text{with}\qquad \pi\iota=1.
+\]
+On a seven-set the constructed cycles give a rational basis by Feng's rank theorem. For larger ground sets their rational span leaves the correction $\binom{m-1}7$. The splitting does not establish torsion freeness or determine the complementary summand.
+
+\paragraph{One paired sphere.}
+On labels $1,\ldots,7$ consider the following paired triples. The upper row is a Fano plane.
+\[
+\begin{array}{c|rrrrrrr}
+\text{line}&123&145&246&356&347&257&167\\
+\text{antipode}&567&267&157&247&256&146&245
+\end{array}
+\]
+The two triples in a column are disjoint; triples in different columns meet. Choosing one entry per column gives the 128 facets of a cross-polytope boundary of dimension six. Orient each facet in its column order, and weight it by $(-1)^{\text{number of chosen antipodes}}$. When a column is deleted, the two choices in that column cancel, giving an integral cycle. We transport its signs into the fixed ambient order. Exactly two facets of this sphere are Fano planes: the upper row and its image by transposing labels 1 and 2. Each has coefficient $\pm1$.
+
+\paragraph{Reading coefficients.}
+A Fano plane is a maximal face, as in Feng and Wang \cite[Lemma 7]{fw}. Concretely, the intersection of any candidate ambient triple with the seven-point support must hit all seven lines. An exact finite check shows that any subset of at most three points hitting all lines is one of the lines. Consequently a Fano coefficient is zero on all boundaries, so it can be read from a homology class. The same holds on every embedded seven-set.
+
+\paragraph{From 30 marks to 29 independent cycles.}
+Relabel the paired sphere by permutations of the seven points. Make a graph whose vertices are the Fano planes and whose edges are the pairs of marked endpoints of these spheres. The graph has 30 vertices and is connected. One explicit breadth-first spanning tree, including its 29 point relabelings, is included in the Lean certificate. There is no claim about any particular graph orientation.
+
+Order the vertices so that a parent precedes its children. For each nonroot vertex, place a column containing the cycle for its edge from its parent, and place a row for its marked coefficient. Delete the root row. The matrix has a unit on the diagonal of each column, a possible unit at its earlier parent, and zeros elsewhere. Its determinant is a unit over the integers. Inverting it gives the desired left inverse by coefficient evaluation, not just rational independence. On a different seven-set all the evaluations vanish: the cycles are supported on their own seven labels while every marked face uses its entire seven-label support. The combined matrix is therefore block diagonal.
+
+\paragraph{Verification and scope.}
+Lean checks the literal signed deletion complexes, orientation transport under relabeling, the paired cycle, the finite spanning-tree certificate, the degree-six placement, the unit determinant and the left inverse over all embedded supports. The rank statement at $m=7$ uses Feng's published rational calculation; the integral splitting itself does not. Feng and Wang already use maximal Fano faces and cross-polytopal generators, building on Adams and Virk \cite{av}. The added construction couples two Fano marks per cycle and uses these paired cycles to identify the full seven-set contribution. The proof does not resolve Feng's Questions 19--20 or the remaining correction term in Question 21.
+
+\begin{thebibliography}{9}
+\bibitem{feng} Z. Feng, \href{https://arxiv.org/abs/2610.17394}{The rational homology of independence complexes of Kneser graphs on triples}, arXiv:2610.17394, 2026.
+\bibitem{fw} Z. Feng and G. Wang, \href{https://arxiv.org/abs/2404.10566}{Exploring homological properties of independent complexes of Kneser graphs}, arXiv:2404.10566.
+\bibitem{av} H. Adams and \v{Z}. Virk, \href{https://doi.org/10.1007/s40840-024-01663-x}{Lower bounds on the homology of Vietoris--Rips complexes of hypercube graphs}, 2024.
+\end{thebibliography}
+\end{document}

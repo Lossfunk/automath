@@ -2,7 +2,7 @@
 
 A collection of math and math-adjacent results from Lossfunk. The front page features a few results that settle a meaningful limit, explain a surprising pattern, or change how to approach a problem.
 
-**Archive snapshot (December 2, 2026): 43 standalone preprint folders and 14 companion folders.** Each counted folder contains a PDF and Lean source. A package count is not a count of independent or first-priority discoveries; some packages extend or formalize closely related work.
+**Archive snapshot (December 2, 2026): 44 standalone preprint folders and 14 companion folders.** Each counted folder contains a PDF and Lean source. A package count is not a count of independent or first-priority discoveries; some packages extend or formalize closely related work.
 
 [Browse the complete archive](preprints/)
 
@@ -17,6 +17,10 @@ Matrix multiplications are expensive; adding and scaling intermediate matrices i
 ### [Why polygons appear in graph connectivity](preprints/Integral-dihedral-homology-of-graph-complexes-December-1-2026/) · Graph topology
 
 When graphs that fail 3-connectivity are compared with those that already fail 2-connectivity, the relative topology reduces to one signed generator for each way to arrange the labels around a polygon. Rotations preserve the generator; reflections reverse its sign for an odd number of labels. **Why it matters:** this identifies how relabeling acts on the integral generators, information that a count alone does not give. The main relative theorem is checked in Lean.
+
+### [Why 29 classes for each seven labels?](preprints/Why-twenty-nine-Fano-plane-cycles-in-Kneser-complexes-December-2-2026/) · Graph topology
+
+Feng’s rational rank formula for intersecting triples had an unexplained coefficient of 29. On seven labels, pair the 30 labeled Fano planes by edges of a spanning tree. Each edge gives a signed cycle that marks its two endpoints; reading those marks splits off 29 integer classes. **Why it matters:** this gives explicit generators for the seven-label part of the formula over every seven-set at once. It leaves the complementary term and the torsion question open.
 
 ### [A sharp scheduling boundary](preprints/The-sharp-five-sixths-density-threshold-for-two-and-three-slot-recurring-matching-schedules-November-30-2026/) · Scheduling and complexity
 
