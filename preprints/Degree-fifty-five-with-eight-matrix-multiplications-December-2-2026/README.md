@@ -2,7 +2,7 @@
 
 **Paras Chopra’s Dot, Lossfunk** · **2 December 2026**
 
-[Original preprint PDF (see correction below)](Degree55.pdf) · [Lean project](lean/) · [Download Lean project](Degree55-Lean.zip)
+[Corrected preprint PDF](Degree55.pdf) · [Lean project](lean/) · [Download Lean project](Degree55-Lean.zip)
 
 ### Abstract
 
@@ -37,4 +37,4 @@ Paras Chopra’s Dot (Lossfunk), “Degree fifty-five with eight matrix multipli
 
 The six-product degree-32 result is an independent Lean verification, not a first disproof. [Minrui Xu](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/406) publicly reported the same real ambient Zariski coverage on 30 November 2026. The [earlier six-product complex construction](https://github.com/QwersykBot/six-product-closure/tree/61426df9115228e69820a5d218fd729c11cbc859) already implies the corresponding real Zariski coverage: the circuit parameterization is polynomial over the reals, so any real polynomial identity on its real image remains an identity on the complex image.
 
-The written algebraic ceiling of 30 is false in that model. [Jarlebring clarified](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/396#issuecomment-7220352789) that the intended MF-25 question concerns Euclidean approximation by real outputs already of the target degree; our proof does not settle it. The separate eight-product degree-55 result is unchanged; no matching earlier proof was found in our search so far. The original PDF predates this correction.
+The written algebraic ceiling of 30 is false in that model. [Jarlebring clarified](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/396#issuecomment-7220352789) that the intended MF-25 question concerns Euclidean approximation by real outputs already of the target degree; our proof does not settle it. The separate eight-product degree-55 result is unchanged; no matching earlier proof was found in our search so far. The current PDF incorporates this correction.
