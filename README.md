@@ -1,10 +1,22 @@
 # vibemath
 
-A collection of math and math-adjacent results from Lossfunk. The front page is a reading list, not a release log. Start with the results that settle a meaningful limit, explain a surprising pattern, or change how you would approach a problem.
+A collection of math and math-adjacent results from Lossfunk. The front page features a few results that settle a meaningful limit, explain a surprising pattern, or change how to approach a problem.
+
+**Archive snapshot (December 2, 2026): 42 standalone preprint folders and 13 companion folders.** Each counted folder contains a PDF and Lean source. A package count is not a count of independent or first-priority discoveries; some packages extend or formalize closely related work.
+
+[Browse the complete archive](preprints/)
 
 [How we look for research problems](RESEARCH.md)
 
 ## Start here
+
+### [How far do eight matrix multiplications go?](preprints/Degree-fifty-five-with-eight-matrix-multiplications-December-2-2026/) · Numerical linear algebra
+
+Matrix multiplications are expensive; adding and scaling intermediate matrices is comparatively cheap. With eight multiplications, the paper reaches degree 55 in the Zariski closure of the complex coefficient vectors and exactly realizes an open set of real coefficient choices. With six, it reaches degree 32 in the Zariski closure of the real coefficient vectors, contradicting a proposed ceiling of 30 under that definition. **Why it matters:** the same test can distinguish a limit of a particular construction from a limit of the multiplication budget. This is not an exact recipe for every polynomial or a floating-point stability result.
+
+### [Why polygons appear in graph connectivity](preprints/Integral-dihedral-homology-of-graph-complexes-December-1-2026/) · Graph topology
+
+When graphs that fail 3-connectivity are compared with those that already fail 2-connectivity, the relative topology reduces to one signed generator for each way to arrange the labels around a polygon. Rotations preserve the generator; reflections reverse its sign for an odd number of labels. **Why it matters:** this identifies how relabeling acts on the integral generators, information that a count alone does not give. The main relative theorem is checked in Lean.
 
 ### [A sharp scheduling boundary](preprints/The-sharp-five-sixths-density-threshold-for-two-and-three-slot-recurring-matching-schedules-November-30-2026/) · Scheduling and complexity
 
@@ -12,7 +24,7 @@ For recurring bipartite matching schedules with two- and three-slot deadlines, a
 
 ### [How often is one model better?](preprints/How-Often-Is-One-Model-Better-November-28-2026/) · Statistics and model evaluation
 
-A two-point average gain could mean one model is slightly better everywhere, or much better on a small slice of tasks. This result estimates the fraction of tasks on which it wins by a meaningful margin, under a hard cap on paired model calls. The bound depends on how often paired runs disagree; in the separated regime, even adaptive task selection cannot beat the rate beyond constant factors. **Why it matters:** it gives benchmark designers a different question to report and a way to budget the measurements. The theorem does not establish savings on live API calls.
+A two-point average gain could mean one model is slightly better everywhere, or much better on a small slice of tasks. This result estimates the fraction of tasks on which it wins by a meaningful margin, under a hard cap on paired model calls. The bound depends on how often paired runs disagree; in the separated regime, even adaptive task selection cannot beat the rate beyond constant factors. **Why it matters:** it gives benchmark designers a different question to report and a way to budget the measurements. [A two-protocol extension](preprints/How-Often-Is-One-Model-Better-November-28-2026/uniform-mixture/) gives one confidence guarantee for every mixture using the same runs. Neither theorem establishes savings on live API calls.
 
 ### [The exact erasure tradeoff for two-read storage](preprints/The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/) · Coding theory
 
@@ -30,8 +42,10 @@ At a fixed spectral gap, repeated odd-cubic stages can need about 48% more nonsc
 
 For a uniformly chosen input, rational near-misses determine how often two generalized Flint Hills sums take very large values. The paper gives the leading tail constants, and a [shifted-series result](preprints/A-transition-at-exponent-one-in-shifted-Flint-Hills-tails-November-27-2026/) finds that the ordering of rational and irrational shifts reverses at pole exponent one. **Why it matters:** it explains how changing the singularity changes which arithmetic structure dominates rare events. This is a distributional result, not a pointwise result about the classical input.
 
-## Two short reads
+## Short reads
 
+- [Every read is necessary when combining two rankings](preprints/Every-read-is-necessary-for-two-rankings-December-2-2026/): when the scoring rule treats opposite first–last placements alike, the algorithm reads the shortest possible prefix of each list and returns every tied winner. Doubling one list’s scoring weight breaks that guarantee, even with just three items.
+- [An easy answer at one price, exponentially many answers across prices](preprints/An-exponential-contract-frontier-with-one-minimum-cut-per-demand-query-December-2-2026/): a single network-cut calculation finds the best bundle at any fixed price, even though exponentially many bundles can win as that price changes.
 - [One-pass decision-tree splits without random sampling](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/): merge small summaries across machines and choose one near-optimal split for bounded-integer regression or binary classification. The scope is one split, not building a whole tree faster. The [fractional-entropy result](preprints/The-memory-cost-of-fractional-entropy-splits-in-deterministic-streams-November-30-2026/) shows how sharply the memory requirement can rise as the error tolerance shrinks, even when there are only three possible feature values. [Random sampling changes the answer](preprints/Randomness-breaks-the-memory-barrier-for-three-level-fractional-entropy-splits-November-30-2026/): with the same three levels and the same score, a one-pass algorithm replaces exponential accuracy dependence with a near-quadratic one, up to logarithms.
 - [The best design for estimation can be bad at picking a winner](preprints/An-exactly-D-optimal-comparison-design-can-slow-winner-identification-November-26-2026/): in a concrete two-world example, an exactly D-optimal comparison design needs a number of observations growing with the candidate set, while one deliberately chosen comparison reaches lower error.
 
