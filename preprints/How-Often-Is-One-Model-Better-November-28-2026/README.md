@@ -41,3 +41,21 @@ Mathlib is pinned at c44e0c8ee63ca166450922a373c7409c5d26b00b. The three declara
       month  = nov,
       note   = {Lossfunk preprint, November 28, 2026; Lean 4 formalization}
     }
+
+## Applications of the result
+
+### Exact model-gain audit with fewer prediction reads
+
+**Archived replay, 3 December 2026.** On the [PromptEval MMLU panel](https://huggingface.co/datasets/PromptEval/PromptEval_MMLU_correctness), test exactly which of 14,042 questions improve by strictly more than five percentage points from base to instruct, over the 100 archived prompts per model. Each correct instruct answer or incorrect base answer casts a positive vote. Once the audit has 106 positive votes or 95 negative votes, the unseen answers cannot change the decision. An adaptive policy uses only the answers already seen for that question to decide which model to query next. It needs no calibration set.
+
+| Four replay orders, mean reads | Llama 3 8B | Gemma 7B |
+| --- | ---: | ---: |
+| Read every answer | 2,808,400 | 2,808,400 |
+| Alternate models, independent prompt orders | 2,449,407 | 2,276,224 |
+| Better fixed order (read base model first) | 1,879,394 | 1,891,870 |
+| Zero-calibration adaptive order | 1,554,246 | 1,511,465 |
+| Saving vs better fixed order | 17.3% | 20.1% |
+
+Every method returned the exact full-panel label for every question. Pairing prompts did not materially reduce reads relative to alternating independent orders. In a separate held-out test, training prompt-specific probabilities did not clear the benchmark’s improvement bar, and zero calibration performed better. This is a finite-archive audit inspired by the preprint’s question, not a test of the Lean confidence-interval procedure or of new prompts. No live calls ran; fewer reads need not mean lower latency when API calls can be batched.
+
+[Reproduction ZIP: audit, baselines, and result logs](applications/prompteval-adaptive-replay.zip)
