@@ -1,0 +1,82 @@
+CASE hour-2023-150 817
+sites=817 rows=278789 atoms=243078 xlevels=18116 distinct_n=117 common_denominator_bits=366
+exact pair1 ms 1000.13; exact pair4 ms 301.159; exact sweep ms 342.538; exact sweep4 ms 146.54
+certified sweep median ms 43.8257 certified batch median ms 51.0227 dense-grid median ms 156.323 certified sweep4 median ms 31.8477 dense-grid4 median ms 94.5737 certified adjacencies 816/816 exact leader 1 max bound row 0.0491495
+pairs median ms 1032.58584 all 1008.06381 1011.42446 1032.58584 1040.91627 1057.19719
+pair-hybrid median ms 1018.20084 all 987.962522 1012.91384 1018.20084 1057.60522 1064.64228
+pair-hybrid-4 median ms 285.126354 all 280.961931 284.432969 285.126354 295.034376 297.75211
+cdf-sweep median ms 60.592879 all 59.950727 60.41799 60.592879 64.715555 67.142132
+cdf-batch median ms 72.253872 all 65.848368 68.079679 72.253872 72.924656 83.801501
+dense-support median ms 258.428967 all 249.819223 257.387994 258.428967 263.37861 263.682153
+dense-support-4 median ms 157.440037 all 153.574478 156.315459 157.440037 160.506406 166.340165
+cdf-sweep-4 median ms 40.928801 all 33.053241 39.89946 40.928801 42.702219 50.073798
+max row-score error 0.000142543577 exact-medoid 06-085-0005 distance_sum 1.82372408e+09
+CASE hour-2022-150 755
+sites=755 rows=258527 atoms=215765 xlevels=15149 distinct_n=111 common_denominator_bits=400
+exact pair1 ms 801.848; exact pair4 ms 257.374; exact sweep ms 283.798; exact sweep4 ms 141.629
+certified sweep median ms 36.075 certified batch median ms 39.0137 dense-grid median ms 116.353 certified sweep4 median ms 25.4008 dense-grid4 median ms 83.7365 certified adjacencies 754/754 exact leader 1 max bound row 0.0578923
+pairs median ms 841.675952 all 834.149127 839.597455 841.675952 858.850041 881.010858
+pair-hybrid median ms 848.740813 all 823.935662 828.93281 848.740813 888.12586 905.611403
+pair-hybrid-4 median ms 242.742685 all 226.388064 239.273469 242.742685 247.267641 248.850772
+cdf-sweep median ms 52.316337 all 51.903541 52.163333 52.316337 56.525763 57.734438
+cdf-batch median ms 59.721098 all 55.482794 56.81234 59.721098 60.095342 60.858821
+dense-support median ms 208.954648 all 206.12429 207.237642 208.954648 216.219436 216.588599
+dense-support-4 median ms 117.472123 all 112.918595 113.374558 117.472123 121.198015 124.062542
+cdf-sweep-4 median ms 30.310984 all 27.146763 28.816003 30.310984 35.89603 41.034982
+max row-score error 0.000121555291 exact-medoid 55-027-0001 distance_sum 1.41898442e+09
+CASE 2023-150 831
+sites=831 rows=283449 atoms=111981 xlevels=1202 distinct_n=118 common_denominator_bits=366
+exact pair1 ms 499.873; exact pair4 ms 157.119; exact sweep ms 158.915; exact sweep4 ms 75.8794
+exact dense support ms 98.0997; exact dense4 ms 83.6957
+certified sweep median ms 23.516 certified batch median ms 24.3338 dense-grid median ms 24.8884 certified sweep4 median ms 21.0458 dense-grid4 median ms 22.096 certified adjacencies 830/830 exact leader 1 max bound row 0.0499731
+pairs median ms 502.345604 all 500.477333 500.98401 502.345604 511.99395 521.228321
+pair-hybrid median ms 493.312964 all 471.718705 485.943378 493.312964 513.750721 528.643756
+pair-hybrid-4 median ms 142.335106 all 139.516081 139.765926 142.335106 144.031562 150.026632
+cdf-sweep median ms 30.948368 all 30.368504 30.614742 30.948368 33.943014 40.877197
+cdf-batch median ms 30.945596 all 29.582148 30.114342 30.945596 31.449279 32.939333
+dense-support median ms 32.999175 all 31.581436 31.827392 32.999175 33.516085 37.424962
+dense-support-4 median ms 31.101789 all 30.813266 30.856803 31.101789 31.447065 60.047532
+cdf-sweep-4 median ms 20.834893 all 18.120143 18.126945 20.834893 22.049677 22.18571
+max row-score error 4.17451374e-05 exact-medoid 06-085-0005 distance_sum 1.84250443e+09
+CASE 2022-150 771
+sites=771 rows=264475 atoms=95770 xlevels=802 distinct_n=111 common_denominator_bits=408
+exact pair1 ms 426.972; exact pair4 ms 129.157; exact sweep ms 148.093; exact sweep4 ms 64.4839
+exact dense support ms 63.7136; exact dense4 ms 55.5698
+certified sweep median ms 21.1419 certified batch median ms 21.4787 dense-grid median ms 17.8297 certified sweep4 median ms 15.1129 dense-grid4 median ms 17.3199 certified adjacencies 770/770 exact leader 1 max bound row 0.0591062
+pairs median ms 400.613695 all 391.828248 391.901828 400.613695 404.225694 404.614873
+pair-hybrid median ms 393.693797 all 380.16112 386.121489 393.693797 395.738237 447.536629
+pair-hybrid-4 median ms 114.123491 all 112.192062 112.302605 114.123491 123.339142 144.154186
+cdf-sweep median ms 27.087068 all 26.04392 26.296044 27.087068 27.206788 28.424997
+cdf-batch median ms 27.329629 all 27.042041 27.304684 27.329629 27.651232 29.163289
+dense-support median ms 24.407641 all 23.418274 23.664603 24.407641 25.031015 27.822096
+dense-support-4 median ms 23.964992 all 22.306101 23.08389 23.964992 26.279069 36.697153
+cdf-sweep-4 median ms 16.827592 all 16.153063 16.214067 16.827592 18.787193 18.834723
+max row-score error 3.25022265e-05 exact-medoid 55-027-0001 distance_sum 1.47332391e+09
+CASE 2023-360 280
+sites=280 rows=101570 atoms=38934 xlevels=915 distinct_n=6 common_denominator_bits=45
+exact pair1 ms 50.5922; exact pair4 ms 19.2122; exact sweep ms 36.5886; exact sweep4 ms 18.8283
+exact dense support ms 25.3963; exact dense4 ms 24.0219
+certified sweep median ms 8.96098 certified batch median ms 7.88437 dense-grid median ms 8.05517 certified sweep4 median ms 6.77271 dense-grid4 median ms 8.30163 certified adjacencies 279/279 exact leader 1 max bound row 0.0167982
+pairs median ms 57.061229 all 56.133843 56.893238 57.061229 58.402468 67.251475
+pair-hybrid median ms 52.487111 all 50.583006 50.930906 52.487111 52.969096 57.442067
+pair-hybrid-4 median ms 18.552791 all 17.938963 18.082778 18.552791 18.730516 37.450526
+cdf-sweep median ms 9.566318 all 9.258728 9.545597 9.566318 9.583905 13.245168
+cdf-batch median ms 9.452067 all 9.123627 9.156707 9.452067 10.350862 12.348767
+dense-support median ms 10.405022 all 9.824565 10.056611 10.405022 10.497791 11.332127
+dense-support-4 median ms 15.591825 all 9.80101 10.809376 15.591825 18.506742 24.391588
+cdf-sweep-4 median ms 7.492619 all 6.99784 7.17201 7.492619 7.755872 9.936703
+max row-score error 1.58663606e-05 exact-medoid 51-650-0008 distance_sum 611774794
+CASE 2023-150 32
+sites=32 rows=11106 atoms=4082 xlevels=386 distinct_n=22 common_denominator_bits=116
+exact pair1 ms 1.00207; exact pair4 ms 0.941187; exact sweep ms 4.78554; exact sweep4 ms 4.19995
+exact dense support ms 6.33564; exact dense4 ms 10.6933
+certified sweep median ms 1.04004 certified batch median ms 1.08969 dense-grid median ms 0.962238 certified sweep4 median ms 1.05826 dense-grid4 median ms 1.1026 certified adjacencies 31/31 exact leader 1 max bound row 0.00112636
+pairs median ms 1.058902 all 0.998062 1.018853 1.058902 1.066634 1.073554
+pair-hybrid median ms 1.108207 all 1.075408 1.101797 1.108207 1.307233 4.462219
+pair-hybrid-4 median ms 0.740637 all 0.65518 0.688008 0.740637 0.903951 1.466683
+cdf-sweep median ms 1.662785 all 1.173193 1.642835 1.662785 1.675695 1.823606
+cdf-batch median ms 1.800511 all 1.751027 1.765759 1.800511 1.808653 5.229617
+dense-support median ms 1.16396 all 1.127375 1.149838 1.16396 1.166183 1.187044
+dense-support-4 median ms 1.087616 all 1.06361 1.085672 1.087616 1.276828 1.280218
+cdf-sweep-4 median ms 1.294164 all 0.994662 1.127786 1.294164 1.342021 1.500893
+max row-score error 4.97311703e-08 exact-medoid 01-003-0010 distance_sum 64711550.9
