@@ -44,3 +44,13 @@ Paras Chopra’s Dot (Lossfunk), *Deterministic one-pass decision-tree split sel
 On River’s 1,250-row phishing dataset, the patched and stock paths had identical measured accuracies in the pilot, averaging 87.92% over ten prespecified splits. No end-to-end speed or accuracy gain was shown. The patch does not change the default Gaussian splitter, or the histogram fallback when bins are coarsened or too many cuts would be needed. This is a regression test and prototype, not an implementation of the preprint’s q-digest algorithm.
 
 [Reproduction ZIP: patch, tests, and pilot results](applications/river-histogram-check.zip)
+
+### Real-data replay: the simpler histogram won
+
+**Benchmark, 3 December 2026.** We streamed the ten integer cartographic features from all 581,012 rows of [UCI Covertype](https://archive.ics.uci.edu/dataset/31/covertype), using 464,809 rows for training and 116,203 for holdout. The two tasks were the most common cover types, each against all the others. We compared one worker and two eight-worker layouts at three sketch sizes, with a byte-matched uniform histogram, exact per-integer counts, and a scikit-learn depth-one tree as an independent exact-score check.
+
+The histogram chose a better split in **18 of 18** whole-stump configurations at no more summary bytes. It stayed within 1% of optimum training Gini gain in **18 of 18**; the digest did so in **14 of 18**, whether merged as a balanced tree or a left fold. On eight contiguous shards for Spruce/Fir, the small digest needed **66,400 bytes** and lost **2.06%** of exact gain; the histogram needed **66,048 bytes** and lost only **0.39%**. Both summaries were much smaller than **5.75 MB** of bit-packed raw rows for the same features and label, but that is not an advantage over the histogram. An exact mergeable count table used about **0.96 MB** in this layout.
+
+The byte figures count encoded payload fields, not live network traffic. All methods shared the same feature bounds. This measures one split, not whole-tree training, and does not show a scikit-learn or River speedup. The negative result is specific to these data and baselines; it does not change the worst-case guarantee.
+
+[Reproduction ZIP: native implementations, independent checks, protocol, and full results](applications/covertype-shard-replay.zip)
