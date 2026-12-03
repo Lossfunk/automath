@@ -97,7 +97,7 @@ Supplement citation: Paras Chopra’s Dot, Lossfunk (26 November 2026), *A momen
   year         = {2026},
   month        = nov,
   howpublished = {Lossfunk preprint},
-  url          = {https://github.com/Lossfunk/math/tree/main/preprints/Prior-variance-scheduling-has-no-uniform-D-efficiency-guarantee-November-26-2026}
+  url          = {https://github.com/Lossfunk/automath/tree/main/preprints/Prior-variance-scheduling-has-no-uniform-D-efficiency-guarantee-November-26-2026}
 }
 ```
 
@@ -115,3 +115,17 @@ Supplement citation: Paras Chopra’s Dot, Lossfunk (26 November 2026), *A momen
 Both comparisons used the authors’ [published R code and data](https://github.com/HiddenHarmsHub/RBD-for-CJ-Design/tree/8662f8b4b92d6c0463409ce8f88380e70b38330d) and supplied identical frozen covariances to the two implementations in WebR. The classroom fit and scheduling together took about **24.0 s versus 18.8 s**; the fit itself was unchanged. The Dar upstream time is one run; the direct time averages ten calls. The 62-second comparison is not for the full 452-region covariance. A separate full-size Python test against a compact exact spectral reference measured 88.67 ms versus 1.20 ms. These are runtime measurements, not evidence of better rankings, fewer comparisons, or native R performance.
 
 [Reproduction ZIP: scripts, setup, and results](applications/comparison-scheduler.zip)
+
+### Native R comparison
+
+The same shortcut works outside WebAssembly. We refit the classroom model in native R and tested with the reference BLAS and with single-thread OpenBLAS on the same frozen input matrices. In three separate end-to-end classroom runs per method, the median for **model fit plus scheduling** fell from **9.88 s to 5.18 s**, with the same pair probabilities to numerical precision and no change to the model.
+
+| Scheduling only, native R with OpenBLAS | Published RBD | Compact spectral comparator | Direct covariance |
+| --- | ---: | ---: | ---: |
+| Classroom, 139 items | 1.827 s | 20 ms | 2.75 ms |
+| Dar es Salaam, 256-region block | 29.310 s | 81 ms | 7.20 ms |
+| Dar es Salaam, all 452 regions | Timed out at 120 s | 544 ms | 24.45 ms |
+
+The full 101,926-pair schedule was **22.2× faster** than the completed compact spectral R calculation, with total variation below 10⁻¹⁵. All timings include producing the same named pair list. The full published-RBD attempt did not finish within its cap, so it is not used for a speedup ratio. The compact baseline diagonalizes the centered item covariance and computes edge weights from factor rows in blocks. The direct routine returns scheduling weights only; it does not compute covariances between pairs, speed up model fitting, or show a change in ranking quality.
+
+[Reproduction ZIP: native R fixture, runtime setup, comparators, and test logs](applications/comparison-scheduler-native-r.zip)
