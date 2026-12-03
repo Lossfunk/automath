@@ -32,3 +32,20 @@ Over a field of characteristic (p), take (P=p^a) and (f(z)=F(z^P)), with arbitra
   url = {https://github.com/Lossfunk/vibemath/tree/main/preprints/Two-rank-Frobenius-reduction-for-matrix-Frechet-derivatives-December-1-2026}
 }
 ```
+
+## Applications of the result
+
+### A faster exact calculation of the Jordan partition
+
+**Benchmark, 3 December 2026.** The complete list of ranks of successive powers determines the Jordan partition. In a 91,392-dimensional characteristic-two example, the verified reduction needs at most two ranks of dimension 357 per power. The C++ baseline also uses exact arithmetic: it automatically splits the original matrix into degree-residue blocks and then runs the same bit-packed elimination as the smaller-rank path.
+
+| Input polynomial F, original dimension | Exact graded baseline | Two-rank method |
+| --- | ---: | ---: |
+| z² + z³, 22,848 | 59.78 ms | 0.902 ms |
+| z² + z³ + z⁵ + z⁷, 22,848 | 87.80 ms | 1.280 ms |
+| z² + z³, 91,392 | 409.20 ms | 0.861 ms |
+| z² + z³ + z⁵ + z⁷, 91,392 | 580.10 ms | 1.193 ms |
+
+The full rank lists and partitions matched on all benchmark cases. The reduction was much less dramatic in the small examples. This is a specialist symbolic computation in characteristic two with aligned block sizes, not a general matrix speedup or a benchmark against Sage or other algebra systems.
+
+[Reproduction ZIP: reference implementation, exact comparators, and logs](applications/frobenius-rank-replay.zip)
