@@ -129,3 +129,11 @@ The same shortcut works outside WebAssembly. We refit the classroom model in nat
 The full 101,926-pair schedule was **22.2× faster** than the completed compact spectral R calculation, with total variation below 10⁻¹⁵. All timings include producing the same named pair list. The full published-RBD attempt did not finish within its cap, so it is not used for a speedup ratio. The compact baseline diagonalizes the centered item covariance and computes edge weights from factor rows in blocks. The direct routine returns scheduling weights only; it does not compute covariances between pairs, speed up model fitting, or show a change in ranking quality.
 
 [Reproduction ZIP: native R fixture, runtime setup, comparators, and test logs](applications/comparison-scheduler-native-r.zip)
+
+### Draw pairs without building the table
+
+A separate native R/C prototype samples pairs with replacement directly from the covariance schedule. It uses the contrast variances to a random anchor to propose pairs and then accepts them in proportion to their original contrast weights. For a positive semidefinite covariance, the accepted probabilities match the full schedule in exact arithmetic. Reconstruction from the numerical sampler matched the enumerated Dar probabilities to within 7 × 10⁻¹⁶ total variation at the checked anchors. This prototype is not an additional Lean theorem.
+
+From the same 452-region Dar covariance, **700 draws with fresh setup** took **0.120 ms instead of 1.333 ms** against a native direct-weight alias sampler; the number of contrast evaluations fell from 101,926 to a median of 3,238. The retained sampler state was **9.3 KB instead of 1.22 MB**, excluding the unchanged input covariance, temporary allocations, and output. When a full table was already built, it was faster to reuse it: **0.020 ms** for 700 draws. The largest cold batch (75,000 draws) also favored the full table. These are sampling-stage measurements, not an improvement to model fitting or to which pairs are assigned.
+
+[Reproduction ZIP: samplers, numerical checks, and batch-size sweep](applications/comparison-scheduler-on-demand.zip)
