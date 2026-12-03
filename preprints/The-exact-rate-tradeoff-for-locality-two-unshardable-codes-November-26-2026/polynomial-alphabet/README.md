@@ -34,3 +34,19 @@ From this folder in a checkout of the collection, enter the lean directory and r
       howpublished = {Lossfunk preprint supplement},
       url = {https://github.com/Lossfunk/math/tree/main/preprints/The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/polynomial-alphabet}
     }
+
+## Applications of the result
+
+### A two-read archive with a verifiable failure policy
+
+**Prototype, 3 December 2026.** When an archive needs cheap individual reads while intact but wants to rule out isolated data loss below the recovery threshold, systematic and all-or-nothing Reed–Solomon occupy opposite ends of the tradeoff. We encoded the first 1 MiB of the [public UCI Covertype ZIP](https://archive.ics.uci.edu/dataset/31/covertype) into 36 stored blocks under three equal-sized RS designs. We fetched each of the 32 source blocks via actual localhost HTTP range requests, with an empty cache for each item.
+
+| Design | Healthy reads per item | Healthy transfer per item | Minimum source blocks undetermined with 31 of 36 stored blocks available |
+| --- | ---: | ---: | ---: |
+| Systematic RS | 1 | 32 KiB | 1 |
+| Two-read design | 2 | 64 KiB | 5 |
+| All-or-nothing RS | 32 | 1 MiB | 32 |
+
+Every design recovers the full data from any 32 available blocks. The two-read design uses **16× less transfer than all-or-nothing** on a healthy individual read, while enforcing the best possible two-read guarantee against isolated loss at this size. It uses twice the healthy traffic of systematic RS; it is an intermediate option, not a replacement for ordinary storage. The exact recovered bytes were checked for all 32 healthy reads and for seeded full reconstructions; the archive includes independent rank audits and an exhaustive small instance. No cloud timing, corruption tolerance, or encryption claim.
+
+[Reproduction ZIP: implementation, range-read demo, and verification results](applications/two-read-archive-demo.zip)
