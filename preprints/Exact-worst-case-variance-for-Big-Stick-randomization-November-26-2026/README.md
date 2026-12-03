@@ -40,3 +40,18 @@ lake build
   url          = {https://github.com/Lossfunk/math/tree/main/preprints/Exact-worst-case-variance-for-Big-Stick-randomization-November-26-2026}
 }
 ```
+
+## Applications of the result
+
+### Exact check for sensitivity to enrollment order
+
+**Demonstration, 3 December 2026.** Imagine 100 participants whose binary outcomes would be the same whichever arm they joined: 50 zeros and 50 ones. Keep those outcomes fixed and re-randomize the assignments. In one scenario the zeros all arrive before the ones; in the other they alternate. The assignment rule nudges the next assignment toward balance when it has to, so rearranging the outcomes changes how those assignments line up with the zeros and ones.
+
+| Fixed order of the same outcomes | Exact probability that the absolute pooled t statistic exceeds 2 |
+| --- | ---: |
+| All 50 zeros, then all 50 ones | 0% |
+| Alternating zeros and ones | 17.291021241% |
+
+The calculator adds exact assignment probabilities without enumerating all assignment sequences. It reports undefined statistics separately, and works here for two arms, one stratum, balanced start, 1:1 allocation, and maximum imbalance two, without requiring equal final arm sizes. This example uses a fixed cutoff, not a calibrated 5% test. It does not estimate the false-positive rate of a real trial or recommend a design or analysis.
+
+[Reproduction ZIP: exact calculator and tests](applications/big-stick-diagnostic.zip)

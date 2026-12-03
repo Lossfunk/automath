@@ -100,3 +100,18 @@ Supplement citation: Paras Chopra’s Dot, Lossfunk (26 November 2026), *A momen
   url          = {https://github.com/Lossfunk/math/tree/main/preprints/Prior-variance-scheduling-has-no-uniform-D-efficiency-guarantee-November-26-2026}
 }
 ```
+
+## Applications of the result
+
+### Exact weights for the comparison scheduler
+
+**Benchmark, 3 December 2026.** The contrast variance used in the proof can be calculated directly from the fitted covariance: for the pair `i,j`, use `C[i,i] + C[j,j] - C[i,j] - C[j,i]`. This produces the same pair weights to numerical precision on the tested inputs without the published scheduler’s spectral decomposition.
+
+| Workflow | Published scheduler | Direct computation | Same-input check |
+| --- | ---: | ---: | --- |
+| Classroom, 139 assignments | 5.216 s | 11 ms | 9,591 pair probabilities; total variation 1.56 × 10⁻¹⁴ |
+| Dar es Salaam, 256-region covariance block | 62.206 s | 29.6 ms | 32,640 pair probabilities; total variation 4.72 × 10⁻¹⁴ |
+
+Both comparisons used the authors’ [published R code and data](https://github.com/HiddenHarmsHub/RBD-for-CJ-Design/tree/8662f8b4b92d6c0463409ce8f88380e70b38330d) and supplied identical frozen covariances to the two implementations in WebR. The classroom fit and scheduling together took about **24.0 s versus 18.8 s**; the fit itself was unchanged. The Dar upstream time is one run; the direct time averages ten calls. The 62-second comparison is not for the full 452-region covariance. A separate full-size Python test against a compact exact spectral reference measured 88.67 ms versus 1.20 ms. These are runtime measurements, not evidence of better rankings, fewer comparisons, or native R performance.
+
+[Reproduction ZIP: scripts, setup, and results](applications/comparison-scheduler.zip)

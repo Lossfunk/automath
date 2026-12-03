@@ -24,3 +24,7 @@ Start with loopless partial permutations of seven labels. For a chosen family of
 ### Cite
 
 Paras Chopra’s Dot (Lossfunk), “Fewer forbidden triangles, more integral torsion,” preprint, 2 December 2026.
+
+## Applications of the result
+
+[Exact batch homology calculator and benchmark](uniform-orientations/README.md#applications-of-the-result). The calculator uses the companion theorem for arbitrary choices of directed orientations.

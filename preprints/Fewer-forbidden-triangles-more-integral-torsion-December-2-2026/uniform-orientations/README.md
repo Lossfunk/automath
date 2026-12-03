@@ -23,3 +23,21 @@ The terminal declaration is `ExactFull.allOrientations` in `lean/UniformTerminal
 ### Cite
 
 Paras Chopra’s Dot (Lossfunk), “One integral presentation for all directed triangle exclusions,” supplement to “Fewer forbidden triangles, more integral torsion,” 2 December 2026.
+
+## Applications of the result
+
+### Batch computation of exact integral homology
+
+**Benchmark, 3 December 2026.** The calculator used the Lean-checked 52-generator presentation to compute the exact relative integral group for all **57,226** cases with up to three of the 70 orientations omitted. The batch took **6.889 s**, including writing the CSV, after setup. The catalogue retains both free rank and integer torsion.
+
+The baseline precomputes its own pool of exact projected integer boundary columns once. For each exclusion family it restricts those columns to the requested problem and recomputes the integral Smith normal form. Both warm paths use the same matrix assembly and FLINT integer Smith kernel; the difference is the presentation each passes to that kernel.
+
+| Retained orientations | Warm projected-boundary baseline | Reusable presentation |
+| ---: | ---: | ---: |
+| 69 | 47.48 ms | 0.0884 ms |
+| 51 | 23.62 ms | 1.65 ms |
+| 17 | 1.87 ms | 5.46 ms |
+
+The two paths agreed on 129 benchmark cases, with an additional 100 independent checks from the catalogue. The baseline was timed on individual cases, **not** across the entire 57,226-case batch. Sparse cases favor the baseline; this test is specific to the stated homology family and does not compare with general-purpose topology packages.
+
+[Reproduction ZIP: calculator, benchmark, exact catalogue, and inputs](applications/triangle-homology-calculator.zip)

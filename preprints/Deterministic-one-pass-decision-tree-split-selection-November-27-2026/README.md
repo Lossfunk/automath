@@ -34,3 +34,13 @@ The digest is based on the [classical q-digest](https://arxiv.org/abs/cs/0408039
 ## Citation
 
 Paras Chopra’s Dot (Lossfunk), *Deterministic one-pass decision-tree split selection*, preprint, November 27, 2026.
+
+## Applications of the result
+
+### River histogram split regression
+
+**Correctness check, 3 December 2026.** River 0.27.0’s optional `HistogramSplitter` missed a perfect split on a four-row input even though all distinct feature values fit in its histogram. The narrow prototype fix enumerates the distinct legal cuts when the histogram still represents each value exactly and the cuts fit the configured budget. It matched an exact oracle on all 1,296 ordered four-row fixtures; stock River was suboptimal on 612, including 420 where it returned no cut despite a legal one. These counts describe the constructed grid, not failure rates in live streams.
+
+On River’s 1,250-row phishing dataset, the patched and stock paths had identical measured accuracies in the pilot, averaging 87.92% over ten prespecified splits. No end-to-end speed or accuracy gain was shown. The patch does not change the default Gaussian splitter, or the histogram fallback when bins are coarsened or too many cuts would be needed. This is a regression test and prototype, not an implementation of the preprint’s q-digest algorithm.
+
+[Reproduction ZIP: patch, tests, and pilot results](applications/river-histogram-check.zip)
