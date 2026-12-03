@@ -45,3 +45,13 @@ The project pins Mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The head
   note   = {Lossfunk preprint, November 28, 2026; Lean 4 formalization}
 }
 ```
+
+## Applications of the result
+
+### What the top three missed on Eurovision jury ballots
+
+**Historical replay, 3 December 2026.** Consider a hypothetical shortlist of Croatia, Israel and Ukraine, the top three by the 2024 public vote. On 60 complete ballots from 12 national juries with no song in the final, **41 of 60** ranked omitted Switzerland above all three. The public top five includes Switzerland; its strongest omission was Italy at **8 of 60**. This audits a defined jury panel. It is not a claim about the public's preferences or an official Eurovision shortlist.
+
+Across 924 overlapping splits of six countries for training and six for testing, choosing a one-song swap on training ballots reduced the largest omitted group on 921 held-out halves and tied on three. A simpler rank-sum swap tied the blocking-driven swap on 829 splits and beat it on 95. For auditing all omissions, finding each juror's favorite shortlisted song first used 1,440 pair comparisons, fewer than the tested learned challenger order at shortlist sizes three and five. The practical value is identifying a specific omission and auditing it cheaply; this replay does not show that the more elaborate selection method is better or test the formal worst-case lower bound.
+
+[Reproduction ZIP: audit script, baseline comparisons, and results](applications/eurovision-shortlist-audit.zip)
