@@ -50,3 +50,16 @@ From this folder in a checkout of the collection, enter the lean directory and r
 Every design recovers the full data from any 32 available blocks. The two-read design uses **16× less transfer than all-or-nothing** on a healthy individual read, while enforcing the best possible two-read guarantee against isolated loss at this size. It uses twice the healthy traffic of systematic RS; it is an intermediate option, not a replacement for ordinary storage. The exact recovered bytes were checked for all 32 healthy reads and for seeded full reconstructions; the archive includes independent rank audits and an exhaustive small instance. No cloud timing, corruption tolerance, or encryption claim.
 
 [Reproduction ZIP: implementation, range-read demo, and verification results](applications/two-read-archive-demo.zip)
+
+### Exact record reads on real web-archive captures
+
+A byte-addressed archive fetches indexed records, not fixed-size coding blocks. On two [public ArchiveBox test captures](https://github.com/ArchiveBox/archivebox-wacz-replay/tree/9f4ee79fe0c99755a2a0ad64b0bf3066486b62c7/tests/fixtures), contiguous block placement meant that losing five source blocks could make as few as **two indexed records** undetermined. A record-aware placement first puts several complete small records in every source block, then fills the gaps.
+
+| Capture | Indexed records | Minimum with contiguous placement | Minimum with record-aware placement |
+| --- | ---: | ---: | ---: |
+| Hacker News discussion | 511 | 2 | 41 |
+| Sweeting.me | 196 | 2 | 27 |
+
+Each minimum is over all 376,992 ways that five of 36 stored blocks could be unavailable. The coded payload was the same size; the placement added about 5.1 KB and 3.6 KB of compressed lookup metadata, respectively. The predicted cold payload transfer dropped slightly versus contiguous paired placement, but was still 1.71× and 1.64× ordinary WACZ range reads, respectively. The prototype reconstructed every indexed record byte-for-byte; the range counts are calculated, not browser timings. This protects the exact bytes in the modeled archive against isolated loss; it does not show how many pages or facts would disappear, or that operators demand this property.
+
+[Reproduction ZIP: record-aware packer, verification, and results](applications/wacz-record-placement.zip)
