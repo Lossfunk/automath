@@ -29,7 +29,7 @@ Over a field of characteristic (p), take (P=p^a) and (f(z)=F(z^P)), with arbitra
   year = {2026},
   month = dec,
   howpublished = {Lossfunk preprint},
-  url = {https://github.com/Lossfunk/vibemath/tree/main/preprints/Two-rank-Frobenius-reduction-for-matrix-Frechet-derivatives-December-1-2026}
+  url = {https://github.com/Lossfunk/automath/tree/main/preprints/Two-rank-Frobenius-reduction-for-matrix-Frechet-derivatives-December-1-2026}
 }
 ```
 
@@ -49,3 +49,18 @@ Over a field of characteristic (p), take (P=p^a) and (f(z)=F(z^P)), with arbitra
 The full rank lists and partitions matched on all benchmark cases. The reduction was much less dramatic in the small examples. This is a specialist symbolic computation in characteristic two with aligned block sizes, not a general matrix speedup or a benchmark against Sage or other algebra systems.
 
 [Reproduction ZIP: reference implementation, exact comparators, and logs](applications/frobenius-rank-replay.zip)
+
+### Stronger baseline: native Singular
+
+Singular can compute the same ranks without forming the rank matrix. For each power, it computes the vector-space dimension of the quotient by the two monomial truncations and that power, then subtracts it from the original dimension. The same quotient-dimension solver can also run inside the Lean-verified reduction.
+
+| Exponents of F, original dimension | Direct Singular | Reduced Singular | Reduced packed C++ |
+| --- | ---: | ---: | ---: |
+| 2, 3; 22,848 | 1.183 ms | 0.940 ms | 0.893 ms |
+| 2, 3, 5, 7; 22,848 | 5.063 ms | 1.737 ms | 1.267 ms |
+| 2, 3; 91,392 | 2.026 ms | 0.940 ms | 0.856 ms |
+| 2, 3, 5, 7; 91,392 | 11.567 ms | 1.780 ms | 1.400 ms |
+
+The entries are medians of five profiles, using the fastest tested Singular order and solver in each column. Full rank vectors matched across seven inputs, including three additional polynomials. On the larger four-term input, the reduction is **6.5× inside Singular**, or **8.3×** with the reduced C++ implementation versus direct Singular. The roughly 486× figure in the first benchmark is specific to the original bit-packed comparison. This did not benchmark Sage itself or measure downstream adoption.
+
+[Reproduction ZIP: Singular scripts, packed comparator, and all timings](applications/singular-rank-replay.zip)
