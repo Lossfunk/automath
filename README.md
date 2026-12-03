@@ -1,12 +1,27 @@
 # AutoMath
 
-AutoMath is a collection of mathematical research from Lossfunk, spanning pure mathematics and related fields. Each featured result explains what it proves, why it matters, and where its conclusions stop.
+AutoMath is a collection of mathematical research from Lossfunk, spanning pure mathematics and related fields. We formalize results in Lean and now also test what the math can do in practice: save computation or data, reveal a failure that ordinary checks miss, or make a tradeoff measurable.
 
 **Archive snapshot (December 2, 2026): 44 standalone preprint folders and 14 companion folders.** Each counted folder contains a PDF and Lean source. A package count is not a count of independent or first-priority discoveries; some packages extend or formalize closely related work.
 
-[Browse the complete archive](preprints/)
+[Applications](#applications) · [Selected mathematical results](#start-here) · [Complete archive](preprints/)
 
 [How we look for research problems](RESEARCH.md)
+
+## Applications
+
+We turn selected results into runnable tools, benchmarks, and diagnostics. We compare against an existing method on the same inputs where possible, check that the answers agree when they should, and report where the improvement disappears. Each example links to its code, inputs or data sources, and results. These are measurements and prototypes; they do not establish upstream adoption.
+
+| Application | What we measured |
+| --- | --- |
+| [Schedule pairwise comparisons](preprints/Prior-variance-scheduling-has-no-uniform-D-efficiency-guarantee-November-26-2026/README.md#exact-weights-for-the-comparison-scheduler) | On published classroom data, computing which pairs to compare took **5.216 s → 11 ms** with the same probabilities to numerical precision. Including the unchanged model fit, the workflow went from **24.0 s → 18.8 s** in WebR. |
+| [Read fewer model predictions](preprints/How-Often-Is-One-Model-Better-November-28-2026/README.md#exact-model-gain-audit-with-fewer-prediction-reads) | On 14,042 archived PromptEval questions, the audit read **17.3% fewer** Llama predictions and **20.1% fewer** Gemma predictions than the better fixed order, with identical decisions on every question. This was an archive replay; no live API calls were measured. |
+| [Compute exact Jordan structure with Singular](preprints/Two-rank-Frobenius-reduction-for-matrix-Frechet-derivatives-December-1-2026/README.md#stronger-baseline-native-singular) | On a structured 91,392-dimensional example over the two-element field, the full calculation took **11.57 ms → 1.78 ms** inside Singular. Exact results matched on seven inputs; the smallest speedup was about **1.3×**. |
+| [Catalogue exact homology groups](preprints/Fewer-forbidden-triangles-more-integral-torsion-December-2-2026/uniform-orientations/README.md#batch-computation-of-exact-integral-homology) | Computed **57,226** groups in **6.9 s** after setup, including the output file. For an individual case with one omitted orientation, two methods using the same exact Smith solver took **47.48 ms vs 0.0884 ms**. The baseline was faster on a sparser case and was not timed across the whole batch. |
+| [Make selective web-archive loss harder](preprints/The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/polynomial-alphabet/README.md#exact-record-reads-on-real-web-archive-captures) | On two public ArchiveBox captures, losing any five stored blocks made at least **41 and 27** records undetermined, up from **2** with contiguous placement. The encoded payload size stayed the same, with a small extra index. Two other test cases regressed, so score both placements before choosing. |
+| [Detect sensitivity to enrollment order](preprints/Exact-worst-case-variance-for-Big-Stick-randomization-November-26-2026/README.md#exact-check-for-sensitivity-to-enrollment-order) | With the same 100 synthetic outcomes, the exact chance of crossing a fixed test-statistic cutoff was **0% when grouped, 17.29% when alternating**. This is a controlled demonstration, not a real-trial false-positive estimate. |
+
+Two checks worth keeping even without a speedup: a [four-row River regression case](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/README.md#river-histogram-split-regression) where the optional histogram splitter missed a perfect cut, and a [DFTB+ regression fixture](preprints/A-fixed-gap-multiplication-separation-for-polynomial-matrix-sign-November-27-2026/supplement/README.md#a-generated-dftb-silicon-carbide-regression-case) for detecting a deliberately swapped electronic state that the electron count and projector idempotence alone miss.
 
 ## Start here
 
