@@ -54,3 +54,13 @@ The histogram chose a better split in **18 of 18** whole-stump configurations at
 The byte figures count encoded payload fields, not live network traffic. All methods shared the same feature bounds. This measures one split, not whole-tree training, and does not show a scikit-learn or River speedup. The negative result is specific to these data and baselines; it does not change the worst-case guarantee.
 
 [Reproduction ZIP: native implementations, independent checks, protocol, and full results](applications/covertype-shard-replay.zip)
+
+### Chronological replays: earlier bins are a strong baseline
+
+Two further datasets separate earlier rows for bin setup, middle rows for selecting the split, and later rows for checking accuracy. On [UCI Occupancy Detection](https://archive.ics.uci.edu/dataset/357/occupancy-detection), a histogram with at most 16 bins per feature kept **99.93%** of exact training gain and matched 99.31% holdout accuracy. It used 5,056 bytes of uploads, or 7,424 bytes including edge broadcasts to all eight workers. The smallest tested contiguous-shard digest within 1% of optimum gain used 12,144 bytes and kept **99.84%**.
+
+On the [Electricity stream](https://moa.cms.waikato.ac.nz/datasets/), at a 14,664-byte upload budget the earlier-range histogram kept **99.47%** of exact training gain, compared with **96.77%** for the digest. It won all ten matched eight-worker comparisons on training gain. The chosen exact and histogram splits both scored 54.88% on the later rows, the same as majority prediction; a separately tested 16-bin histogram made a different choice and scored 74.78%. Training split quality and later predictive accuracy are different outcomes, especially with this much drift.
+
+These are one-split replays on quantized features, without measured network latency, RPC overhead, or full-tree training. The bundle includes the source checksums and the results from uniform, earlier-range, and earlier-quantile histograms.
+
+[Reproduction ZIP: chronological replays, scripts, and results](applications/temporal-shard-replays.zip)
