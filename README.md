@@ -1,8 +1,10 @@
 # AutoMath
 
+**Proofs that make real work cheaper or more reliable.**
+
 AutoMath is a collection of Lean-verified mathematics and reproducible applications from Lossfunk. We look for ideas that transfer between problems, then check whether they save computation, memory, or measurements, or make a failure visible. The pure math stands on its own; a practical claim requires separate evidence.
 
-**Archive snapshot (December 4, 2026): 55 top-level preprint folders, plus companions.** A folder is not a count of independent or first-priority discoveries.
+**Archive snapshot (December 4, 2026): 56 top-level preprint folders, plus companions.** A folder is not a count of independent or first-priority discoveries.
 
 [Applications catalogue](APPLICATIONS.md) · [Research chronology](CHRONOLOGY.md) · [Selected mathematical results](#start-here) · [Complete archive](preprints/)
 

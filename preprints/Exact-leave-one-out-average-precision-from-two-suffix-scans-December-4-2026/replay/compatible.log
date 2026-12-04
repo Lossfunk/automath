@@ -1,0 +1,3 @@
+{"case": "APSFailure", "models": ["CatBoost", "LightGBM"], "stock_observed_and_bootstrap_ms_fast_then_sort_once": [2366.3270170000033, 2192.2794360002626], "counts": [508, 508], "ci": [-0.010595976730165171, 0.014769319873648223]}
+{"case": "Run_or_walk_information", "models": ["CatBoost", "LightGBM"], "stock_observed_and_bootstrap_ms_fast_then_sort_once": [2466.480991000026, 2495.1184689998627], "counts": [495, 495], "ci": [-5.60855415432097e-05, -8.311292411994695e-07]}
+{"case": "APSFailure", "models": ["RandomForest", "ExtraTrees"], "stock_observed_and_bootstrap_ms_fast_then_sort_once": [1257.1364670002367, 1399.5906089999153], "counts": [510, 510], "ci": [0.006816175388707778, 0.028103242701333277]}

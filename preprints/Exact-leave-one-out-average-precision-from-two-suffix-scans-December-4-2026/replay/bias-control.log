@@ -1,0 +1,2 @@
+Independent Fraction check for 1644 paired leave-one-out values
+{"sample": [0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1], "a": [3, 4, 3, 0, 1, 2, 0, 4, 4, 3, 1], "b": [2, 2, 0, 1, 2, 1, 2, 2, 1, 4, 0], "draws": 999, "stock_counts": [499, 501], "native_counts": [498, 500], "stock_ci": [-0.24246440110919645, 0.1907280429068845], "native_ci": [-0.2425966938028669, 0.1898458191873522], "max_difference": 4.440892098500626e-16}

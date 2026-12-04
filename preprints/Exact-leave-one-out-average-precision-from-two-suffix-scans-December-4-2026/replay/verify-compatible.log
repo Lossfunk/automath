@@ -1,0 +1,3 @@
+APSFailure ('CatBoost', 'LightGBM') all 999 stock bootstrap scores identical
+Run_or_walk_information ('CatBoost', 'LightGBM') all 999 stock bootstrap scores identical
+APSFailure ('RandomForest', 'ExtraTrees') all 999 stock bootstrap scores identical

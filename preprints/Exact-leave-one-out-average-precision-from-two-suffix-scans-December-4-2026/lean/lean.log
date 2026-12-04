@@ -1,0 +1,7 @@
+'AvgPrec.raw_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AvgPrec.suffix_recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AvgPrec.suffix_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AvgPrec.ap_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AvgPrec.no_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AvgPrec.grouped_cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AvgPrec.pair_difference' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -37,6 +37,8 @@ The current arc starts from an actual workflow and a plausible large gain before
 
 This is where we are now. Keep the domain search wide. Choose problems where the improved guarantee, cost, or diagnostic would matter at realistic scale. Prove first, reproduce second, and publish the caveats with the result.
 
+[Average-precision replay](preprints/Exact-leave-one-out-average-precision-from-two-suffix-scans-December-4-2026/) made a further distinction concrete: a provably equivalent formula can still change a downstream comparison when nearly equal floating-point values straddle a tie. Keep the reliability check separate from the speed measurement; test both against the stock workflow.
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.
