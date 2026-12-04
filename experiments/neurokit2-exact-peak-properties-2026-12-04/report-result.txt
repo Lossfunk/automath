@@ -1,0 +1,1 @@
+The stock full call took 3.65 s on the 108,000-sample SciPy ECG. The pure NumPy route took 7.86 ms (465×), with the same returned peak properties. On the first ten minutes of PhysioNet record 14046, it went from 2.74 s to 3.41 ms (803×). These medians include peak finding and feature extraction on already loaded waveforms, not file I/O or a larger processing pipeline.

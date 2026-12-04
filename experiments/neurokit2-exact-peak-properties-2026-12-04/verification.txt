@@ -1,0 +1,4 @@
+'StrictNeighbors.nextMerge_eq_scan' depends on axioms: [propext, Quot.sound]
+'StrictNeighbors.steps_le' depends on axioms: [propext, Quot.sound]
+'StrictNeighbors.merge_eq_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictNeighbors.successors_eq_scan' depends on axioms: [propext, Classical.choice, Quot.sound]

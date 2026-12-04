@@ -1,0 +1,1 @@
+{"conditions": 2450, "checks": "dict fields/dtypes/values/NaNs or matching exception; warning types/messages"}
