@@ -21,6 +21,10 @@ On the [SuiteSparse Minnesota road graph](https://sparse.tamu.edu/Gleich/minneso
 
 On the 1,354-bus case, separately launched processes peaked at **87.0 MiB** RSS with the ordinary blockwise determinant, **83.6 MiB** with the cycle method, and **73.0 MiB** with series reduction, including imports. Timings start from parsed in-memory input and include each method's connectedness and block work, cycle construction or elimination, and exact determinant. No input I/O, library import, or decimal serialization in timings. [Exact decimal counts](counts.json) and [raw outputs](bench-results.log) are included.
 
+### Sampling reliability
+
+The [NetworkX follow-up](sampling/) shows that the same overflow can silently change a random spanning-tree law. It includes a Lean-checked scaling invariant, a deterministic regression fixture, and exact and numerical controls.
+
 ## Mathematical checks and scope
 
 [Mesh.lean](Mesh.lean) verifies equality of the exact determinants in grounded tree coordinates and the four-distance identity for path indicators. In a spanning-tree order the grounded tree incidence matrix is triangular with unit signs; the product of the chord coordinates with that incidence gives the chord incidence. The algebra in Lean takes this factorization and the unit determinant as given. [Trent's theorem](https://arxiv.org/abs/2305.13569) gives the classical graph interpretation of the cycle matrix, and Kirchhoff's theorem gives the vertex form.

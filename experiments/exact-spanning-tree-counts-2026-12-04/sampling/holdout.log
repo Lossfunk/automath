@@ -1,0 +1,4 @@
+stock {'paired_valid': 20, 'different': 20}
+exact {'paired_valid': 20, 'different': 0}
+logdet {'paired_valid': 20, 'different': 0}
+wilson {'paired_valid': 20, 'different': 0}
