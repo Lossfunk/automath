@@ -1,0 +1,255 @@
+{
+  "cases": [
+    {
+      "version": "2.0.1",
+      "until": "2025-01-02",
+      "rows": 90188,
+      "groups": 1440,
+      "occ": 54565,
+      "runs": 47944,
+      "key": "route",
+      "load_s": 0.03968040099994141,
+      "eligible": 55971,
+      "keys": 5759,
+      "parse_s": 0.04824869399999443,
+      "L": 1,
+      "R": 1,
+      "mode": "GROUP",
+      "threads": 1,
+      "digest": "cb29cca3421e4f90696aa5e5516255db1a3cb1d2b8222acd4105a55b2b247b48",
+      "sql_s": {
+        "coalesced": 0.018786184,
+        "events": 0.020514358,
+        "range-join": 0.022224286,
+        "window+correction": 0.052337119,
+        "stock": 1.227399831
+      },
+      "native_s": {
+        "sliding": [
+          0.00788781,
+          0.024571165999986988
+        ],
+        "events": [
+          0.00769998,
+          0.023678459999928236
+        ]
+      }
+    },
+    {
+      "version": "2.0.1",
+      "until": "2025-01-02",
+      "rows": 90188,
+      "groups": 1440,
+      "occ": 54565,
+      "eligible": 55971,
+      "keys": 5759,
+      "parse_s": 0.1195644590000029,
+      "L": 15,
+      "R": 15,
+      "mode": "GROUP",
+      "threads": 1,
+      "digest": "6f467a3f3e34e31f36dcecf88f1e7c5be41a20948cb1029d94341201c5f13b35",
+      "sql_s": {
+        "events": 0.022341334,
+        "window+correction": 0.06591393,
+        "range-join": 0.152441027,
+        "dedup-stock": 19.351027133,
+        "stock": 30.736733068
+      },
+      "native_s": {
+        "sliding": [
+          0.0075797,
+          0.023823851000088325
+        ],
+        "events": [
+          0.008409330000000001,
+          0.024387113000102545
+        ]
+      }
+    },
+    {
+      "version": "2.0.1",
+      "until": "2025-01-02",
+      "rows": 90188,
+      "groups": 1440,
+      "occ": 54565,
+      "eligible": 55971,
+      "keys": 5759,
+      "parse_s": 0.12165224999989732,
+      "L": 15,
+      "R": 15,
+      "mode": "TIES",
+      "threads": 1,
+      "digest": "e6e323f8f304a7da86c9c815a1f43d05ccde392786ad00962bf845868ee022b1",
+      "sql_s": {
+        "events": 0.028560185,
+        "window+correction": 0.078554741,
+        "range-join": 0.320808283,
+        "dedup-stock": 19.921140896,
+        "stock": 32.036503021
+      },
+      "native_s": {
+        "sliding": [
+          0.00796408,
+          0.023173659000121916
+        ],
+        "events": [
+          0.00831484,
+          0.02418020400000387
+        ]
+      }
+    },
+    {
+      "version": "2.0.1",
+      "until": "2025-02-01",
+      "rows": 3475204,
+      "groups": 44571,
+      "occ": 2329759,
+      "runs": 339030,
+      "key": "route",
+      "load_s": 0.49405464200003735,
+      "eligible": 2444377,
+      "keys": 23949,
+      "parse_s": 1.3945522920000712,
+      "L": 60,
+      "R": 60,
+      "mode": "GROUP",
+      "threads": 1,
+      "digest": "8b12386b129d06cba099d0cd4955e4f28421ad3937f3644537ada7140a54657e",
+      "sql_s": {
+        "coalesced": 0.703500577,
+        "events": 0.835093765,
+        "window+correction": 3.283666336
+      },
+      "native_s": {
+        "sliding": [
+          0.28915199999999996,
+          0.9034476130000257
+        ],
+        "events": [
+          0.394736,
+          0.9545857160001106
+        ]
+      }
+    },
+    {
+      "version": "2.0.1",
+      "until": "2025-02-01",
+      "rows": 3475204,
+      "groups": 44571,
+      "occ": 2329759,
+      "runs": 339030,
+      "key": "route",
+      "load_s": 0.2513979309999286,
+      "eligible": 2444377,
+      "keys": 23949,
+      "parse_s": 0.626468382999974,
+      "L": 60,
+      "R": 60,
+      "mode": "TIES",
+      "threads": 1,
+      "digest": "92359a50745c451cddd00c376ff65022a8690d9cba6327f83b64a7d6fcbfbfa4",
+      "sql_s": {
+        "coalesced": 0.807082853,
+        "events": 0.964701721,
+        "window+correction": 3.55949109
+      },
+      "native_s": {
+        "sliding": [
+          0.300558,
+          0.9210427129999061
+        ],
+        "events": [
+          0.371684,
+          0.902288075999877
+        ]
+      }
+    },
+    {
+      "version": "2.0.1",
+      "until": "2025-02-01",
+      "rows": 3475204,
+      "groups": 44571,
+      "occ": 1117887,
+      "runs": 13526,
+      "key": "pickup",
+      "load_s": 0.4738403460000882,
+      "eligible": 2444377,
+      "keys": 253,
+      "parse_s": 0.9979714789999434,
+      "L": 60,
+      "R": 60,
+      "mode": "GROUP",
+      "threads": 1,
+      "digest": "876e923ba87c9cf2dc7bd531b8d3d836a7502c613eff019c9caa8c88c622a142",
+      "sql_s": {
+        "coalesced": 0.432924001,
+        "events": 0.433549651,
+        "window+correction": 1.637913892
+      },
+      "native_s": {
+        "sliding": [
+          0.28326,
+          0.8142234340000414
+        ],
+        "events": [
+          0.297773,
+          0.8310167869999532
+        ]
+      }
+    },
+    {
+      "version": "2.0.1",
+      "until": "2025-02-01",
+      "rows": 3475204,
+      "groups": 44571,
+      "occ": 1117887,
+      "runs": 13526,
+      "key": "pickup",
+      "load_s": 0.23354764499981684,
+      "eligible": 2444377,
+      "keys": 253,
+      "parse_s": 0.4778007139998408,
+      "L": 60,
+      "R": 60,
+      "mode": "TIES",
+      "threads": 1,
+      "digest": "63a36c5290527543c63528c3109d292d1edde25c2a2720a4ea42c18ec788054c",
+      "sql_s": {
+        "coalesced": 0.551858622,
+        "events": 0.546960191,
+        "window+correction": 1.955891832
+      },
+      "native_s": {
+        "sliding": [
+          0.292897,
+          0.8178523900000982
+        ],
+        "events": [
+          0.376261,
+          0.9699560530000326
+        ]
+      }
+    }
+  ],
+  "memory": [
+    {
+      "method": "event",
+      "load_peak_kib": 356556,
+      "query_peak_kib": 396944,
+      "time_s": 0.9088440949999494
+    },
+    {
+      "method": "coalesced",
+      "load_peak_kib": 355524,
+      "query_peak_kib": 400524,
+      "time_s": 0.6465776469999582
+    },
+    {
+      "method": "window",
+      "load_peak_kib": 355784,
+      "query_peak_kib": 1263132,
+      "time_s": 3.462341191000178
+    }
+  ]
+}
