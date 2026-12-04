@@ -1,0 +1,9 @@
+'Escape.grid_reject_escape' depends on axioms: [propext, Quot.sound]
+'Escape.pack4_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.suffix_charge' depends on axioms: [propext, Quot.sound]
+'Escape.safe_prune' depends on axioms: [propext, Quot.sound]
+'Escape.grid_pay' depends on axioms: [propext, Quot.sound]
+'Escape.grid_enter' does not depend on any axioms
+'Escape.escaping_split' depends on axioms: [propext, Quot.sound]
+'Escape.interior_charge' depends on axioms: [propext, Quot.sound]
+'Escape.reject_escape' depends on axioms: [propext, Quot.sound]

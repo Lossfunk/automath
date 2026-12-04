@@ -1,0 +1,263 @@
+{
+  "n": 6237,
+  "m": 6510,
+  "case": "swd01",
+  "truth": 97823381,
+  "w_fraction": 0.05,
+  "out": {
+    "dense-C": [
+      {
+        "seconds": 0.4150465209999652,
+        "cost": 97823381,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 40602870,
+        "workspace": 324872856,
+        "width": 6510,
+        "accept": false
+      },
+      {
+        "seconds": 0.3910072150000019,
+        "cost": 97823381,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 40602870,
+        "workspace": 324872856,
+        "width": 6510,
+        "accept": false
+      },
+      {
+        "seconds": 0.3917559850000316,
+        "cost": 97823381,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 40602870,
+        "workspace": 324872856,
+        "width": 6510,
+        "accept": false
+      },
+      {
+        "seconds": 0.42732683799999904,
+        "cost": 97823381,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 40602870,
+        "workspace": 324872856,
+        "width": 6510,
+        "accept": false
+      },
+      {
+        "seconds": 0.45301345800004356,
+        "cost": 97823381,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 40602870,
+        "workspace": 324872856,
+        "width": 6510,
+        "accept": false
+      }
+    ],
+    "dtaidistance": [
+      {
+        "seconds": 0.5080942650000111
+      },
+      {
+        "seconds": 0.4639013240000054
+      },
+      {
+        "seconds": 0.48578422999997883
+      },
+      {
+        "seconds": 0.48286681799999087
+      },
+      {
+        "seconds": 0.43904765100000986
+      }
+    ],
+    "dtaidistance-prune": [
+      {
+        "seconds": 0.4801310529999796
+      },
+      {
+        "seconds": 0.49706926499999327
+      },
+      {
+        "seconds": 0.6977476160000151
+      },
+      {
+        "seconds": 0.45353827200000296
+      },
+      {
+        "seconds": 0.47601541000000225
+      }
+    ],
+    "byte-trace": [
+      {
+        "seconds": 0.30869825299998865,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 30155467,
+        "trace_capacity": 51093504,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.30100752699996747,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 30155467,
+        "trace_capacity": 51093504,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.31856284699995285,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 30155467,
+        "trace_capacity": 51093504,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.29916035799999463,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 30155467,
+        "trace_capacity": 51093504,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.29944133499998316,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 30155467,
+        "trace_capacity": 51093504,
+        "upper": 97823381,
+        "upper_width": 326
+      }
+    ],
+    "packed": [
+      {
+        "seconds": 0.3312724360000061,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 7538867,
+        "trace_capacity": 12773376,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.30167288000001236,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 7538867,
+        "trace_capacity": 12773376,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.35443477899997333,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 7538867,
+        "trace_capacity": 12773376,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.3063639669999816,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 7538867,
+        "trace_capacity": 12773376,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.3330077969999934,
+        "score": 97823381,
+        "cells": 29822986,
+        "trace_bytes": 7538867,
+        "trace_capacity": 12773376,
+        "upper": 97823381,
+        "upper_width": 326
+      }
+    ],
+    "packed-potentials": [
+      {
+        "seconds": 0.44779862500001855,
+        "score": 97823381,
+        "cells": 24989133,
+        "trace_bytes": 6289639,
+        "trace_capacity": 6386688,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.4535993189999772,
+        "score": 97823381,
+        "cells": 24989133,
+        "trace_bytes": 6289639,
+        "trace_capacity": 6386688,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.46978878199996643,
+        "score": 97823381,
+        "cells": 24989133,
+        "trace_bytes": 6289639,
+        "trace_capacity": 6386688,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.4655994149999856,
+        "score": 97823381,
+        "cells": 24989133,
+        "trace_bytes": 6289639,
+        "trace_capacity": 6386688,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.4588378380000222,
+        "score": 97823381,
+        "cells": 24989133,
+        "trace_bytes": 6289639,
+        "trace_capacity": 6386688,
+        "upper": 97823381,
+        "upper_width": 326
+      }
+    ],
+    "dtaidistance-same-upper": [
+      {
+        "seconds": 0.6511493539999833,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.42652802600002815,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.4750863040000013,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.6865397470000403,
+        "upper": 97823381,
+        "upper_width": 326
+      },
+      {
+        "seconds": 0.42498714300000984,
+        "upper": 97823381,
+        "upper_width": 326
+      }
+    ]
+  }
+}

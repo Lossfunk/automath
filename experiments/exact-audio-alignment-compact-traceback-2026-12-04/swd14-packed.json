@@ -1,0 +1,263 @@
+{
+  "n": 3666,
+  "m": 2989,
+  "case": "swd14",
+  "truth": 140480757,
+  "w_fraction": 0.05,
+  "out": {
+    "dense-C": [
+      {
+        "seconds": 0.10821825100003934,
+        "cost": 140480757,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 10957674,
+        "workspace": 87690720,
+        "width": 2989,
+        "accept": false
+      },
+      {
+        "seconds": 0.10567138800001885,
+        "cost": 140480757,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 10957674,
+        "workspace": 87690720,
+        "width": 2989,
+        "accept": false
+      },
+      {
+        "seconds": 0.13093232199997829,
+        "cost": 140480757,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 10957674,
+        "workspace": 87690720,
+        "width": 2989,
+        "accept": false
+      },
+      {
+        "seconds": 0.13995950899999343,
+        "cost": 140480757,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 10957674,
+        "workspace": 87690720,
+        "width": 2989,
+        "accept": false
+      },
+      {
+        "seconds": 0.13837319499998557,
+        "cost": 140480757,
+        "prefix_suffix_lower_x2": 576460752303423488,
+        "charged_lower_x2": 576460752303423488,
+        "cells": 10957674,
+        "workspace": 87690720,
+        "width": 2989,
+        "accept": false
+      }
+    ],
+    "dtaidistance": [
+      {
+        "seconds": 0.14385749000001624
+      },
+      {
+        "seconds": 0.14108902600003148
+      },
+      {
+        "seconds": 0.17766800000003968
+      },
+      {
+        "seconds": 0.12977565400001367
+      },
+      {
+        "seconds": 0.13837767199999007
+      }
+    ],
+    "dtaidistance-prune": [
+      {
+        "seconds": 0.13955959100002246
+      },
+      {
+        "seconds": 0.14982393700000785
+      },
+      {
+        "seconds": 0.11593601800001352
+      },
+      {
+        "seconds": 0.12754567499996483
+      },
+      {
+        "seconds": 0.1358995350000214
+      }
+    ],
+    "byte-trace": [
+      {
+        "seconds": 0.09959731500003954,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 10957674,
+        "trace_capacity": 15015936,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.10127803599999652,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 10957674,
+        "trace_capacity": 15015936,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.13593912999999702,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 10957674,
+        "trace_capacity": 15015936,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.10351998299995557,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 10957674,
+        "trace_capacity": 15015936,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.09885713899996063,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 10957674,
+        "trace_capacity": 15015936,
+        "upper": 142422100,
+        "upper_width": 150
+      }
+    ],
+    "packed": [
+      {
+        "seconds": 0.10358945799998764,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.10697287100003905,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.10521392199996171,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.17150652699996272,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.12060700199998564,
+        "score": 140480757,
+        "cells": 10957674,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      }
+    ],
+    "packed-potentials": [
+      {
+        "seconds": 0.20075933800001167,
+        "score": 140480757,
+        "cells": 10957673,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.24786295899997413,
+        "score": 140480757,
+        "cells": 10957673,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.2117614570000228,
+        "score": 140480757,
+        "cells": 10957673,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.24331639300004326,
+        "score": 140480757,
+        "cells": 10957673,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.30106212399999777,
+        "score": 140480757,
+        "cells": 10957673,
+        "trace_bytes": 2739419,
+        "trace_capacity": 3753984,
+        "upper": 142422100,
+        "upper_width": 150
+      }
+    ],
+    "dtaidistance-same-upper": [
+      {
+        "seconds": 0.13360803299997315,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.22642207699999517,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.14980893299997433,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.2788265060000299,
+        "upper": 142422100,
+        "upper_width": 150
+      },
+      {
+        "seconds": 0.1380157049999866,
+        "upper": 142422100,
+        "upper_width": 150
+      }
+    ]
+  }
+}

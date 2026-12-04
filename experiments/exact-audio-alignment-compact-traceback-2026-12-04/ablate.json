@@ -1,0 +1,350 @@
+{
+  "fmp": {
+    "dense": {
+      "cost": 5304030,
+      "prefix_suffix_lower_x2": 576460752303423488,
+      "charged_lower_x2": 576460752303423488,
+      "cells": 101760,
+      "workspace": 816000,
+      "width": 424,
+      "accept": false
+    },
+    "upper": 11688695,
+    "steps": {
+      "dense-packing": [
+        {
+          "seconds": 0.0009685269999977208,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0009209859999828041,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0009572000000162006,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0009248920000004546,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0008804850000387887,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0009132540000109657,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0008704800000032265,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        }
+      ],
+      "pruned-packing": [
+        {
+          "seconds": 0.0010072750000063024,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0009700790000124471,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0010458720000201538,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0010510399999930087,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0009406659999626754,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0010458419999963553,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        },
+        {
+          "seconds": 0.0009455520000187789,
+          "score": 5304030,
+          "cells": 101760,
+          "trace_bytes": 25440,
+          "trace_capacity": 30720
+        }
+      ]
+    }
+  },
+  "swd01": {
+    "dense": {
+      "cost": 97823381,
+      "prefix_suffix_lower_x2": 576460752303423488,
+      "charged_lower_x2": 576460752303423488,
+      "cells": 40602870,
+      "workspace": 324872856,
+      "width": 6510,
+      "accept": false
+    },
+    "upper": 97823381,
+    "steps": {
+      "dense-packing": [
+        {
+          "seconds": 0.41183484000004,
+          "score": 97823381,
+          "cells": 40602870,
+          "trace_bytes": 10150718,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.3727206380000325,
+          "score": 97823381,
+          "cells": 40602870,
+          "trace_bytes": 10150718,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.37168042499996545,
+          "score": 97823381,
+          "cells": 40602870,
+          "trace_bytes": 10150718,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.3757245699999885,
+          "score": 97823381,
+          "cells": 40602870,
+          "trace_bytes": 10150718,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.42028934900002923,
+          "score": 97823381,
+          "cells": 40602870,
+          "trace_bytes": 10150718,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.40942849900000056,
+          "score": 97823381,
+          "cells": 40602870,
+          "trace_bytes": 10150718,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.3889819999999986,
+          "score": 97823381,
+          "cells": 40602870,
+          "trace_bytes": 10150718,
+          "trace_capacity": 12773376
+        }
+      ],
+      "pruned-packing": [
+        {
+          "seconds": 0.2969742319999682,
+          "score": 97823381,
+          "cells": 29822986,
+          "trace_bytes": 7538867,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.302075804000026,
+          "score": 97823381,
+          "cells": 29822986,
+          "trace_bytes": 7538867,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.32344078999994963,
+          "score": 97823381,
+          "cells": 29822986,
+          "trace_bytes": 7538867,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.2998798649999799,
+          "score": 97823381,
+          "cells": 29822986,
+          "trace_bytes": 7538867,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.3127669010000318,
+          "score": 97823381,
+          "cells": 29822986,
+          "trace_bytes": 7538867,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.3126230949999922,
+          "score": 97823381,
+          "cells": 29822986,
+          "trace_bytes": 7538867,
+          "trace_capacity": 12773376
+        },
+        {
+          "seconds": 0.3089365679999787,
+          "score": 97823381,
+          "cells": 29822986,
+          "trace_bytes": 7538867,
+          "trace_capacity": 12773376
+        }
+      ]
+    }
+  },
+  "swd14": {
+    "dense": {
+      "cost": 140480757,
+      "prefix_suffix_lower_x2": 576460752303423488,
+      "charged_lower_x2": 576460752303423488,
+      "cells": 10957674,
+      "workspace": 87690720,
+      "width": 2989,
+      "accept": false
+    },
+    "upper": 142422100,
+    "steps": {
+      "dense-packing": [
+        {
+          "seconds": 0.12318461400002434,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.10098342999998522,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.0996108999999592,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.104381366000041,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.10912156599999889,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.10616096399996877,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.100197234999996,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        }
+      ],
+      "pruned-packing": [
+        {
+          "seconds": 0.10643974999999273,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.1117439530000297,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.10970824300000004,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.10819865700000264,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.10859900600001993,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.10856368200001043,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        },
+        {
+          "seconds": 0.10703073299998778,
+          "score": 140480757,
+          "cells": 10957674,
+          "trace_bytes": 2739419,
+          "trace_capacity": 3753984
+        }
+      ]
+    }
+  }
+}

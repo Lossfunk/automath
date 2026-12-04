@@ -1,0 +1,146 @@
+{
+  "n": 240,
+  "m": 424,
+  "baseline": {
+    "dense-C": 5304030,
+    "dtaidistance": 5304030,
+    "dtaidistance-prune": 5304030
+  },
+  "dense_bytes": 816000,
+  "times": {
+    "dense-C": [
+      0.0009705100000019229,
+      0.0007634910000433592,
+      0.0007899199999883422
+    ],
+    "dtaidistance": [
+      0.001349124999990181,
+      0.0007290679999982785,
+      0.0007137960000136445
+    ],
+    "dtaidistance-prune": [
+      0.0007899199999883422,
+      0.0006964099999891005,
+      0.0007112720000463923
+    ],
+    "rowcol-minima": [
+      0.0016417710000382613,
+      0.0011015750000069602,
+      0.0010293379999666286
+    ],
+    "adaptive": [
+      0.004026363000036781,
+      0.003625073000023349,
+      0.0033239040000125897
+    ]
+  },
+  "scan": [
+    {
+      "cost": 17077587,
+      "prefix_suffix_lower_x2": 187118,
+      "charged_lower_x2": 3939595,
+      "cells": 2622,
+      "workspace": 61520,
+      "width": 5,
+      "accept": false,
+      "seconds": 9.857700001703051e-05,
+      "agrees": false
+    },
+    {
+      "cost": 15008182,
+      "prefix_suffix_lower_x2": 385890,
+      "charged_lower_x2": 4051519,
+      "cells": 5442,
+      "workspace": 119120,
+      "width": 11,
+      "accept": false,
+      "seconds": 0.00013827699996227238,
+      "agrees": false
+    },
+    {
+      "cost": 11688695,
+      "prefix_suffix_lower_x2": 744088,
+      "charged_lower_x2": 4334801,
+      "cells": 10504,
+      "workspace": 224720,
+      "width": 22,
+      "accept": false,
+      "seconds": 0.00024788000001763066,
+      "agrees": false
+    },
+    {
+      "cost": 7196020,
+      "prefix_suffix_lower_x2": 2466948,
+      "charged_lower_x2": 5693198,
+      "cells": 19792,
+      "workspace": 426320,
+      "width": 43,
+      "accept": false,
+      "seconds": 0.00039100399999369984,
+      "agrees": false
+    },
+    {
+      "cost": 5304030,
+      "prefix_suffix_lower_x2": 4646494,
+      "charged_lower_x2": 7185662,
+      "cells": 36872,
+      "workspace": 829520,
+      "width": 85,
+      "accept": false,
+      "seconds": 0.0007075560000089354,
+      "agrees": true
+    },
+    {
+      "cost": 5304030,
+      "prefix_suffix_lower_x2": 11857742,
+      "charged_lower_x2": 14387404,
+      "cells": 59068,
+      "workspace": 1443920,
+      "width": 149,
+      "accept": true,
+      "seconds": 0.0011179589999983364,
+      "agrees": true
+    },
+    {
+      "cost": 5304030,
+      "prefix_suffix_lower_x2": 18082326,
+      "charged_lower_x2": 19283941,
+      "cells": 76396,
+      "workspace": 2043920,
+      "width": 212,
+      "accept": true,
+      "seconds": 0.0014245969999819863,
+      "agrees": true
+    },
+    {
+      "cost": 5304030,
+      "prefix_suffix_lower_x2": 27321188,
+      "charged_lower_x2": 28340118,
+      "cells": 95424,
+      "workspace": 2043920,
+      "width": 318,
+      "accept": true,
+      "seconds": 0.0017216510000253038,
+      "agrees": true
+    }
+  ],
+  "row_lb": 1438597,
+  "col_lb": 2374679,
+  "suite": "fmp",
+  "files": [
+    "Midi-Piano.wav",
+    "Karajan1946.wav"
+  ],
+  "sr": [
+    22050,
+    22050
+  ],
+  "source_sha256": [
+    "56538d426f5668bca4cd7b2a8e86ff4918e3d36c742b6b0512b0354d98720fa4",
+    "923e9d982aa71c89ac46535d39c225e4bb1404897037dbb8079b071e635d71ea"
+  ],
+  "feature_sha256": [
+    "2c5ad34311b36a1d1f83c171826090373cbd62fe9b4c24355c5e1b35bfed29e9",
+    "81426929154b43b61714a7040d68ead6c1911fb7286a2cb228f541e08f255662"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "n": 6237,
+  "m": 6510,
+  "baseline": {
+    "dense-C": 97823381,
+    "dtaidistance": 97823381,
+    "dtaidistance-prune": 97823381
+  },
+  "dense_bytes": 324872856,
+  "times": {
+    "dense-C": [
+      0.45911571800002093,
+      0.40105647200005023,
+      0.3788464040000008
+    ],
+    "dtaidistance": [
+      0.4595341220000364,
+      0.47991565000000946,
+      0.45322952700001906
+    ],
+    "dtaidistance-prune": [
+      0.4659939590000022,
+      0.5015830770000207,
+      0.4720381959999713
+    ],
+    "rowcol-minima": [
+      0.1902660009999977,
+      0.1905238350000218,
+      0.19483089799996378
+    ],
+    "adaptive": [
+      1.3843929200000389,
+      1.3716746290000401,
+      1.3788351329999955
+    ]
+  },
+  "scan": [
+    {
+      "cost": 151751076,
+      "prefix_suffix_lower_x2": 2533794,
+      "charged_lower_x2": 38345300,
+      "cells": 825279,
+      "workspace": 16744492,
+      "width": 66,
+      "accept": false,
+      "seconds": 0.015650212000025476,
+      "agrees": false
+    },
+    {
+      "cost": 97900528,
+      "prefix_suffix_lower_x2": 8894282,
+      "charged_lower_x2": 44230587,
+      "cells": 2013881,
+      "workspace": 40944052,
+      "width": 163,
+      "accept": false,
+      "seconds": 0.04116078900000275,
+      "agrees": false
+    },
+    {
+      "cost": 97823381,
+      "prefix_suffix_lower_x2": 20457570,
+      "charged_lower_x2": 55147947,
+      "cells": 3970613,
+      "workspace": 81609292,
+      "width": 326,
+      "accept": false,
+      "seconds": 0.08938745000000381,
+      "agrees": true
+    },
+    {
+      "cost": 97823381,
+      "prefix_suffix_lower_x2": 54583918,
+      "charged_lower_x2": 86785691,
+      "cells": 7720131,
+      "workspace": 162690292,
+      "width": 651,
+      "accept": false,
+      "seconds": 0.21518317100003514,
+      "agrees": true
+    },
+    {
+      "cost": 97823381,
+      "prefix_suffix_lower_x2": 114393142,
+      "charged_lower_x2": 142133904,
+      "cells": 14621973,
+      "workspace": 325101772,
+      "width": 1302,
+      "accept": false,
+      "seconds": 0.3505844169999932,
+      "agrees": true
+    },
+    {
+      "cost": 97823381,
+      "prefix_suffix_lower_x2": 201210436,
+      "charged_lower_x2": 221978121,
+      "cells": 23456197,
+      "workspace": 568843732,
+      "width": 2279,
+      "accept": true,
+      "seconds": 0.6147832580000454,
+      "agrees": true
+    },
+    {
+      "cost": 97823381,
+      "prefix_suffix_lower_x2": 287618030,
+      "charged_lower_x2": 303303688,
+      "cells": 30455196,
+      "workspace": 812211472,
+      "width": 3255,
+      "accept": true,
+      "seconds": 0.8379189060000272,
+      "agrees": true
+    },
+    {
+      "cost": 97823381,
+      "prefix_suffix_lower_x2": 431515386,
+      "charged_lower_x2": 437451085,
+      "cells": 38068254,
+      "workspace": 812211472,
+      "width": 4883,
+      "accept": true,
+      "seconds": 1.00257230699998,
+      "agrees": true
+    }
+  ],
+  "row_lb": 18569551,
+  "col_lb": 17519364,
+  "suite": "swd01",
+  "files": [
+    "Schubert_D911-01_HU33.wav",
+    "Schubert_D911-01_SC06.wav"
+  ],
+  "sr": [
+    22050,
+    22050
+  ],
+  "source_sha256": [
+    "074adc8f5899d326f10dfb2ff8b1c72312e9755ed41727c3ce7da2def18e7f60",
+    "9a48f65c522c0b711b86b1a4c87c832b83c97678c5f24daaf96263a7511f1934"
+  ],
+  "feature_sha256": [
+    "b8147b10b8b33898215dfe82e0c99e671d7569e059a6ab67f507d9d8bc0ae817",
+    "00338f881f1db2120c4652b3ab46c62ab013686f12582ac595937b239d09c68e"
+  ]
+}
