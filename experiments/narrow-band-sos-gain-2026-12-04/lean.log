@@ -1,0 +1,3 @@
+'Gain.scale_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain.cascade' depends on axioms: [propext, Quot.sound]
+'Gain.center_map' depends on axioms: [propext]

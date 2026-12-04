@@ -1,0 +1,31 @@
+SciPy 1.18.1 NumPy 2.3.5
+ECG count 108000
+root demo 4 0.1 0.1001 2 true counts [np.int64(4), np.int64(0), np.int64(4)]
+stock counts -1 0 +1 [np.int64(2), np.int64(2), np.int64(4)] center dB -11.825780810493038 magnitude abs error 0.7437230810439299
+balanced counts -1 0 +1 [np.int64(4), np.int64(0), np.int64(4)] center dB -6.0984068984851285e-12 magnitude abs error 7.658984557679105e-12
+separated counts -1 0 +1 [np.int64(4), np.int64(0), np.int64(4)] center dB -6.129265377414856e-12 magnitude abs error 7.655875933210154e-12
+root demo 4 59.99 60.01 360 true counts [np.int64(4), np.int64(0), np.int64(4)]
+stock counts -1 0 +1 [np.int64(2), np.int64(2), np.int64(4)] center dB -9.542425138475792 magnitude abs error 0.6666725311883503
+stock ECG reconstruction relative RMS error 0.8818807890673674
+balanced counts -1 0 +1 [np.int64(4), np.int64(0), np.int64(4)] center dB 1.53733084717789e-11 magnitude abs error 6.222466986116615e-12
+balanced ECG reconstruction relative RMS error 4.14733750756316e-12
+separated counts -1 0 +1 [np.int64(4), np.int64(0), np.int64(4)] center dB 1.5346307302715455e-11 magnitude abs error 6.2198024508575145e-12
+separated ECG reconstruction relative RMS error 4.142883275871612e-12
+root demo 4 59.0 61.0 360 true counts [np.int64(4), np.int64(0), np.int64(4)]
+stock counts -1 0 +1 [np.int64(4), np.int64(0), np.int64(4)] center dB 1.4464911998299186e-13 magnitude abs error 5.162537064506978e-14
+balanced counts -1 0 +1 [np.int64(4), np.int64(0), np.int64(4)] center dB 1.5429239464852455e-13 magnitude abs error 5.262457136723242e-14
+separated counts -1 0 +1 [np.int64(4), np.int64(0), np.int64(4)] center dB 1.4464911998299186e-13 magnitude abs error 5.162537064506978e-14
+center fix 4 stock b0 1.471211357841245e-10 stock max magnitude 0.9999999999999721 shape error 1.7974510768681284e-13
+log gain baseline shape error 1.6708856520608606e-13
+center fix 80 stock b0 2.2673423286926836e-197 stock max magnitude 1.0000000000020295 shape error 4.490519067701371e-12
+log gain baseline shape error 4.379052676029005e-12
+center fix 144 stock b0 0.0 stock max magnitude 0.0 shape error 6.751543768501733e-12
+log gain baseline shape error 6.471878588598656e-12
+ECG 144 log gain relative difference 5.8868846856764165e-06
+ECG 144 input rms mV 0.5786558670747235 60 Hz amplitude mV 0.0014290917807805133
+ECG 144 stock rms mV 0.0 60 Hz amplitude mV 0.0
+ECG 144 normalized rms mV 0.010064833077205364 60 Hz amplitude mV 0.0024059752013752722
+ECG 144 log gain rms mV 0.010064832863072644 60 Hz amplitude mV 0.002405976423626067
+float32 ECG 20 stock b0 0.0 magnitude error 1.0 relative RMS error 1.0
+float32 ECG 20 balance before cast b0 0.003482916159555316 magnitude error 0.00038165994080219257 relative RMS error 4.130528006471549e-05
+float32 ECG 20 center before cast b0 0.0020086602307856083 magnitude error 0.0003816003361574172 relative RMS error 4.171927901887911e-05
