@@ -1,0 +1,10 @@
+q 0 origin 6914 start 27000 reachable 5909 changed 5894 fragile45 1178 keys 403 sparse 9816 max 5 peak stop/ride 5/5 ms (sparse scalar batch index compact-batch): 1.139644 71.645153 26.726165 460.853 26.133241
+q 1 origin 6865 start 27000 reachable 5825 changed 5800 fragile45 725 keys 406 sparse 9662 max 6 peak stop/ride 6/6 ms (sparse scalar batch index compact-batch): 1.075919 72.680601 25.398919 439.77536 25.18491
+q 2 origin 6859 start 27000 reachable 5644 changed 5619 fragile45 651 keys 396 sparse 8423 max 4 peak stop/ride 4/5 ms (sparse scalar batch index compact-batch): 1.186034 66.321402 24.048531 404.18245 25.199452
+q 3 origin 6930 start 27000 reachable 5724 changed 5697 fragile45 405 keys 393 sparse 10708 max 6 peak stop/ride 6/7 ms (sparse scalar batch index compact-batch): 1.10337 65.98167 23.553556 394.61316 24.169847
+q 4 origin 6914 start 61200 reachable 6007 changed 5978 fragile45 1038 keys 397 sparse 9859 max 5 peak stop/ride 5/5 ms (sparse scalar batch index compact-batch): 1.218883 66.950773 24.529976 474.45617 24.724506
+q 5 origin 6865 start 61200 reachable 5749 changed 5710 fragile45 594 keys 401 sparse 8739 max 5 peak stop/ride 5/6 ms (sparse scalar batch index compact-batch): 1.209739 73.105748 24.026908 430.97083 24.492845
+q 6 origin 6859 start 61200 reachable 5744 changed 5705 fragile45 620 keys 395 sparse 9127 max 6 peak stop/ride 6/7 ms (sparse scalar batch index compact-batch): 1.083811 64.63922 23.863399 422.13195 24.922022
+q 7 origin 6930 start 61200 reachable 5838 changed 5816 fragile45 415 keys 396 sparse 10811 max 6 peak stop/ride 6/6 ms (sparse scalar batch index compact-batch): 1.186294 64.948763 22.742132 404.1835 23.688807
+nstop 6935 ntrip 16623 edges 426016 cancellation-stop entries covered 922244040 direct comparisons 22101845
+total ms: 9.203694 546.27333 194.88959 3431.1664 198.51563

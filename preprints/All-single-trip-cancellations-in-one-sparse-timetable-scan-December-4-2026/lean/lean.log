@@ -1,0 +1,6 @@
+'Transit.Profile.meet_keys' depends on axioms: [propext, Quot.sound]
+'Transit.Profile.meet_equal_keys' depends on axioms: [propext, Quot.sound]
+'Transit.scan_sound' depends on axioms: [propext, Quot.sound]
+'Transit.labels_bound' depends on axioms: [propext, Quot.sound]
+'Transit.other_removal_unchanged' depends on axioms: [propext, Quot.sound]
+'Transit.missed_deadline_iff' depends on axioms: [propext, Quot.sound]
