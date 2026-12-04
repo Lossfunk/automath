@@ -1,0 +1,15 @@
+'ReleaseAudit.countWeight_ratio' depends on axioms: [propext, Quot.sound]
+Gate.lean:156:5: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'ReleaseAudit.monotone_prefix_count' depends on axioms: [propext]
+'ReleaseAudit.one_sided_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseAudit.ceiling_for_gain' depends on axioms: [propext, Quot.sound]
+'ReleaseAudit.partial_approve' depends on axioms: [propext]
+'ReleaseAudit.partial_reject' depends on axioms: [propext, Quot.sound]
+'ReleaseAudit.partial_pending' depends on axioms: [propext, Quot.sound]
+'ReleaseAudit.greedy_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseAudit.finite_anytime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseAudit.false_release_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseAudit.branch_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseAudit.envelope_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReleaseAudit.ratio_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]

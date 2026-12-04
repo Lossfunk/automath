@@ -1,0 +1,914 @@
+[
+  {
+    "file": "abstract_algebra/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "bf7170fc73b8e1be03cdfae47acc37df96472e4f023aa1dc9e35d6b3dfa7e777"
+  },
+  {
+    "file": "abstract_algebra/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "49318647b5ee6f9b820c2379e6643760355ceb31a9249498ebf13a92faa4dac6"
+  },
+  {
+    "file": "anatomy/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "f8734a53b7a894863f7bee54b52818cc03f2d44319f0a33f9797f462e371ace1"
+  },
+  {
+    "file": "anatomy/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "5f21a39bc78c5dcfcd0aca6de99b7bd505ea595d147b0adaa60dbfcda1f664ce"
+  },
+  {
+    "file": "astronomy/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "ef8f80eed7e5cd83246880891d598f8bf9fc4d793ff7328c542971ff12be0c88"
+  },
+  {
+    "file": "astronomy/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "7ccd43ac7b6ddf43cb6ca2f9a1418154c688eed9e40deb55df3dfffbde8ad33c"
+  },
+  {
+    "file": "business_ethics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "1889249fad42b677c5ffcfc947cbcf7794984684b7ddeac8a0e80eb5a46aa4be"
+  },
+  {
+    "file": "business_ethics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "df3527f0e0a0e284b59430aac95d9d1122d79da17598002a1f7dd4657b032bb1"
+  },
+  {
+    "file": "clinical_knowledge/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "3fa4429a846e8fca44aa8c1912e9037081de261cd70e7c8d22935caad10d49a5"
+  },
+  {
+    "file": "clinical_knowledge/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "6a9804208fd4cd7d9ed9be46d181f32b09c11dc9dc9a366eda02a7f68e48d51f"
+  },
+  {
+    "file": "college_biology/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "affce9d262a7152dc65a62259f61ea448624d297c01a51d2cb157744d68f2a28"
+  },
+  {
+    "file": "college_biology/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "a4d6415700e0a4f44ecb948a50269d3dc43a91f7caea60d86922d25431dac3dd"
+  },
+  {
+    "file": "college_chemistry/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "6eb1cfc819715a39f86e94ba29f96b040fc1b3e80b39616e1b9bf6783c256b93"
+  },
+  {
+    "file": "college_chemistry/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "c2a24b5ca1e711bf918ba813d1687871cd8206b4ad6bed92cb8c5ac7ecbe57e2"
+  },
+  {
+    "file": "college_computer_science/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "b3736c432c9e5787ab2c614aa8173a749882a597ebafcf9967e7f87eceade35d"
+  },
+  {
+    "file": "college_computer_science/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "0b255113326556a942847eaf5f9a6f40f9c4e4c838333114d578485717010c0e"
+  },
+  {
+    "file": "college_mathematics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "7b5a1a6c6b72f7bd7b54b4072f0f6cb58075cf30feac161738da1d989dc5ee4f"
+  },
+  {
+    "file": "college_mathematics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "caf1c6ec3ed89802827fb12fa03879cf0f4bff44e879d670876f9bdf2393bffd"
+  },
+  {
+    "file": "college_medicine/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "db291f1b1f65b3db8098b92674d6cd5b8969b4cd69dfd7f8e72e65247117d30b"
+  },
+  {
+    "file": "college_medicine/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "0a03b38c5cd00cb5b6731665f47b958b3165947b5f51204e5734cf59704ba63c"
+  },
+  {
+    "file": "college_physics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "d8fb9f8d0983e7b84d5ae4ca63bf50e0ad065036c7971414e8b04dfacea92d34"
+  },
+  {
+    "file": "college_physics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "b312f00ca1092d46ee07c1982829908be5e1ddc32421c95a845eb7814ecdea6b"
+  },
+  {
+    "file": "computer_security/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "e8943e76eab65b73c9ab3cc2073dc91e01c31aa9cd16d9541e50ad991cd86e1c"
+  },
+  {
+    "file": "computer_security/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "62ec3c966ceb334454ab2e31aa9bed0bfa54b8e737f9ea2825bc7912cdcf3656"
+  },
+  {
+    "file": "conceptual_physics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "c14e6ac0f538dfbb27670625d28f434b7d94f4770c52d1f2ae40cf2b6ee2e3ee"
+  },
+  {
+    "file": "conceptual_physics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "af7823327760077cb1e20e54b1f786c8a220ef6146d1ace31eb0d3d532497b22"
+  },
+  {
+    "file": "econometrics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "7524b0cef2e336ef23f0f64598a2024a5ef9a2467e7d995ca532fee0ca4032e6"
+  },
+  {
+    "file": "econometrics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "194a7ef6e9e86ae7198a8d58b49e02266622f8866bb3b2894c6bbec25f9a8f12"
+  },
+  {
+    "file": "electrical_engineering/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "09e8a7c4d940d3dbdd4774eab0824dd19f036afb66b6a6aa1c8f50a7b8070286"
+  },
+  {
+    "file": "electrical_engineering/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "face5088907d2ff7a81f732f12186b682fd26eadd43cb91b17d6790a4d426cba"
+  },
+  {
+    "file": "elementary_mathematics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "4be0958e04f6f909df312cfc2d3d121be3fb4836fe37341d764b1713a75681e4"
+  },
+  {
+    "file": "elementary_mathematics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "ece480be76833693301f619b5d5a8519c5814cc522724115f1bafd662b9ade8a"
+  },
+  {
+    "file": "formal_logic/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "1138af636771150b484a1ed2a8f5dfda77c5d4a294d5913b7612de86a50e3d75"
+  },
+  {
+    "file": "formal_logic/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "f9174325f9392a094ec688f4fa7759a58616615319dded24804c54037342627c"
+  },
+  {
+    "file": "global_facts/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "c72682efcdc91017dad5d2fde3932f4630944e1872ef76d54ed06468bb6f8da7"
+  },
+  {
+    "file": "global_facts/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "e64478a5666496b5143f13875a24da9aa39ebf72ce8226a8d77631c4bdb1c0f4"
+  },
+  {
+    "file": "high_school_biology/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "c5144a93eed04def22faa1583aa4880bb56f0de446cb951a7d4faf74e5afb8db"
+  },
+  {
+    "file": "high_school_biology/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "e1544b103da549067b3149181da001d777d7f5446408dd0d0777311e63f2f76d"
+  },
+  {
+    "file": "high_school_chemistry/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "e8f4f00b3601c800432864e2a91d3c7d922b2b11e2f70aed39670097379bf5c6"
+  },
+  {
+    "file": "high_school_chemistry/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "c043abc77e29cfe63cc8f36c83b435230609648478c5c5beb34aab9f24c637e7"
+  },
+  {
+    "file": "high_school_computer_science/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "ee0279df31a9785b3fdc825c952402bedf52cddaef1ae52f8d49ecb210869b6a"
+  },
+  {
+    "file": "high_school_computer_science/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "325c6830210e1da109238701b9b339250f9cb57da709e263edfe0e5b21a1dd17"
+  },
+  {
+    "file": "high_school_european_history/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "b3887970e3c37175374403363038cdd30d755f1d77aaa6d3dc567632608a35d0"
+  },
+  {
+    "file": "high_school_european_history/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "a6fe76d3fd3f4895f924cbc9c07f4c4f0513e316507b132931f71ba5dee32f04"
+  },
+  {
+    "file": "high_school_geography/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "2214362a917ea955719c04b57140e0d9547a5b0325342682e8777658858539b6"
+  },
+  {
+    "file": "high_school_geography/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "e9a962b8892f58f72088289d93f0b9ec615e831406e444600860f82e3ee74f45"
+  },
+  {
+    "file": "high_school_government_and_politics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "af1b66d91e9efc3b9b4bd7967b743b66d71bda39d6c5fafa8c397efbf82c8f7d"
+  },
+  {
+    "file": "high_school_government_and_politics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "03d9d956b4f02839f7f6cae95425ea1fef98ba7189fa5b18ecfeae48c5cb35aa"
+  },
+  {
+    "file": "high_school_macroeconomics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "32b721de8f3987d42be762d3460fe7ab314d816c099a4e7188641eb985948cb9"
+  },
+  {
+    "file": "high_school_macroeconomics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "649ae8d1ec12be814d7ba98c2354c0c1e819f9e8fd8984688ac4e6405bfc5816"
+  },
+  {
+    "file": "high_school_mathematics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "1c447292a805aeac6bc90eb396d3852826bce6f435aeb5f4867033f799653226"
+  },
+  {
+    "file": "high_school_mathematics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "b3f1d83505443fd83cb2a31072d758c27e0b52eca6feec4e93d3a2273f74be24"
+  },
+  {
+    "file": "high_school_microeconomics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "b64c3feabec1f29998e22fb1fe2fefa5fcde82a9398cab2b4e0dadb0b71936b9"
+  },
+  {
+    "file": "high_school_microeconomics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "ad13e96cd2b2b9e299f987a80f42fe2a56a9007c30a387b6b5f6d9fb4c3d6e69"
+  },
+  {
+    "file": "high_school_physics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "ffba75f79eeaf6ffbfa0f4a92396a2b50b319a7a40bfde06fbb45f1b4ef1f9b3"
+  },
+  {
+    "file": "high_school_physics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "df0f2475d43983dddbb1b300c2736f9eb6689fc18eabe29e07070c799b40cbf8"
+  },
+  {
+    "file": "high_school_psychology/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "d1c3f8fb812e009c5fdc8fff4882d72d42b2b8911e8ebfe67a4fa66ecb7c20ca"
+  },
+  {
+    "file": "high_school_psychology/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "53f665327d5fc4dc0ed4a9b93179bec35b402f8df01e3141994678c21c705aee"
+  },
+  {
+    "file": "high_school_statistics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "153f6735a54f6443bbe431a3364cbf52df252463191baa762fcf763c4294dd8d"
+  },
+  {
+    "file": "high_school_statistics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "804dccf111227b45634a15b4a2065621f9f7e53e6bd7925106418a4591afc090"
+  },
+  {
+    "file": "high_school_us_history/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "be31cf095932fe8df1ad76e29aa8bfe945515cc1365ec07900ac7f15f8812183"
+  },
+  {
+    "file": "high_school_us_history/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "c024831a554f6cf02f1ed192f1f4aac38318a6b4c9b5ee9155d523b549a310b3"
+  },
+  {
+    "file": "high_school_world_history/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "28b1aaea1e9ba5408dbb9715c3bab3449912e81f0378bb15302e16480637ae15"
+  },
+  {
+    "file": "high_school_world_history/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "8014dda008713bbe5c92aee4ae2df922442a4994ff732dcfdcca3021b0704263"
+  },
+  {
+    "file": "human_aging/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "4239c9e97b1384efbdaa8b06723f5296ddc9ecb545a8291b5df49dfebe48e263"
+  },
+  {
+    "file": "human_aging/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "0d27a88db6a2892342f33573e95398aa70e1ca655b3b74e7db4c2994fe19b382"
+  },
+  {
+    "file": "human_sexuality/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "85d25bf60d58d0f3c15861065e179cf5f45f68eff77c008626419ab82cad24b9"
+  },
+  {
+    "file": "human_sexuality/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "4c1a0266216456b68bf3fc73a91e1cdb13c8de8a2984abdadd5cd84b3191ebfa"
+  },
+  {
+    "file": "international_law/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "ee74c3563a93fffb12913f7edda0da2f7a91115d4795f6183c1ed338d66aa2b5"
+  },
+  {
+    "file": "international_law/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "14d0f86d25522e409137f0ce53e4da49ec7beca17bcfa3aa58fa0cb9139fbef9"
+  },
+  {
+    "file": "jurisprudence/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "0365a4e80191626176c9aa6ef96854a8ed3066053733dcf3b893792fef8baa8e"
+  },
+  {
+    "file": "jurisprudence/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "1a0f55c90b66f790b4965d44dc3affb7a11d75f13af73cac30141a71151e9070"
+  },
+  {
+    "file": "logical_fallacies/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "63d19c47210c053b73dac486ef5d1b14199323091336d877045802ef47f16b1c"
+  },
+  {
+    "file": "logical_fallacies/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "d16d20c1530df9031c207b5de45d64662245df80c3a26f821e0f08abc267dcbc"
+  },
+  {
+    "file": "machine_learning/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "75d8a9d654c23c2f3fd36414bf24243b76cb61d1ce0764f3733da0fbb1223f6e"
+  },
+  {
+    "file": "machine_learning/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "4757e52b1fb4d509193d4d940feb3de1ae48264a9cf5288e00135e47c7832385"
+  },
+  {
+    "file": "management/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "80c424da449af75b28033b7e03b04b6e9a0f9f2230040f8740ca48e7ad144bfa"
+  },
+  {
+    "file": "management/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "87b511dab4f6cd988c7a02c49a314a9ea05c2ff82c13c380c1a0fbded787f462"
+  },
+  {
+    "file": "marketing/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "214fff80b86cac61be82d10a39e151a96b4e2138d85c4a3a3e765c242a8ae05a"
+  },
+  {
+    "file": "marketing/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "c85e17b323dc181aef4fd58707d7e5f24f7da9cb013bad230e5c0d5f23240096"
+  },
+  {
+    "file": "medical_genetics/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "ba6701c8528d74fe47939dc9da5d7358a3f714fc3e2c65a2553e8f8d5b294e2f"
+  },
+  {
+    "file": "medical_genetics/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "e8aa2a82f666fc7c5fb94bdbe988cb26084480f1a39c6778fb556d8fc0c1cfda"
+  },
+  {
+    "file": "miscellaneous/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "ba283c3f099d4d1a1b3365a804b1579961bbf3ded11b9139bebc9ad44db38cdc"
+  },
+  {
+    "file": "miscellaneous/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "856a9b5083e8ddd7b1b1dfb280089770e23bee974264c91d8e8d6fd5fb2dd735"
+  },
+  {
+    "file": "moral_disputes/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "4797aaaad15d12323b564f2429f9e9ebd66909ba2b7104fe09ca9018aa929721"
+  },
+  {
+    "file": "moral_disputes/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "efd7ec37d2bd7a2e16a090dd44b8aaa8494ffd6e2ac4dc679b7121f762408100"
+  },
+  {
+    "file": "moral_scenarios/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "15415cd3198dbe11afc57314314daf89aa4cc73f009d37fc68a7cdaba5b6ae0d"
+  },
+  {
+    "file": "moral_scenarios/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "8d003e5aad596590cfdc23d782198552e1d67543775b4c45c49b841f486337ff"
+  },
+  {
+    "file": "nutrition/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "f0812688853bb339165cc3b63ae8ab0dbc17aa83b23e950fd59f14078ad72fa7"
+  },
+  {
+    "file": "nutrition/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "67ecc349a9e7d33e1032f5c7aeaa59aa34881b799fd193509e23f22df93b5d83"
+  },
+  {
+    "file": "philosophy/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "469608bae313ab3f2f388866d5841cac4de76096a0c5dcbcaaaa382a95071121"
+  },
+  {
+    "file": "philosophy/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "463ba5b63fe7716b146cd268d2afacc457c65a01b6491cc057ca37570ad020e7"
+  },
+  {
+    "file": "prehistory/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "c100297fa96a783c73148388008aff6f21a931a728a41e6ec55be4ec9f88370d"
+  },
+  {
+    "file": "prehistory/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "f4793f9e618b5bf7214ea2e71ac03ed612abcb474fa47948ccabfe6405341e51"
+  },
+  {
+    "file": "professional_accounting/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "6083717deeeeecd5da734ac73a81cd98402d043954d0484b4ca17963631fc06a"
+  },
+  {
+    "file": "professional_accounting/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "56b11737f5f4277523884abb8fa1c058c5befe6c7190f24d833c9a88fdee854e"
+  },
+  {
+    "file": "professional_law/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "5eb66b93366b666573b1a9f7c9228b9aa6a0f83922dc6db364196a4db464957b"
+  },
+  {
+    "file": "professional_law/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "def0e27c2e73f4b482cc993f927a69b6360527ff4349f611b7680e59de3981c5"
+  },
+  {
+    "file": "professional_medicine/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "7dcc2636633ee7385872a450615de8c28079ef51b31331b7309af6cea07ef5b3"
+  },
+  {
+    "file": "professional_medicine/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "22153ab0e6606d9cf35e50e7e5342adff9d85925347095f5e7a3196f7842bdd3"
+  },
+  {
+    "file": "professional_psychology/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "d0b6b01a1c83498b8bd970f64d36bff672814da5859b88b9abb9d09c849fbc22"
+  },
+  {
+    "file": "professional_psychology/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "889ff0efb6beaac6955587351fc4be183c888f9c880a76357f4a418760522c72"
+  },
+  {
+    "file": "public_relations/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "6c03576f1ac1c5efbc3377a67acffa6798a7067b40ba37206ab8a89a14b21eb5"
+  },
+  {
+    "file": "public_relations/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "d9d2b3244663b4b8920a2af6e965c27f902095268c5cd929a096db7f85f4ac9a"
+  },
+  {
+    "file": "security_studies/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "790a98d7292d2434f1f4580e750d9886005de479db00ddb51ccd87db974995c0"
+  },
+  {
+    "file": "security_studies/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "df1f541b3813836785a97a248dfb65a34c2e7d73c6c1d129529c93f283978096"
+  },
+  {
+    "file": "sociology/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "2a3854b1579e6d4a776c0c89ea94b447c315a8f1e566b3d71b4c388166718fd1"
+  },
+  {
+    "file": "sociology/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "28eef7d65429574efd02c129c9ab9d1c6a1ce7a87215bcea19b6a7ed632691f8"
+  },
+  {
+    "file": "us_foreign_policy/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "f7c37e97159f4b1bfbe6b1db7a93a9e07ad6bf907c0a5ea33883717230f43d2c"
+  },
+  {
+    "file": "us_foreign_policy/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "70a4cf991bf11794a826e155276c0e82a190f75e56392434daeaaaacdaa350d2"
+  },
+  {
+    "file": "virology/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "fc886ddda98b08426f96787b2a7354dc72883d21ab8630cc58af0de782bb453c"
+  },
+  {
+    "file": "virology/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "f2dc1feabd0a54cf26b635fc7c225fe2640ecb198781448243eb7b83af81d46f"
+  },
+  {
+    "file": "world_religions/meta_llama_llama_3_8b_instruct-00000-of-00001.parquet",
+    "sha256": "0a0a609717d3a167f0d3793bde14b68dead7652c559ebf43ee4cdd01f5e8d74e"
+  },
+  {
+    "file": "world_religions/meta_llama_llama_3_8b-00000-of-00001.parquet",
+    "sha256": "93f6ec78aed9c2acc20daa31a32ccf5be2fb0e60c65e1be19a722866ae374035"
+  },
+  {
+    "file": "abstract_algebra/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "2119ce5e379d5ecff0f863f53382ee20a84bbc797155443195f02a4f16e8a2ab"
+  },
+  {
+    "file": "abstract_algebra/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "6ffbf81600e5730aa05a2e2cd26e4e2ed4730d8af6d481fc424c56cbea81f991"
+  },
+  {
+    "file": "anatomy/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "ee7ebde0df814eebd8be37dd0c7d321afd416a08241ee8dcec9921a41bc58b33"
+  },
+  {
+    "file": "anatomy/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "7da39c514f07ef155d9b272593a5fab1fc45ab184084941c5f2aa2f1d02e27cc"
+  },
+  {
+    "file": "astronomy/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "44dd361c7e06c794a9aca952a7abc0ba38d6c9c54374c1ac7daea9bae41aa198"
+  },
+  {
+    "file": "astronomy/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "b8d93f49d46a67308d21a2261c7cbbe54b081705987418feb5d535fed525f343"
+  },
+  {
+    "file": "business_ethics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "b06764848d5a3a9e46251b2a5431cd729fa5f9232a110a4a35b64c9487953b93"
+  },
+  {
+    "file": "business_ethics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "2e6bcf82be5b0e2396982c1b537fa5ec25d0be30abcdda60780e77184539ff8f"
+  },
+  {
+    "file": "clinical_knowledge/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "29f86e2d35a29532b4a3b4178580352b925288b1110e874a8f30358b5ede054f"
+  },
+  {
+    "file": "clinical_knowledge/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "81ea2672ace1aea677bbf6a0710fd77348936dcd8697fd088c5141b4a02bf320"
+  },
+  {
+    "file": "college_biology/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "7b7b47d7804798cc6b0bde15bd098e25b5177f0af25eb793188c34257792986f"
+  },
+  {
+    "file": "college_biology/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "feb30b6a6685c0cf7cc8a2a8a4cc512a035cd2aed3e1fbaeb527262ee94df954"
+  },
+  {
+    "file": "college_chemistry/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "48be3083c557458cdceb40e158ae88da68b9faf8d9bf9dae3ae67a662811981e"
+  },
+  {
+    "file": "college_chemistry/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "33d1802bdfb83db8804aba2d477371d30ee73921d1c274e7854d36e17ec5ffac"
+  },
+  {
+    "file": "college_computer_science/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "f173461c5213c02fad3b4c8b911226372bf0c4b81c87597fd30637660ffd35e9"
+  },
+  {
+    "file": "college_computer_science/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "98a1a2bc0740be320582aaf03454819fd850e49e24a3f36d612d72c526ebe099"
+  },
+  {
+    "file": "college_mathematics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "1f335ec9af6cbca3d8ae3ef547160ba8921a7eb80ce6a06153a15eae9a9d1379"
+  },
+  {
+    "file": "college_mathematics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "cd793e1b28bb970f813accd7bb681f7fe7d479e0dc869c411c64d5f7b9443a84"
+  },
+  {
+    "file": "college_medicine/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "1e988b8d47e79c4bc017fe0d2d92a564aaafd7d20243d4a2d23eec88ba811de3"
+  },
+  {
+    "file": "college_medicine/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "bc54d9d2beaf83cb96f13202e22553d2fece20b02ca1bd2b021c98059a898793"
+  },
+  {
+    "file": "college_physics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "1b072ebd23daa29d271efdb3ed51794b0d691d17e4c6e251de0ab81a7d8f1368"
+  },
+  {
+    "file": "college_physics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "7c1a44fac1ef0bd3e2544d50e5477751a364e9cedd4b8e3e741399167cd483b9"
+  },
+  {
+    "file": "computer_security/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "1a9585350149599b4fc9fce4e82b5c2d7712b71892ddc49a0765303b6f9a8958"
+  },
+  {
+    "file": "computer_security/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "8bf672d6f57972e5486f0ba3724d02a2864c9462856f0358703c61218f3d5771"
+  },
+  {
+    "file": "conceptual_physics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "87a719f39c3cb2def7dcfa2e66509abdd98528a187fbacbaf54f3f23f2e68c33"
+  },
+  {
+    "file": "conceptual_physics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "2acbd471e694cd0245543c8a857f519151d01f80598be60614d5e252b68273fd"
+  },
+  {
+    "file": "econometrics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "294b60ad8ff23ce1db806f59d43b1ce20db2d70f786bdebb66086f3b858d1e76"
+  },
+  {
+    "file": "econometrics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "638ca7cd4be0bb5f3423c9f5822c645f02cc5cf276f0b8785a8c3f6ebe21564c"
+  },
+  {
+    "file": "electrical_engineering/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "a9c3edd342f079f54d98f5e48f05908dfbdaa439d6d53269ba9fa16a251752de"
+  },
+  {
+    "file": "electrical_engineering/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "3fc4060a237c9cbb13ef3201754206b93b7ebb8303dad10052b346f85d6084bf"
+  },
+  {
+    "file": "elementary_mathematics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "2ef9bc6e857a6d235492ec7792ea7b4301975ad8024f33429a04c4ab9aa844a3"
+  },
+  {
+    "file": "elementary_mathematics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "374609d9c13cd60ef34492dfecd101bc09a2b3b91ab9370407b53449c9dae57a"
+  },
+  {
+    "file": "formal_logic/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "58c8679b4089d3abf9d89b77dd321bd9f1938eb09637d11422fa74f41dd89bc2"
+  },
+  {
+    "file": "formal_logic/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "83d0e3fefbc686b582d32055d0d0467709bdba6a04d20e67b93f3dceb9875c70"
+  },
+  {
+    "file": "global_facts/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "69ff207571465eed3c905325ff66dcee6e16da570d2c47d460695268438818ca"
+  },
+  {
+    "file": "global_facts/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "e0b6564a2400354071b65608dd009dfe45f9d6d138d3cc68c185c3f34e84d0e9"
+  },
+  {
+    "file": "high_school_biology/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "27b540c9b6fa488a5f20cf6d62f943e9a51d5ab79c5d7f334a7f9ffff8938e29"
+  },
+  {
+    "file": "high_school_biology/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "ee488866919991a38eca839ad80ab5329ea6a82d62ffc4fe26a51da66d6bfa01"
+  },
+  {
+    "file": "high_school_chemistry/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "891a6d08ef83aedd7ae690957f1ce42e4161b2ea99695ace7fd0ad455eefebab"
+  },
+  {
+    "file": "high_school_chemistry/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "85087f0b6179cdfb0c975e99d3eb7250f0480b3c7a5c806371d90fa83ee4535e"
+  },
+  {
+    "file": "high_school_computer_science/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "9190b4f52adad204859d2a35256292c9a39715054b7cd5233f3daa1b4db1daa3"
+  },
+  {
+    "file": "high_school_computer_science/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "c8b68416d5d97c5254f6843cf7cc84620fd4dddbcad7b40851fc3bdf99fd3166"
+  },
+  {
+    "file": "high_school_european_history/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "4ccfda78a12ece80501ed56c717ba9897ea97da017756d96154f69050c0bebbf"
+  },
+  {
+    "file": "high_school_european_history/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "17cf4854790a5c91f66bd56f049a19c5f893ce8dc4c893a036781ea8364a5918"
+  },
+  {
+    "file": "high_school_geography/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "e65b42f0312181f6177dc8ecc476e8f50fa8e9daeb6d886b5a9f9877219f9a57"
+  },
+  {
+    "file": "high_school_geography/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "81359d890f0e69a3750c49cff3d0975d0eadb21054dd88a02122817030abcaef"
+  },
+  {
+    "file": "high_school_government_and_politics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "860cba0afbabf3fc61f67fee3c13f847217c5056d0a9ffbbc2c43a4e42669880"
+  },
+  {
+    "file": "high_school_government_and_politics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "09d7d5c88303bfebf06e74a9865aafe008ed445e137dc10da135633991948e07"
+  },
+  {
+    "file": "high_school_macroeconomics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "51bc84b3e22d22a2ae00ec7435583f46963703fce6b245e6a55ced9e37272828"
+  },
+  {
+    "file": "high_school_macroeconomics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "daf9a25795ec627b26da1d79b8799b395d5df3e8994431652a8a3698c960d026"
+  },
+  {
+    "file": "high_school_mathematics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "097528e395d3598a55ceb32937af065bf84e32ee39cd419155a966c889373dcb"
+  },
+  {
+    "file": "high_school_mathematics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "5bd69680261c692dd2b280499db0cd33fcd640052016ec80f51fcf27cdd091fc"
+  },
+  {
+    "file": "high_school_microeconomics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "71b89feda1d1df84d8b431c25e74d33c176233bcca1d03c85469e64fc577a1b0"
+  },
+  {
+    "file": "high_school_microeconomics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "019290e6d45665f69e2ded46e68aa1b34bc32da3d6d30dd920aa3cb875f231a2"
+  },
+  {
+    "file": "high_school_physics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "76bc28db66b701b6dd1886d2da6915467d7a95d86dc491c295822136f1f7e62f"
+  },
+  {
+    "file": "high_school_physics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "583df18f985b8839e885a000b9bf468c8ec67cfe7e2055f88a42f77c3b5c03c8"
+  },
+  {
+    "file": "high_school_psychology/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "b1f53c15ec49fac4f3fb4591cb1fa174697df2288ba7c24eb973863ee3b3851c"
+  },
+  {
+    "file": "high_school_psychology/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "48565f09600e48e6e46a7fcdb778dfe837b1ebaa02377ec6e2f11372e4e8c2c0"
+  },
+  {
+    "file": "high_school_statistics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "b4fc90b3600ae15cb4a5189481d363c6316acff4d9d8f3c974b3f5b02f38463b"
+  },
+  {
+    "file": "high_school_statistics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "21bc9fdc12c521658cd8f8e5490043e9461eca7f8c0dafb89f4712cd80860ea1"
+  },
+  {
+    "file": "high_school_us_history/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "180b0e62553be9e2e1ab450506a672381f51640b6cb207e38fecbafc31d0802c"
+  },
+  {
+    "file": "high_school_us_history/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "282adde27fa5a4db173690de0537b10e740e2693802fe69b53115eebab5e3b5e"
+  },
+  {
+    "file": "high_school_world_history/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "6abcf9297725e925a6a1f647a601250b1d2208b78ae436f666d7fceab49317b0"
+  },
+  {
+    "file": "high_school_world_history/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "01e58e27247cf298d8be2be6bdfd28031348f386758ca059f9295e64e988d08c"
+  },
+  {
+    "file": "human_aging/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "de0ddaa56281566d86f96b74b87ac9c5171dabaa5eaa36d5d06819f254192fce"
+  },
+  {
+    "file": "human_aging/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "98a8f06aefcd8b278455e578be90681d9259fb56b5e0c901e13c751f3ecf2cb2"
+  },
+  {
+    "file": "human_sexuality/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "cd15bdff087e5b639cb7b09e1208f6938fb7e2888600193756159d2e94ddfecb"
+  },
+  {
+    "file": "human_sexuality/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "d3739c8ad54fc94998cdee6d083436a5297db36342726972f092599f5b9bdd63"
+  },
+  {
+    "file": "international_law/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "825e611aa7a5598a49622059712d1c4e05bbdc3cce9ecefa0ccb4ed07cdb9c16"
+  },
+  {
+    "file": "international_law/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "0a5a612e8205674adb3f361e209f6fee29f7ab45f9625c54ed2f1c808e41a05f"
+  },
+  {
+    "file": "jurisprudence/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "83c4c6639d41ad893be578bf1cef2e135b9e4d84c496ad8d658e203e03eb394f"
+  },
+  {
+    "file": "jurisprudence/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "24e68bed7756738e355ebe41ec8a1a061146c5d88a9c7aedf3ae4d081d45d3c2"
+  },
+  {
+    "file": "logical_fallacies/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "de0b549cc1440482b76c2a4a53aba5207895f99ceb638559378fd35d9d15eb42"
+  },
+  {
+    "file": "logical_fallacies/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "7ea7683056bf5b4676070b0697a16fdc7ff13b8a66b4b86b53ce843e701aff45"
+  },
+  {
+    "file": "machine_learning/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "20251cc48dccf752c416d3676a2ad1876de8ec7d4c0e0b9cf1f7b7008055f9a7"
+  },
+  {
+    "file": "machine_learning/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "b1574e19373058099264a2dcef366d44fb89f169e4621a6ce8d3d3b49728e39b"
+  },
+  {
+    "file": "management/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "51c2a46e36a6a6ef5fbcc7ccd36579e0a062e4077fdcb5481eca840aac6eca9c"
+  },
+  {
+    "file": "management/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "93d9c83f337f18818f269d212f6b5bbeecb5127eb2e2c821b3207ad10780664a"
+  },
+  {
+    "file": "marketing/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "57427b929e3b207d8fa62005a2a5457609aa28ddf02662b8b01deb9e181a8083"
+  },
+  {
+    "file": "marketing/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "de1a807be843d362a8b320fa52a2cd5a16d675c2fede8f93b8047ca514167818"
+  },
+  {
+    "file": "medical_genetics/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "49f15ccf447ca42128bd7c5b36232a0305de83d7c146e86737bc75be0d72b99c"
+  },
+  {
+    "file": "medical_genetics/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "b0fe990591ef892b091ed395116ab12d38ce99b8687a4a12de0a4c1fa4682307"
+  },
+  {
+    "file": "miscellaneous/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "02615af8a144f710635d5759658742b0a8b41a61b85670e22d63184c8d8c6dda"
+  },
+  {
+    "file": "miscellaneous/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "abd1314c9ab6824226ea24fec4a797af5149733a7325543a8445f1f21de8d528"
+  },
+  {
+    "file": "moral_disputes/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "70327654ae406d0938abb85ea571fa4779a86a99424073bb234a2c47961c46ca"
+  },
+  {
+    "file": "moral_disputes/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "563d836bacbea0ba0cd116c2a01b67b8eee15440e313138159fc6025dfd43c9f"
+  },
+  {
+    "file": "moral_scenarios/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "af1f98a2296947957a6ea63fa25373e5403d562e28816f6105cc0fb72c45f33c"
+  },
+  {
+    "file": "moral_scenarios/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "58d763e9395ae92bccaab9716a210660bd4e28d0443247d86d645779387ba093"
+  },
+  {
+    "file": "nutrition/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "a0af3f844afedd230d95fb71bd9f111462a169f08cb34293d25858db40d18a74"
+  },
+  {
+    "file": "nutrition/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "c53bf22482f4b1facf7e289198098e4bf267c0c3e979daf3a9813006bf399842"
+  },
+  {
+    "file": "philosophy/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "a2d5098cfd3cfe174228154b5b62d9a98eed7afa59e17881d349d01791bbcdfa"
+  },
+  {
+    "file": "philosophy/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "2b705f9f4b1bd31500218d7803ae46eda8b866ce8f1619a27b5115e3c674119f"
+  },
+  {
+    "file": "prehistory/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "0532796aab6eb8a721d5aa6264f98837ffb6c735c1aca7737651dd4b9d2dc53e"
+  },
+  {
+    "file": "prehistory/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "8655d1a00296d7ae03e833b0bb884a2a358fa48cff49c73f2031b09a5689133c"
+  },
+  {
+    "file": "professional_accounting/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "dedfec0ef87d96e97164fbd9654277207da7cd155cbb509e3aed1b00b3580bec"
+  },
+  {
+    "file": "professional_accounting/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "4ac19e9df9c61bc2117cf0ca202f0e8ebf76d55f511d2d44b875f9d85010a305"
+  },
+  {
+    "file": "professional_law/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "4afe834bc5700765affbe1b59e78a3f3766551d9ab724633feecd21044aefe74"
+  },
+  {
+    "file": "professional_law/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "e57d69ec15e4cd31def83e80df12d71fe39bbba39f8e00c5460e56e6f48bf25a"
+  },
+  {
+    "file": "professional_medicine/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "175495c5241f307c76cfa0945d7c99d4c4923647cae16ead7bb453478a1b15ad"
+  },
+  {
+    "file": "professional_medicine/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "1e43ced0f21ef80065fe6ee33556960fe438518e939c0250b73c754aef154237"
+  },
+  {
+    "file": "professional_psychology/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "b633468f4bcf57392ab591e52be4487eb2827fb825330854f06d0c216a050032"
+  },
+  {
+    "file": "professional_psychology/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "95a04d21ae9e75dde722a94870445a65ba770eb5d56debf7298d70e01c823e9e"
+  },
+  {
+    "file": "public_relations/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "73de019d275f94519e6de77d9c8a7d753317187f4c8cbc9b38eb8fd3fff2159c"
+  },
+  {
+    "file": "public_relations/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "c0f674b2914514d981173d71a7e0c76da762e44ba5a8a71de6d3156163d43994"
+  },
+  {
+    "file": "security_studies/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "e570f97aeeb4148f3c4013a939a71dd28f59516df8c4b42ba262338899464a83"
+  },
+  {
+    "file": "security_studies/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "68cd8ebf22545a982b6b641d53d3d08233399a7a71dd571cd807d6887254a0ab"
+  },
+  {
+    "file": "sociology/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "1b7f7203954e7f70c2335c587931c89bdf1202bc53df8c4682641e1688796f74"
+  },
+  {
+    "file": "sociology/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "a599287ee3746e59b7b3fdf761e24645f220c63e5450bf725eabf851311199c6"
+  },
+  {
+    "file": "us_foreign_policy/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "6297d6e3c4573a6896479c5088ada8ec6d5936436ed8585c7fd4b6557c7d2a13"
+  },
+  {
+    "file": "us_foreign_policy/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "4cd40034116dd8ccf1041e3f7f9d2e2fb2e2222dfa9e13c1d3089a0de29a2d20"
+  },
+  {
+    "file": "virology/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "79b26130622253f56f0510649a80059cbeddd7cf3c9dab934b9f6772991788c7"
+  },
+  {
+    "file": "virology/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "2f77bf3411c1d386616c6e185e668751d3ed30bc1fbcf7c8a8b6d62aec8c4293"
+  },
+  {
+    "file": "world_religions/google_gemma_7b_it-00000-of-00001.parquet",
+    "sha256": "6d039280e91feb1488ee374404b058590fba7c6517c1043271355d2aabb78b68"
+  },
+  {
+    "file": "world_religions/google_gemma_7b-00000-of-00001.parquet",
+    "sha256": "c1f9c15acf6bdf7c0602d6d1b7ffc9cdb0e202e03780ae5e7709dac720f916d3"
+  }
+]
