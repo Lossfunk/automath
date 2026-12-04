@@ -1,0 +1,5 @@
+origin=0 jobs=992426 max_lost=4211 lost_for_stop_top=1807 best_jobs_among_stop_ties=1807 common_top10=3 direct_reruns=29 timings (sparse/compact native batch) 11.901268 71.75883
+origin=1 jobs=926394 max_lost=6358 lost_for_stop_top=6358 best_jobs_among_stop_ties=6358 common_top10=5 direct_reruns=27 timings (sparse/compact native batch) 10.192043 52.890038
+origin=2 jobs=806171 max_lost=6663 lost_for_stop_top=2306 best_jobs_among_stop_ties=2306 common_top10=3 direct_reruns=29 timings (sparse/compact native batch) 9.666177 53.551016
+origin=3 jobs=682057 max_lost=48429 lost_for_stop_top=0 best_jobs_among_stop_ties=0 common_top10=1 direct_reruns=31 timings (sparse/compact native batch) 8.08945 29.489534
+overall 39.848938 207.68942 blocks 11273 departures 12 k=6 trips=16623

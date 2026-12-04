@@ -1,0 +1,5 @@
+'JobAccess.egress_loss' does not depend on any axioms
+'JobAccess.anchored_losses' does not depend on any axioms
+'JobAccess.window_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobAccess.weighted_window_loss' depends on axioms: [propext, Quot.sound]
+'JobAccess.egress_window_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

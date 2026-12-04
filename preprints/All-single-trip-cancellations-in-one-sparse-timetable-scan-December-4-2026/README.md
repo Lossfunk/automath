@@ -30,6 +30,10 @@ Times sum the medians of eight queries per date, one pinned CPU core. Comparator
 
 In the 07:30 weekday South Station scenario, 1,178 of 1,826 stops nominally within 45 minutes fell outside that window under **at least one** trip cancellation. These are per-destination counterfactuals, not one cancellation losing 1,178 stops. A stop needed at most six exception entries across the replay; a trip boarding state needed at most seven. The model uses published scheduled services with a two-minute station transfer allowance, including on-vehicle continuation, and no walking links, crowding, updated predictions, or guarantee about real travel. It assumes the schedule with the cancellation is known when choosing a journey.
 
+### From stops to job access
+
+The [job-access companion](job-access/) adds a public pedestrian graph, official employment weights, and a departure-window threshold. It gives exact modeled job losses for all single-trip cancellations in **195 ms instead of 1,024 ms** versus matched batches. Job-weighting and departure sampling materially changed the accessibility conclusions. This is a static-model replay, not an agency forecast.
+
 ## Prior work
 
 [Dibbelt et al.](https://arxiv.org/abs/1703.05997) provide the Connection Scan Algorithm, including trip boarding flags and separate earliest-arrival/profile tasks. [Delay-robust journey planning](https://doi.org/10.4230/OASIcs.ATMOS.2014.1) studies decision graphs under uncertain delay rather than enumerating counterfactual earliest-arrival times. [Replacement-path and sensitivity-oracle work](https://doi.org/10.4230/LIPIcs.STACS.2018.13) is related. [Colored failure labeling](https://doi.org/10.1007/s00446-026-00506-1) treats whole groups for connectivity rather than these exact timetable profiles. Failure here is a label shared by multiple segments of a scheduled trip. The claimed contribution is the exact sparse profile recurrence and its use on this timetable workflow, not CSA itself or a general asymptotic improvement for shortest-path sensitivity. No matching specialist treatment was found in the reviewed sources; priority is provisional.
