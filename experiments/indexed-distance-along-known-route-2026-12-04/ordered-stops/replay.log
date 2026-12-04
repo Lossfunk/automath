@@ -1,0 +1,38 @@
+cold native 0 88.10778099996242
+cold native 1 69.23557999994046
+cold native 1 70.59833499999968
+cold native 0 71.15604699993128
+cold native 0 73.74774800007344
+cold native 1 71.58167400007187
+cold native 1 69.68123399997239
+cold native 0 73.34023999999317
+cold native 0 74.38073299999814
+cold native 1 74.08865699994749
+{
+  "n": 873,
+  "stops": 39244,
+  "loop": 12,
+  "upstream_full": 10,
+  "fast": 12,
+  "fast_loop": 0,
+  "not_identical": 0,
+  "prune_vs_full": 0,
+  "naive_reversals": 75,
+  "naive_reversals_loops": 12,
+  "ordered_reversals": 0,
+  ">100m_0": 285,
+  ">100m_last_loop_0": 6,
+  ">100m_1": 45,
+  ">100m_last_loop_1": 0,
+  "example": [
+    "646505",
+    "18327532",
+    "10857",
+    0.09516768706896966,
+    13793.944817806327,
+    13793.944817805635,
+    13793.944817805635
+  ]
+}
+P95, MAE (m) [(1.2211926576201222, 36.274567437176515), (1.1119510100143088, 0.9243285438088631)]
+excluded 0 0

@@ -18,6 +18,11 @@ The native Seattle improvement is **54× versus a matched native scan**, includi
 
 Times start from loaded, projected planar coordinates. Cold calls include allocating the line or native route, building any index, and querying; the Shapely cold route also builds its point geometries. File I/O, coordinate projection, dependency loading, and compilation are not included. Warm calls reuse the indexes. Single-threaded measurements; [Seattle results](results.txt), [MBTA results](gtfs-results.txt).
 
+
+### Scheduled stop placement on loops
+
+The [TriMet holdout](ordered-stops/) shows why a faster pointwise nearest query is not a replacement for a trip-order solver: pointwise snapping went backwards on 75 of 873 published patterns. The existing ordered gtfstools kernel did not. A Lean-checked shortcut had too little coverage to recommend.
+
 ## Why the result preserves the answer
 
 With exact arithmetic, a point’s distance to a segment’s bounding rectangle cannot exceed its distance to the segment. A rectangle farther away than the incumbent cannot be useful. If a candidate can tie the incumbent, it must still be considered if it occurs earlier along the line. For the selected segment, a clamped dot-product projection finds the local position. Add the lengths of all preceding segments to get distance along the route.
