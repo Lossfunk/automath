@@ -1,0 +1,6 @@
+n=1502 rho=0.1415226789308 CI=[0.08738655558851,0.1956582283785]
+checked 2400 synthetic inputs; max pseudo difference=0 max endpoint difference=0
+n=128 median ms (stock / sort-once quadratic / sweep): 0.5549 0.021735 0.0155263125 
+n=512 median ms (stock / sort-once quadratic / sweep): 10.146531 0.19642375 0.0665381875 
+n=751 median ms (stock / sort-once quadratic / sweep): 23.606637 0.363426 0.094619625 
+n=1502 median ms (stock / sort-once quadratic / sweep): 141.247339 1.43914125 0.4209843125 
