@@ -1,0 +1,6 @@
+128:1 grouped 10368 KiB peak RSS
+128:1 native 24064 KiB peak RSS
+192:0 grouped 16928 KiB peak RSS
+192:0 native 57856 KiB peak RSS
+256:0 grouped 25092 KiB peak RSS
+256:0 native 129664 KiB peak RSS
