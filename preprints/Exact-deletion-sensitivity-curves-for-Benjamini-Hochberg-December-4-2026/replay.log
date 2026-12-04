@@ -1,0 +1,30 @@
+height.bin n=2550858 checked_5000_small_exact_controls; upper_breakpoints=106 lower_breakpoints=71
+budget 0 guaranteed 169025 possible 169025
+budget 255 guaranteed 169025 possible 169025
+budget 2550 guaranteed 167552 possible 169025
+budget 25508 guaranteed 157898 possible 169025
+budget 255085 guaranteed 24359 possible 176032
+budget 1275429 guaranteed 24359 possible 232926
+budget 2550857 guaranteed 24359 possible 466609
+sorted p-values less than or equal to alpha: 466609
+sorted-input skyline 2.7905 2.75149 2.84913 2.73962 2.9168 2.75141 2.73089 median_ms 2.75149
+sorted-input sort-events 23.1055 22.6978 23.0208 22.6102 22.7752 23.9052 23.134 median_ms 23.0208
+sorted-input bucket+dense 17.7082 17.2897 17.4437 17.5075 17.2941 17.6934 17.5662 median_ms 17.5075
+full skyline 24.0891 24.0446 24.1838 24.6192 23.7959 24.4414 24.0049 median_ms 24.0891
+full sort-events 43.684 44.2484 44.8733 44.1892 55.5523 44.2677 45.5782 median_ms 44.2677
+full bucket+dense 39.0605 38.5469 39.5008 38.8441 53.5577 38.8367 38.5645 median_ms 38.8441
+bmi.bin n=2554637 checked_5000_small_exact_controls; upper_breakpoints=5467 lower_breakpoints=554
+budget 0 guaranteed 10595 possible 10595
+budget 255 guaranteed 10446 possible 10595
+budget 2554 guaranteed 9027 possible 10597
+budget 25546 guaranteed 1688 possible 10632
+budget 255463 guaranteed 1688 possible 11309
+budget 1277318 guaranteed 1688 possible 15579
+budget 2554636 guaranteed 1688 possible 181905
+sorted p-values less than or equal to alpha: 181905
+sorted-input skyline 1.48421 1.39577 1.40885 1.44829 1.46181 1.49666 1.44207 median_ms 1.44829
+sorted-input sort-events 6.97048 7.80719 7.50543 7.1746 7.16906 7.12577 7.37651 median_ms 7.1746
+sorted-input bucket+dense 16.0904 16.0798 15.2566 15.4811 15.8054 15.1892 15.1615 median_ms 15.4811
+full skyline 13.8973 13.6506 15.4313 13.4033 13.6685 14.6783 13.3985 median_ms 13.6685
+full sort-events 19.595 19.3138 20.2784 20.0551 22.0875 20.8634 19.7752 median_ms 20.0551
+full bucket+dense 27.716 28.7498 27.6478 28.1246 27.3764 27.0209 27.7422 median_ms 27.716
