@@ -1,0 +1,7 @@
+2026-12-04 research sprint
+Task: exact threshold graph for pairwise-complete Spearman, not dense rho.
+Workload: Beijing UCI 501, all six pollutants at 12 sites, hourly aligned by timestamp. Use threshold 0.8 on absolute rho; also report 0.5, 0.9 but don't replace primary. No imputation.
+Primary: ≥3x over optimized native sort-once, all output edges exactly agree (plus coefficients where returned), full screening, sorting and recomputation included. C++ baseline reuses pre-sorted stable tie-runs and computes only ranks/covariance on pairwise overlap, non-finite inputs excluded. Exclude load/parse for both. Starters: NApy source/paper, matrixCorr source and non-matrix thresholds. Additional control group same masks via dense BLAS if materially present. Report CPU, memory, share of skipped pairs, and weak regimes.
+Before benchmark: prove rank perturbation after deletion and cosine screen in Lean; record axiom audit. No hub or practical claim before match.
+
+Second approach (registered before running): use approximate Pearson on shared hours after centering the per-column full ranks on that overlap. Projecting away the mean cannot increase error and removes the deleted coordinates from the certificate. Compute the restricted Gram, sums, squares, and overlap count by streamed matrix products. Same strong baseline, same threshold and 3x target. This is a genuinely different screen, not a new dataset choice after seeing results.

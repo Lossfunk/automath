@@ -1,0 +1,6 @@
+'Screen.rank_is_doubled_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.projected_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.project_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.certify_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.positive_denominator_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
