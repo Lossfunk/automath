@@ -25,6 +25,10 @@ This comparison is between smoothing choices on the same inputs, not against gro
 
 A user who depends on slope handling at an endpoint can run the configuration check before fitting, then compare explicit degree zero against degree one and try a locally scaled fit. This is a diagnostic, not a recommendation to change settings blindly. We did not test downstream forecast or anomaly-detection accuracy, robustness iterations, R numerics, or upstream adoption. No speed or memory benefit is claimed. The classical variance bound and affine reproduction are not new; the contribution is the checked STL-specific criterion, witness, and fixed-input replay.
 
+### Default smoothing frequency (no jumps)
+
+With `trend_jump = low_pass_jump = 1`, one nonrobust iteration evaluated **4,150,518** full-length fits. Stock used no local lines, and explicit degree zero was again bitwise identical on both outputs. Scaling the guard locally enabled all 4,150,518 lines and moved the first trend from **2.321149 to 2.680428 kW** and the last by **0.078428 kW**. Exactly **830** minutes differed by more than 0.1 kW; at least ten days from either end, the largest difference was **1.48 × 10⁻¹¹ kW**. See [raw no-jump comparisons](replay-results/comparisons-1.json). This control changes the jump only; it still uses one inner iteration. To reproduce, replace `31` with `1` in the commands below.
+
 ## Verification and reproduction
 
 - Lean 4.19.0, mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`; [axiom report](verification.txt). No admissions or native decisions. This does not verify Cython or floating-point arithmetic.
