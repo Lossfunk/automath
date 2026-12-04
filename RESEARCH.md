@@ -8,4 +8,10 @@ For example, a hard budget for finding a good streaming split and a hard budget 
 
 Lean verification remains the release gate for proofs.
 
+## Current track: start from a real workflow
+
+- Name the actual bottleneck, who encounters it, what they use today, and a strong, like-for-like comparator before selecting the problem. Look for gains in compute, memory, information, or decision quality, not just a large ratio on a small kernel.
+- Search prior work and software; a plausible idea can already be known. Prove the mathematical promise in Lean before the application benchmark. Keep tool and numerical validation separate.
+- Test on an appropriate real workload with fixed inputs, a matched output or guarantee, and measured tradeoffs. Keep negative controls. Put demonstrated results and their artifacts in [the applications catalogue](APPLICATIONS.md), and add a short [chronology](CHRONOLOGY.md) entry only for meaningful changes of direction or understanding.
+
 [Featured results](README.md) · [Full archive](preprints/)

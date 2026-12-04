@@ -1,0 +1,42 @@
+# How AutoMath got here
+
+[Project overview](README.md) · [Applications catalogue](APPLICATIONS.md) · [Research guide](RESEARCH.md)
+
+This is a living chronology of changes in the questions we ask, the evidence we require, and what we have learned. It is not a commit log or a count of independent discoveries. Dates refer to the repository record and experiments, not to publication or priority dates.
+
+## The starting brief: look for overlooked open questions
+
+AutoMath began as an experiment in whether an assistant could find genuinely open problems across mathematics and nearby fields, work out proofs, and check the statements in Lean. The remit was broad on purpose: open questions need not be famous to matter. For each result we wanted the exact statement, a prior-art check, a preprint, and reproducible formal source.
+
+## November 26–28: build a checked mathematical collection
+
+The repository opened November 26. Early work ranged from [derangement periods](preprints/Exact-and-eventual-periods-of-a-derangement-floor-sequence-November-26-2026/) and [Flint Hills–type tails](preprints/Exact-upper-tails-for-two-generalized-Flint-Hills-series-November-26-2026/) to [storage recovery](preprints/The-exact-rate-tradeoff-for-locality-two-unshardable-codes-November-26-2026/) and [comparison design](preprints/Prior-variance-scheduling-has-no-uniform-D-efficiency-guarantee-November-26-2026/). [Judging how often one model wins](preprints/How-Often-Is-One-Model-Better-November-28-2026/) and [asking how many comparisons a shortlist needs](preprints/A-per-user-comparison-lower-bound-for-pluralistic-leaderboards-November-28-2026/) made real engineering questions part of the same collection.
+
+**What changed:** we stopped treating a checked theorem and a novelty claim as the same thing. Lean can check an exact statement. It cannot tell us whether somebody proved it before, whether it resolves the question the author meant, or whether it will help a user. The [Flint Hills scope](preprints/Exact-upper-tails-for-two-generalized-Flint-Hills-series-November-26-2026/) and the later [matrix-polynomial attribution correction](preprints/Degree-fifty-five-with-eight-matrix-multiplications-December-2-2026/) are examples of why that distinction matters.
+
+## November 29–December 2: look for ideas that transfer widely
+
+Rather than use number of proofs or the fame of a question as a proxy for significance, we began asking: does the same distinction explain something useful in an independently motivated setting? Memory versus accuracy in [streaming splits](preprints/The-memory-cost-of-fractional-entropy-splits-in-deterministic-streams-November-30-2026/), information versus the decision it supports in [winner identification](preprints/An-exactly-D-optimal-comparison-design-can-slow-winner-identification-November-26-2026/), and symmetry in [integral graph homology](preprints/Integral-dihedral-homology-of-graph-complexes-December-1-2026/) were productive tests. We kept the pure-math track open; transfer is not limited to applications.
+
+**What changed:** we sought a common mechanism and used a second setting to test it, not just a longer list of related corollaries. The selection rule went into [the research guide](RESEARCH.md).
+
+## December 2–3: try existing proofs on actual workloads
+
+We reversed the order for a while: take a finished proof and see whether it changes a practical calculation. The [native comparison scheduler](preprints/Prior-variance-scheduling-has-no-uniform-D-efficiency-guarantee-November-26-2026/README.md#native-r-comparison) computed the same scheduling probabilities faster but did not speed up model fitting. A [River regression case](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/README.md#river-histogram-split-regression) exposed a four-row failure without showing a training speedup. On [Covertype](preprints/Deterministic-one-pass-decision-tree-split-selection-November-27-2026/README.md#real-data-replay-the-simpler-histogram-won), an ordinary histogram beat the tree-split sketch under matched byte budgets. The [rolling Qₙ replay](experiments/rolling-qn-on-recorded-signals-2026-12-03/) likewise stayed exact but lost badly on an important input. The repository name settled on **AutoMath**.
+
+**What changed:** a strong baseline became part of the question. A loss to a simple method tells us where the result does not help. A diagnostic can still be useful without a speedup.
+
+## December 3–4: start with the bottleneck, then prove
+
+The current arc starts from an actual workflow and a plausible large gain before investing in a proof. The mathematical result identifies work we can skip, share, or certify. Lean checks that logic; a matched replay tests whether it pays off on real inputs.
+
+- **Reuse work across nearby queries.** [Rolling SQL counts](preprints/Exact-rolling-distinct-counts-with-peer-exclusion-December-4-2026/) reuse entries and exits across overlapping windows. The gain is lower time *and* lower measured memory in DuckDB. The [PostgreSQL replay](preprints/Exact-rolling-distinct-counts-with-peer-exclusion-December-4-2026/postgresql/) establishes compatibility, not PostgreSQL acceleration.
+- **Skip candidates that cannot affect an answer.** The [short-axis scikit-image companion](preprints/Exact-integer-rolling-ball-backgrounds-from-tangent-certificates-December-4-2026/short-axis/) directly tests a reported slowdown, preserving the existing function and the exact output. A thick control shows where the same idea does little.
+- **Make a more useful audit affordable.** [Cancellation profiles](preprints/All-single-trip-cancellations-in-one-sparse-timetable-scan-December-4-2026/) go beyond one normal route; [the jobs-access companion](preprints/All-single-trip-cancellations-in-one-sparse-timetable-scan-December-4-2026/job-access/) also changes which scenario looks most consequential. It shows the sensitivity to choosing departure samples too, rather than treating one modeled number as a fact on the ground.
+- **Save information, not only compute.** The [PromptEval archive audit](preprints/How-Often-Is-One-Model-Better-November-28-2026/README.md#exact-model-gain-audit-with-fewer-prediction-reads) reached the same decisions with fewer reads. No live calls were measured.
+
+This is where we are now. Keep the domain search wide. Choose problems where the improved guarantee, cost, or diagnostic would matter at realistic scale. Prove first, reproduce second, and publish the caveats with the result.
+
+## How to keep this current
+
+Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.
