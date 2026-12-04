@@ -1,0 +1,3 @@
+shapes 1508 stops 36795 segments 512224
+agreement {'shapely_exact': 36795, 'native_exact': 36795, 'shapely_outliers': 0, 'native_outliers': 0, 'max_shapely_m': 0.0, 'max_native_m': 0.0}
+gtfs_times_ms {'stock': {'warm': 473.013967, 'cold': 488.395199}, 'shapely_tree': {'warm': 155.03488, 'cold': 314.351355}, 'native_scan': {'warm': 81.032782, 'cold': 81.66825899999999}, 'native_tree': {'warm': 26.554174999999997, 'cold': 55.515494999999994}}

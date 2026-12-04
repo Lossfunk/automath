@@ -1,0 +1,5 @@
+'RouteIndex.box_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteIndex.clamp_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteIndex.clamped_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteIndex.prune_preserves_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteIndex.nearest_ties_preserve_first' depends on axioms: [propext, Classical.choice, Quot.sound]
