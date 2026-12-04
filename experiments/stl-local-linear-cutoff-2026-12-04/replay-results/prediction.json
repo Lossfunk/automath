@@ -1,0 +1,16 @@
+{
+  "trend": {
+    "requested_degree": 1,
+    "width_bound": 2750,
+    "weighted_sd_bound": 1375.0,
+    "stock_sd_threshold": 2075.258,
+    "state": "linear adjustment excluded by exact-arithmetic cutoff"
+  },
+  "low_pass": {
+    "requested_degree": 1,
+    "width_bound": 1440,
+    "weighted_sd_bound": 720.0,
+    "stock_sd_threshold": 2075.258,
+    "state": "linear adjustment excluded by exact-arithmetic cutoff"
+  }
+}

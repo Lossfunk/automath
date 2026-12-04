@@ -1,0 +1,92 @@
+{
+  "trace-31.npz": {
+    "trend": {
+      "bitwise": true,
+      "mean_abs": 0.0,
+      "p99_abs": 0.0,
+      "count_over_0_01_kw": 0,
+      "count_over_0_1_kw": 0,
+      "max_abs": 0.0,
+      "max_index": 0,
+      "stock_at_max": 2.321147879472077,
+      "other_at_max": 2.321147879472077,
+      "first_abs": 0.0,
+      "last_abs": 0.0,
+      "interior_max_abs": 0.0
+    },
+    "seasonal": {
+      "bitwise": true,
+      "mean_abs": 0.0,
+      "p99_abs": 0.0,
+      "count_over_0_01_kw": 0,
+      "count_over_0_1_kw": 0,
+      "max_abs": 0.0,
+      "max_index": 0,
+      "stock_at_max": 0.958696877718336,
+      "other_at_max": 0.958696877718336,
+      "first_abs": 0.0,
+      "last_abs": 0.0,
+      "interior_max_abs": 0.0
+    }
+  },
+  "mean-31.npz": {
+    "trend": {
+      "bitwise": true,
+      "mean_abs": 0.0,
+      "p99_abs": 0.0,
+      "count_over_0_01_kw": 0,
+      "count_over_0_1_kw": 0,
+      "max_abs": 0.0,
+      "max_index": 0,
+      "stock_at_max": 2.321147879472077,
+      "other_at_max": 2.321147879472077,
+      "first_abs": 0.0,
+      "last_abs": 0.0,
+      "interior_max_abs": 0.0
+    },
+    "seasonal": {
+      "bitwise": true,
+      "mean_abs": 0.0,
+      "p99_abs": 0.0,
+      "count_over_0_01_kw": 0,
+      "count_over_0_1_kw": 0,
+      "max_abs": 0.0,
+      "max_index": 0,
+      "stock_at_max": 0.958696877718336,
+      "other_at_max": 0.958696877718336,
+      "first_abs": 0.0,
+      "last_abs": 0.0,
+      "interior_max_abs": 0.0
+    }
+  },
+  "local-31.npz": {
+    "trend": {
+      "bitwise": false,
+      "mean_abs": 0.00012843243027528317,
+      "p99_abs": 2.8629143500324806e-12,
+      "count_over_0_01_kw": 2273,
+      "count_over_0_1_kw": 830,
+      "max_abs": 0.35928042216175005,
+      "max_index": 0,
+      "stock_at_max": 2.321147879472077,
+      "other_at_max": 2.680428301633827,
+      "first_abs": 0.35928042216175005,
+      "last_abs": 0.07842833902048718,
+      "interior_max_abs": 1.1052492254748358e-11
+    },
+    "seasonal": {
+      "bitwise": false,
+      "mean_abs": 1.6728722527339738e-06,
+      "p99_abs": 2.9176661087149114e-13,
+      "count_over_0_01_kw": 58,
+      "count_over_0_1_kw": 0,
+      "max_abs": 0.011221397420431822,
+      "max_index": 0,
+      "stock_at_max": 0.958696877718336,
+      "other_at_max": 0.9474754802979042,
+      "first_abs": 0.011221397420431822,
+      "last_abs": 0.001148982231808926,
+      "interior_max_abs": 1.1119993814645568e-12
+    }
+  }
+}

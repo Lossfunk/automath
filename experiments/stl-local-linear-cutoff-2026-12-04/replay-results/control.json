@@ -1,0 +1,1 @@
+{"short": 1.0, "long": 1.4011695906432748, "maxabs": 0.0, "trace": {"seconds": 0.15366479900012564, "config": {"period": 144, "seasonal": 7, "seasonal_deg": 1, "seasonal_jump": 1, "trend": 275, "trend_deg": 1, "trend_jump": 1, "low_pass": 145, "low_pass_deg": 1, "low_pass_jump": 1, "robust": false}, "lines": 20000, "means": 0}}

@@ -1,0 +1,6 @@
+'STLCutoff.correction_zero_at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'STLCutoff.affine_center_and_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'STLCutoff.variance_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'STLCutoff.cutoff_no_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'STLCutoff.span_three_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'STLCutoff.span_three_affine_line' depends on axioms: [propext, Classical.choice, Quot.sound]
