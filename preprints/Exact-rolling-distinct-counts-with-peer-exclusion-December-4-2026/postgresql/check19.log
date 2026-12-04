@@ -1,0 +1,6 @@
+PostgreSQL 19.0 (PGlite 0.6.1) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit
+Stock feature check: 0A000 DISTINCT is not implemented for window functions
+{"L":15,"mode":"GROUP","rows":90188,"sha":"6f467a3f3e34e31f36dcecf88f1e7c5be41a20948cb1029d94341201c5f13b35","unchangedExample":false,"comparison":"native vector and DuckDB digest"}
+{"L":15,"mode":"TIES","rows":90188,"sha":"e6e323f8f304a7da86c9c815a1f43d05ccde392786ad00962bf845868ee022b1","unchangedExample":false,"comparison":"native vector and DuckDB digest"}
+{"L":60,"mode":"GROUP","rows":90188,"sha":"f91356c75f0dee666e8a49abee33b11c94b398f66a1e4c2a8d8fbffc3df98d27","unchangedExample":true,"comparison":"native vector"}
+{"L":60,"mode":"TIES","rows":90188,"sha":"548d69c29e15f4e7cb7e5548abca8f4f68b4285ef3d3544206d769d8d7969358","unchangedExample":false,"comparison":"native vector"}

@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "pg17": "npm:@electric-sql/pglite@0.3.14"
+  }
+}

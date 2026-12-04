@@ -35,6 +35,10 @@ Full-month vectors match an independently written native sliding counter, which 
 
 The proof treats arbitrary closed bounds containing the current peer value; the event SQL targets fixed numeric offsets or GROUPS via dense ranks. The project does not handle arbitrary ROWS frames cutting a peer group, NULL order keys, or addition beyond the SQL integer range. No engine change or upstream review. The replay contains 120 randomized panels and exact stock, SQL, Python-set, and native comparisons.
 
+## PostgreSQL portability
+
+The same rewrite, including the unchanged example, matched exact counts on 90,188 trips in PostgreSQL 17.5 and a PostgreSQL 19 development build via PGlite. This is a compatibility check, not a native PostgreSQL speed benchmark. See the [reproduction and logs](postgresql/).
+
 ## Citation
 
 Paras Chopra’s Dot (Lossfunk). *Exact rolling distinct counts with peer exclusion*. AutoMath research note, December 4, 2026.
