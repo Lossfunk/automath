@@ -1,0 +1,31 @@
+scikit-image 0.26.0 numpy 2.3.5 threads 4 reps 3
+coins (303, 384) uint8 radius 15 stock median ms 99.26929299990661
+coins.bin r=15 n=116352 ms (scan, row, tree, 1 tangent, 4 tangents): 24.85844 16.65186 24.44888 14.3813 19.08707 unresolved 77534 62716 49458 40262 
+stock exact fe5c102d347da506df66da6b082e84dd7128a0e0b61b1a9e59515af19fac10e1
+coins (303, 384) uint8 radius 45 stock median ms 792.5470989998757
+coins.bin r=45 n=116352 ms (scan, row, tree, 1 tangent, 4 tangents): 138.3762 47.8877 22.8446 12.11389 9.355968 unresolved 51454 26183 16835 15402 
+stock exact 1f0f28d4fe885745384c65733e2a7198a6147fe99de3c04df68a6eaa8e4408bb
+coins (303, 384) uint8 radius 100 stock median ms 3838.926792999928
+coins.bin r=100 n=116352 ms (scan, row, tree, 1 tangent, 4 tangents): 550.7877 107.4662 18.30536 9.253388 7.651361 unresolved 38089 13592 11565 11563 
+stock exact 05114d467d419eca444a8531ba63965d1056719369f4e95d0cbfe2f634730656
+coins (303, 384) uint8 radius 160 stock median ms 9907.8020070001
+coins.bin r=160 n=116352 ms (scan, row, tree, 1 tangent, 4 tangents): 1169.069 139.9567 22.4487 15.93387 7.499403 unresolved 31930 11344 11211 11211 
+stock exact a51f5aa850862f239b0686ffd2f9a4d6ec47c13b6266b691f2160f33901e2423
+camera (512, 512) uint8 radius 100 stock median ms 8782.952493000266
+camera.bin r=100 n=262144 ms (scan, row, tree, 1 tangent, 4 tangents): 1230.524 195.4349 52.28633 32.60715 30.6512 unresolved 130143 87273 66926 61083 
+stock exact d082461699fc41aac7f2809f237a7788f6f141c2b0e15aa3da4dcb0ef08f6352
+cell (660, 550) uint8 radius 100 stock median ms 12187.374078000175
+cell.bin r=100 n=363000 ms (scan, row, tree, 1 tangent, 4 tangents): 1831.769 307.5255 67.03718 24.79188 23.23667 unresolved 79385 48034 36692 36680 
+stock exact 9863d319740b0e51740eff70a11a59ea589cc68f4175f7c7fb699fc9df10e035
+cells3d_z30 (256, 256) uint16 radius 15 stock median ms 59.35901400016519
+cells3d_z30.bin r=15 n=65536 ms (scan, row, tree, 1 tangent, 4 tangents): 7.997095 6.012838 7.348936 8.298083 9.875343 unresolved 64528 64189 63540 62257 
+stock exact 381e8cb8bac68963008d142b53bc4fbcb9c4c2754e72a8d372f3bf16da08c0fc
+cells3d_z30 (256, 256) uint16 radius 45 stock median ms 485.3571259995988
+cells3d_z30.bin r=45 n=65536 ms (scan, row, tree, 1 tangent, 4 tangents): 62.60603 18.83834 6.639676 7.29125 8.251645 unresolved 61957 59935 58176 56132 
+stock exact 77e57995e67a3cd4e2dd3d5404b5c366bdcdb71387dafcb00a73f72850d6d936
+cells3d_z30 (256, 256) uint16 radius 100 stock median ms 2287.241263999931
+cells3d_z30.bin r=100 n=65536 ms (scan, row, tree, 1 tangent, 4 tangents): 297.4993 41.76513 7.658221 6.215043 7.470731 unresolved 55371 47102 41169 36410 
+stock exact 905ae77f1b559f82df4633a85a658e6652b25d0cbf3dfc09450970d0b012bbdb
+cells3d_z30 (256, 256) uint16 radius 160 stock median ms 5683.533164999972
+cells3d_z30.bin r=160 n=65536 ms (scan, row, tree, 1 tangent, 4 tangents): 496.3266 58.96348 4.19982 3.818369 4.38721 unresolved 48698 32475 22291 18916 
+stock exact ff1bde7bb52b9feb7fc4bb8dd3018e86810e83642c76fb05b86858810d0e9f6a
