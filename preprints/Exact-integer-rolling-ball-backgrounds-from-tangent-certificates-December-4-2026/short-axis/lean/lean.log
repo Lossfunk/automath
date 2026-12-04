@@ -1,0 +1,5 @@
+'Clip.no_candidate_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.feasible_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.same_lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.contrast_prune' does not depend on any axioms
+'Clip.drop_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
