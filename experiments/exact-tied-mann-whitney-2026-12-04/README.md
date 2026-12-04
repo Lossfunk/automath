@@ -15,6 +15,10 @@ An exact Mann–Whitney test with ties counts which label reassignments produce 
 | Enumeration and stock packages | All **4,566** small ordered histogram pairs (alphabet 0–2, pooled sizes 2–9) matched complete allocation counts in both tails. A 16-row wine subset matched exhaustive SciPy permutation (12,870 allocations), **110 ms vs ~0.026 ms**. Actual R 4.6.0 via WebR matched in the tested cohorts up to 192 per group. WebAssembly timing is not a native R speedup claim. |
 | Practical failure case and where not to use it | With [0,0,1] vs [1,1,2,2,2,2], SciPy’s documented untied shortcut gives **0.04762**; exact conditional p is **1/14 ≈ 0.07143** under exchangeability. The grouped prototype loses on tiny cohorts, untied data, and the finer 16–17-level handwritten-digit pixel control. Do not replace an implementation’s general default with it. |
 
+### JuliaStats fit check
+
+[HypothesisTests.jl #370](https://github.com/JuliaStats/HypothesisTests.jl/issues/370) asks for scalable exact tied p-values. The [private Julia adapter and replay](julia/) match all three stock tails on 4,566 small cases. It returns exact p-values where stock v0.12.3’s exact route refuses and runs 4.2–11.9× faster than a strong dense Julia recurrence on the three 256-per-group wine cohorts. Sparse ties still favor the dense method; no upstream adoption.
+
 ### What made it faster?
 
 For a tied block of size m and score w, choosing j items adds j to the selected count and j·w to the sum, with multiplicity choose(m,j). That much is established. At the end, leave the two most frequent scores (a < b) unprocessed. For a fixed state (used count and score s), the two blocks must contribute exactly t further items. If j come from the lower score, the final sum is s + t·b − j·(b−a). Thus each tail asks for a single prefix or suffix of weights choose(m,j) choose(l,t−j). Cache those cumulative integer weights by t instead of materializing the final states. The single-largest-block ablation materialized 1.80 million states in one 192-per-group wine case, versus 38,976 sparse states with the two-block completion (not counting the much smaller prefix cache).

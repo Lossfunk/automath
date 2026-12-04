@@ -1,0 +1,6 @@
+'TiedRanks.rows_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiedRanks.compress_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiedRanks.inclusive_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiedRanks.last_two_cutoff' depends on axioms: [propext, Quot.sound]
+'TiedRanksEncoding.fixed_size_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiedRanksEncoding.complement_order' depends on axioms: [propext, Classical.choice, Quot.sound]
