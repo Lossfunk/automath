@@ -26,6 +26,12 @@ Runtime values are medians from the five-repeat, rotated [path comparison](swd01
 
 To separate storage from pruning, the [matched native ablation](ablate.json) keeps the two-bit trace in both versions. On D911-01, the band seed and pruning reduced evaluated cell costs from 40.60 million to 29.82 million (plus the seed pass) and whole-call time from 389 to 309 ms. On D911-14 it pruned no cells relative to that packed baseline, and was slightly slower. The packed scheme's memory reduction is mainly an encoding and rolling-row benefit, not a 6× reduction attributable to pruning. The earlier one-byte trace was faster on the large pair (301 ms) but required 49 MiB of trace allocation instead of 12 MiB. The two variants are both in the harness.
 
+### 22-song holdout with independent musical timestamps
+
+On 22 held-out Schubert songs, **4.01 → 2.25 s** for exact paths on cached features against tuned low-memory stock; **24.45 → 21.89 s** including WAV-to-timestamps with known-key normalization. Packed matched the dense path on **22/22**. Checking the human marks exposed a key mismatch in the shared feature pipeline; using published recording keys reduced 95th-percentile timing error from **24.40 s to 0.373 s**.
+
+[Holdout design, end-to-end results, and reproduction](HOLDOUT.md)
+
 ### Why the original band certificate did not make this faster
 
 At the first certified width, the exact band already covered **58.0%, 57.8%, and 93.8%** of the Beethoven, D911-01 and D911-14 grids. The actually optimal cost appeared at smaller tested widths, covering about 36%, 10%, and 19%, respectively. That is a distinction between finding an answer and knowing it is optimal. The pre-set adaptive policy (stop trying at 20% width and use the pruned incumbent otherwise) was slower than the incumbent in all three tests. Computing exact row and column minima by nearest neighbor and charging them to a path was sound for the model and reduced work in some configurations, but cost too much here. We do **not** recommend the standalone certificate as a performance optimization for these recordings.
