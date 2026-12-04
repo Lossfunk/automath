@@ -1,0 +1,17 @@
+{
+  "public_mean_cases": {
+    "4": {
+      "TimeRolling": 55.0,
+      "Guarded": 10.0
+    },
+    "5": {
+      "TimeRolling": 55.0,
+      "Guarded": 10.0
+    },
+    "6": {
+      "TimeRolling": 55.0,
+      "Guarded": 55.0
+    }
+  },
+  "brute_force_checked_prefixes": 6607
+}

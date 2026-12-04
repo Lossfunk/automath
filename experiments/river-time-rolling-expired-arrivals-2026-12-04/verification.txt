@@ -1,0 +1,5 @@
+'LateWindow.cutoff_compose' depends on axioms: [propext, Quot.sound]
+'LateWindow.permanently_expired' depends on axioms: [propext, Quot.sound]
+'LateWindow.step_exact' depends on axioms: [propext, Quot.sound]
+'LateWindow.whole_trace' depends on axioms: [propext, Quot.sound]
+'LateWindow.stamp_le_high' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,9 @@
+--- River 0.27.0 TimeRolling.update (dedented)
++++ correctness guard
+@@ -1,4 +1,6 @@
+ def update(self, *args: Any, t: dt.datetime, **kwargs: Any) -> None:
++    if t <= self._latest and self._latest - t >= self.period:
++        return
+     self.obj.update(*args, **kwargs)
+     i = bisect.bisect_left(self._timestamps, t)
+     self._timestamps.insert(i, t)
