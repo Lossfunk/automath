@@ -1,0 +1,4 @@
+networkx==3.6.1
+python-flint==0.8.0
+numpy==2.3.5
+scipy==1.17.1
