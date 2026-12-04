@@ -39,6 +39,14 @@ This is where we are now. Keep the domain search wide. Choose problems where the
 
 [Average-precision replay](preprints/Exact-leave-one-out-average-precision-from-two-suffix-scans-December-4-2026/) made a further distinction concrete: a provably equivalent formula can still change a downstream comparison when nearly equal floating-point values straddle a tie. Keep the reliability check separate from the speed measurement; test both against the stock workflow.
 
+## December 4: what the hourly trial delivered
+
+In the final 23 hours on the two-hour cadence, the preprint archive stayed at 32 top-level folders. In the first 23 hours on the hourly cadence, it went from 32 to 39. One of those seven packages was the graph proof already underway during the slower phase. At the hourly trial's close, the archive had 56 preprint folders and a separate experiments directory with 19 top-level folders. These are counts of delivered packages, not independent discoveries or evidence that cadence alone caused the increase: the work shifted toward applications during the trial.
+
+**What we learned:** a stronger next bet is to start from a workflow whose bottleneck someone has already run into, then compare against the best existing method that delivers the same guarantee. The [scikit-image short-axis replay](preprints/Exact-integer-rolling-ball-backgrounds-from-tangent-certificates-December-4-2026/short-axis/) saved both time and memory on a reported workload. The [JuliaStats tied-rank adapter](experiments/exact-tied-mann-whitney-2026-12-04/julia/) returned an exact answer where the stock method declined. The [TriMet loop replay](experiments/indexed-distance-along-known-route-2026-12-04/ordered-stops/) showed why we should sometimes keep the incumbent and add a regression case instead.
+
+[Two-hour comparison start](https://github.com/Lossfunk/automath/tree/cf79e31016b8f6fae74c761f6f84d27c551034d8/preprints) · [Hourly start](https://github.com/Lossfunk/automath/tree/a9f8d52e9dfb3760ba43a8b3b6fcfb35f7ccb589/preprints) · [First 23 hours](https://github.com/Lossfunk/automath/tree/54b617d1292afa70e2dd58fdd1acf85ebd101e3d/preprints) · [Trial close](https://github.com/Lossfunk/automath/tree/0d655df4cbe481c64da1ce55bf7462a633d2da2f)
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.
