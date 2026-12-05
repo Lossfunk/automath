@@ -19,6 +19,10 @@ An exact Mann–Whitney test with ties counts which label reassignments produce 
 
 [HypothesisTests.jl #370](https://github.com/JuliaStats/HypothesisTests.jl/issues/370) asks for scalable exact tied p-values. The [private Julia adapter and replay](julia/) match all three stock tails on 4,566 small cases. It returns exact p-values where stock v0.12.3’s exact route refuses and runs 4.2–11.9× faster than a strong dense Julia recurrence on the three 256-per-group wine cohorts. Sparse ties still favor the dense method; no upstream adoption.
 
+### SciPy automatic-method calibration
+
+The [native SciPy audit](batching/) uses this exact calculation to separate the batching problem from approximation error on tied scores. It reproduces a reported decision flip and tests fixed pools and UCI wine ratings against exact conditional p-values.
+
 ### What made it faster?
 
 For a tied block of size m and score w, choosing j items adds j to the selected count and j·w to the sum, with multiplicity choose(m,j). That much is established. At the end, leave the two most frequent scores (a < b) unprocessed. For a fixed state (used count and score s), the two blocks must contribute exactly t further items. If j come from the lower score, the final sum is s + t·b − j·(b−a). Thus each tail asks for a single prefix or suffix of weights choose(m,j) choose(l,t−j). Cache those cumulative integer weights by t instead of materializing the final states. The single-largest-block ablation materialized 1.80 million states in one 192-per-group wine case, versus 38,976 sparse states with the two-block completion (not counting the much smaller prefix cache).
