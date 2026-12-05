@@ -1,0 +1,50 @@
+1.6.0 1.17.1 0.15.0 2.3.5 3.11.2
+CSV SHA256 a575b0a74a6dc763a6e914e65de41efdadeab05a6967407f24fa546a222d852f
+fixture (6, 4) alpha 0.05 gate 0.0004398496528388289
+native fixed/Holm 6 0 exact one-sided fixed/Holm 6 0 exact two-sided Holm 0
+common changed pairs 6
+cliques from same builder: stock [] vs Holm [['A', 'B', 'C', 'D']]
+changed pair A B 0.015625 0.015625
+changed pair A C 0.015625 0.015625
+changed pair A D 0.015625 0.015625
+changed pair B C 0.015625 0.015625
+changed pair B D 0.015625 0.015625
+changed pair C D 0.015625 0.015625
+multiverse (71, 17) alpha 0.05 gate 9.820387816160573e-35
+native fixed/Holm 52 37 exact one-sided fixed/Holm 52 37 exact two-sided Holm 35
+common changed pairs 15
+cliques from same builder: stock [['HC2', 'MRHydra', 'RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT'], ['MRHydra', 'RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC'], ['RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC', 'Catch22'], ['QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC', 'Catch22', 'h-inceptiontime', 'TDE'], ['h-inceptiontime', 'TDE', '1NN-DTW']] vs Holm [['HC2', 'MRHydra', 'RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC'], ['MRHydra', 'RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC', 'Catch22', 'h-inceptiontime', 'TDE'], ['h-inceptiontime', 'TDE', '1NN-DTW']]
+changed pair HC2 DrCIF-500 0.001366337331005837 0.0011644009928270665
+changed pair HC2 RIST 0.0025714054386284197 0.002292749106529074
+changed pair HC2 litetime-mv 0.0009049246885413592 0.0007581215352820254
+changed pair HC2 STC 0.000760844202551865 0.0006143831608523762
+changed pair MRHydra Catch22 0.0011104437214312873 0.0009354178332719541
+changed pair MRHydra h-inceptiontime 0.001083853290743717 0.0009217038402680958
+changed pair MRHydra TDE 0.0008339130719085231 0.000681995719409207
+changed pair RDST h-inceptiontime 0.0012802154028368575 0.0011055582528280582
+changed pair FreshPRINCE h-inceptiontime 0.0009231179041496913 0.0007769483597694054
+changed pair FreshPRINCE TDE 0.0016297239606556312 0.0014096416005934531
+changed pair Arsenal h-inceptiontime 0.0022594448362427636 0.002034370679886643
+changed pair CIF-500 Catch22 0.0008928002144004194 0.000715247686216447
+changed pair CIF-500 h-inceptiontime 0.0007928160431484465 0.0006522956841661599
+changed pair ROCKET h-inceptiontime 0.00227174372888367 0.0020362511906214555
+changed pair ROCKET TDE 0.0007136401912174765 0.0005748204325370897
+multiverse (71, 17) alpha 0.1 gate 9.820387816160573e-35
+native fixed/Holm 59 45 exact one-sided fixed/Holm 59 47 exact two-sided Holm 37
+common changed pairs 12
+cliques from same builder: stock [['HC2', 'MRHydra', 'RDST', 'FreshPRINCE'], ['MRHydra', 'RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT', 'DrCIF-500', 'RIST'], ['RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC'], ['ROCKET', 'QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC', 'Catch22'], ['DrCIF-500', 'RIST', 'litetime-mv', 'STC', 'Catch22', 'h-inceptiontime', 'TDE'], ['h-inceptiontime', 'TDE', '1NN-DTW']] vs Holm [['HC2', 'MRHydra', 'RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT', 'DrCIF-500', 'RIST'], ['MRHydra', 'RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC', 'Catch22'], ['RDST', 'FreshPRINCE', 'Arsenal', 'CIF-500', 'ROCKET', 'QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC', 'Catch22', 'h-inceptiontime'], ['QUANT', 'DrCIF-500', 'RIST', 'litetime-mv', 'STC', 'Catch22', 'h-inceptiontime', 'TDE'], ['h-inceptiontime', 'TDE', '1NN-DTW']]
+changed pair HC2 Arsenal 0.006074704440688951 0.005660084619456995
+changed pair HC2 DrCIF-500 0.001366337331005837 0.0011644009928270665
+changed pair HC2 RIST 0.0025714054386284197 0.002292749106529074
+changed pair MRHydra litetime-mv 0.0034382292026155516 0.003175845180601485
+changed pair MRHydra Catch22 0.0011104437214312873 0.0009354178332719541
+changed pair RDST Catch22 0.003754029128235816 0.0034705670229778105
+changed pair RDST h-inceptiontime 0.0012802154028368575 0.0011055582528280582
+changed pair FreshPRINCE TDE 0.0016297239606556312 0.0014096416005934531
+changed pair Arsenal Catch22 0.006029720956817384 0.0056973915503367
+changed pair Arsenal h-inceptiontime 0.0022594448362427636 0.002034370679886643
+changed pair ROCKET h-inceptiontime 0.00227174372888367 0.0020362511906214555
+changed pair QUANT Catch22 0.004417460233318611 0.004077749840579209
+changed pair QUANT h-inceptiontime 0.004876726187991516 0.004572401278282208
+changed pair RIST TDE 0.005693564246372485 0.005347158284866593
+partial-null enumeration 3990 / 46656 minimum Friedman Q 10.799999999999997

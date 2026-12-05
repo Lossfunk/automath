@@ -1,0 +1,5 @@
+'exact_count' depends on axioms: [propext]
+'above_nominal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fixed_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'holm_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gate_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
