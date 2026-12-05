@@ -10,9 +10,17 @@ AutoMath is a collection of Lean-verified mathematics and reproducible applicati
 
 [How we look for research problems](RESEARCH.md)
 
+## How we find opportunities
+
+A good library can be fast in general and still do unnecessary work on a particular workload. Its default has to handle many inputs, so it may not know that consecutive queries share nearly all their data, or that a batch of candidates cannot affect the answer. Specialized paths also have a cost: setup, memory, and code to maintain. Some opportunities aren't speedups at all. A routine can return a plausible result while violating a property its ordinary tests don't check, as in our [NetworkX sampling replay](experiments/exact-spanning-tree-counts-2026-12-04/sampling/).
+
+1. **Start with a real bottleneck.** Search across domains for reported slowdowns, costly workarounds, and reproducible wrong answers in widely used workflows. Check the current release and the best existing workaround before investing.
+2. **Look for a mathematical reason.** Can we reuse overlapping work, rule out candidates, or identify something that must stay the same under a change like rescaling? Write down the savings or reliability gain we expect, and what would disprove it.
+3. **Prove first, then measure.** Check the key guarantee in Lean, then replay realistic inputs against the strongest baseline with the same answer or guarantee. Count setup and end-to-end cost, include cases where the shortcut should lose, and report time, memory, or errors separately. Keep negative results. Prefer ideas that pay off in more than one workflow.
+
 ## Applications
 
-The current question is: **What can a proof make faster, smaller, or possible to check?** Start from a real workflow, prove which work can be skipped without changing the answer or guarantee, then test that claim against a strong baseline. A counterexample or a cheaper audit is a result too. We keep the cases where the simpler method wins.
+These replays test what the proofs buy in practice. A cheaper audit or a reproducible failure can be as useful as a speedup.
 
 | Featured application | What changed |
 | --- | --- |
