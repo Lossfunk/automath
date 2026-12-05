@@ -23,6 +23,10 @@ An exact Mann–Whitney test with ties counts which label reassignments produce 
 
 The [native SciPy audit](batching/) uses this exact calculation to separate the batching problem from approximation error on tied scores. It reproduces a reported decision flip and tests fixed pools and UCI wine ratings against exact conditional p-values.
 
+### Exact versus random permutations
+
+The [sampling replay](sampling/) compares the shipped exact count with stock SciPy random permutations and fast grouped NumPy draws. At 8 ratings per group the exact method beats both 999-draw samplers; at 256 per group both are faster but give approximate answers. A selected near-cutoff example shows why draw count alone does not guarantee agreement with the exact decision.
+
 ### What made it faster?
 
 For a tied block of size m and score w, choosing j items adds j to the selected count and j·w to the sum, with multiplicity choose(m,j). That much is established. At the end, leave the two most frequent scores (a < b) unprocessed. For a fixed state (used count and score s), the two blocks must contribute exactly t further items. If j come from the lower score, the final sum is s + t·b − j·(b−a). Thus each tail asks for a single prefix or suffix of weights choose(m,j) choose(l,t−j). Cache those cumulative integer weights by t instead of materializing the final states. The single-largest-block ablation materialized 1.80 million states in one 192-per-group wine case, versus 38,976 sparse states with the two-block completion (not counting the much smaller prefix cache).

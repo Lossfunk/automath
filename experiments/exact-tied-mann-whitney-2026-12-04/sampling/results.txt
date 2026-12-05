@@ -1,0 +1,17 @@
+versions 1.18.1 2.5.5
+grouped law: 3 complete histogram checks passed
+fixed dataset exact p 0.07226107226107226
+risk bounds 99 np.float64(0.1232870291015719) np.float64(0.1232870291015719)
+risk bounds 999 np.float64(0.019908854564136283) np.float64(0.019908854564136283)
+risk bounds 9999 np.float64(1.2660397235306175e-10) np.float64(1.2660397235306175e-10)
+risk bounds 99999 np.float64(8.113668842096389e-89) np.float64(8.113668842096389e-89)
+fixed dataset exact p 0.050184356212303424
+risk bounds 99 np.float64(0.2866705877528073) np.float64(0.2866705877528073)
+risk bounds 999 np.float64(0.4669933021037379) np.float64(0.4669933021037379)
+risk bounds 9999 np.float64(0.4684176194913792) np.float64(0.4684176194913792)
+risk bounds 99999 np.float64(0.42352123026112615) np.float64(0.42352123026112615)
+timing ms 8 per group wine 5 {"exact": 0.01486, "grouped_99": 0.03309, "count_99": 0.03169, "scipy_99": 1.70482, "grouped_999": 0.15351, "count_999": 0.07781, "scipy_999": 4.1988, "grouped_9999": 1.40476, "count_9999": 0.8138, "scipy_9999": 32.40162, "grouped_99999": 13.20158}
+timing ms 32 per group wine 5 {"exact": 0.36191, "grouped_99": 0.05354, "count_99": 0.04718, "scipy_99": 2.11056, "grouped_999": 0.38157, "count_999": 0.22924, "scipy_999": 7.79107, "grouped_9999": 3.46162, "count_9999": 3.12123, "scipy_9999": 65.8136, "grouped_99999": 33.23853}
+timing ms 128 per group wine 5 {"exact": 6.74232, "grouped_99": 0.06096, "count_99": 0.11182, "scipy_99": 3.39292, "grouped_999": 0.43435, "count_999": 1.3187, "scipy_999": 23.06511, "grouped_9999": 4.06172, "count_9999": 12.45742, "scipy_9999": 213.13193, "grouped_99999": 39.04835}
+timing ms 256 per group wine 5 {"exact": 101.236, "grouped_99": 0.07, "count_99": 0.19076, "scipy_99": 5.0968, "grouped_999": 0.49813, "count_999": 2.55413, "scipy_999": 48.19318, "grouped_9999": 4.81077, "count_9999": 24.60413, "scipy_9999": 410.08331, "grouped_99999": 44.66274}
+timing ms 32 per group synthetic one tied pair 5 {"exact": 177.51969, "grouped_99": 0.34554, "count_99": 0.08217, "scipy_99": 2.01865, "grouped_999": 4.31446, "count_999": 0.31299, "scipy_999": 6.67862, "grouped_9999": 44.47269, "count_9999": 3.51839, "scipy_9999": 59.11767, "grouped_99999": 427.90477}
