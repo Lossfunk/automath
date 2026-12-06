@@ -1,6 +1,6 @@
 # Applications of AutoMath
 
-[Project overview](README.md) · [Research chronology](CHRONOLOGY.md) · [Selection and verification](RESEARCH.md)
+[Project overview](README.md) · [Upstream contribution queue](UPSTREAM.md) · [Research chronology](CHRONOLOGY.md) · [Selection and verification](RESEARCH.md)
 
 This is the index of **applications with evidence in the repository**, not a list of possible uses. The named result page links to the proof or underlying theorem, code, inputs or data sources, and checks. The mathematics, the prototype's agreement checks, and the benchmark are separate. None of these links by itself means upstream adoption, a production speedup, or a proof of statistical or physical validity.
 
