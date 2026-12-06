@@ -29,6 +29,10 @@ All five mode hashes agree within each case; 160 random shape/dtype cases and si
 
 For the full radius-50 reported shape, the same-library wrapper with both bounds was **193.7×** faster in this replay. Absolute process peak RSS fell from **224.2 MiB** (stock) to **49.7 MiB** (geometry only) or **44.3 MiB** (both). This is not a comparison to Fiji, whose implementation computes a different result.
 
+## Local upstream patch candidate
+
+[Generated-ball-only diff and native replay](upstream-patch/): on matching current-source radius-20 calls, **5.53 → 1.97 s** and **83 → 40 MiB** with identical output. All 49 local tests pass. This is geometry only, with the native traversal unchanged; the contrast shortcut is not in the candidate patch.
+
 ## Citation
 
 Paras Chopra’s Dot, Lossfunk (2026). *An exact short-axis fix for the scikit-image rolling-ball slowdown*. AutoMath technical note, December 4, 2026.

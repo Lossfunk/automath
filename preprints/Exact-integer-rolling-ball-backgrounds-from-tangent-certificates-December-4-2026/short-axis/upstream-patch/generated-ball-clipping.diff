@@ -1,0 +1,84 @@
+diff --git a/src/_skimage2/restoration/_rolling_ball.py b/src/_skimage2/restoration/_rolling_ball.py
+--- a/src/_skimage2/restoration/_rolling_ball.py
++++ b/src/_skimage2/restoration/_rolling_ball.py
+@@ -109,7 +109,22 @@
+         workers = 0
+ 
+     if kernel is None:
+-        kernel = ball_kernel(radius, image.ndim)
++        extent = np.ceil(radius)
++        if (
++            image.ndim
++            and image.size
++            and np.ndim(extent) == 0
++            and np.isfinite(extent)
++            and radius >= 0
++            and any(length - 1 < extent for length in image.shape)
++        ):
++            reach = [
++                extent.dtype.type(length - 1) if length - 1 < extent else extent
++                for length in image.shape
++            ]
++            kernel = _ball_kernel(radius, reach)
++        else:
++            kernel = ball_kernel(radius, image.ndim)
+ 
+     kernel = kernel.astype(float_type)
+     kernel_shape = np.asarray(kernel.shape)
+@@ -163,10 +178,12 @@
+     rolling_ball
+     """
+ 
++    return _ball_kernel(radius, [np.ceil(radius)] * ndim)
++
++
++def _ball_kernel(radius, reach):
+     kernel_coords = np.stack(
+-        np.meshgrid(
+-            *[np.arange(-x, x + 1) for x in [np.ceil(radius)] * ndim], indexing='ij'
+-        ),
++        np.meshgrid(*[np.arange(-x, x + 1) for x in reach], indexing='ij'),
+         axis=-1,
+     )
+ 
+diff --git a/tests/skimage/restoration/test_rolling_ball.py b/tests/skimage/restoration/test_rolling_ball.py
+--- a/tests/skimage/restoration/test_rolling_ball.py
++++ b/tests/skimage/restoration/test_rolling_ball.py
+@@ -10,7 +10,7 @@
+ 
+ from skimage import data
+ from skimage.restoration._rolling_ball import rolling_ball
+-from skimage.restoration._rolling_ball import ellipsoid_kernel
++from skimage.restoration._rolling_ball import ball_kernel, ellipsoid_kernel
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -108,3 +108,28 @@
+     assert record[0].filename == __file__
+     assert record[0].lineno == lineno
+ 
++
++@pytest.mark.parametrize("shape", [(1, 11), (7, 2, 9), (4, 5, 1)])
++@pytest.mark.parametrize("dtype", [np.uint16, np.float16, np.float32, np.float64])
++@pytest.mark.parametrize("radius", [2, 4.5])
++def test_generated_ball_short_axis_matches_explicit_full_ball(shape, dtype, radius):
++    rng = np.random.default_rng(7423)
++    image = rng.integers(1, 500, size=shape).astype(dtype)
++    image = image[..., ::-1]
++    full_kernel = ball_kernel(radius, image.ndim)
++    expected = rolling_ball(image, kernel=full_kernel, workers=1)
++    result = rolling_ball(image, radius=radius, workers=1)
++    np.testing.assert_array_equal(result, expected)
++
++
++@pytest.mark.parametrize("nansafe", [False, True])
++def test_generated_ball_short_axis_special_values(nansafe):
++    image = np.array([[np.nan, -np.inf, -0.0, np.inf, 7.0]], dtype=np.float32)
++    radius = 2.5
++    with np.errstate(invalid="ignore"):
++        expected = rolling_ball(
++            image, kernel=ball_kernel(radius, image.ndim), nansafe=nansafe, workers=1
++        )
++        result = rolling_ball(image, radius=radius, nansafe=nansafe, workers=1)
++    np.testing.assert_array_equal(result, expected)
++    np.testing.assert_array_equal(np.signbit(result), np.signbit(expected))
