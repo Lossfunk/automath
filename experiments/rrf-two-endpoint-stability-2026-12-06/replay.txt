@@ -1,0 +1,11 @@
+q113 strict tenth-place flip 32463364 31890716 [8, 20] [17, 10]
+exact full sweeps 300 qrels 339
+rank constant 20 100 membership changes 5 ['113', '971', '1041', '1062', '1368']
+ordered changes 70 strict cutoff certificates 200 strict ordered+cut certificates 34
+queries with tied-order divergence from archive 69 first-place tie-set changes 6
+top-ten membership-set rank reversals vs c=20 67
+all recall@10 constant; nDCG@10 differences 7 range 0.7022177737684238 0.7028973424433401
+same cached-profile integer fusion kernel 2 settings 13.445 ms 20626
+same cached-profile integer fusion kernel 81 settings 534.362 ms 835353
+three-retriever control ['-4723/1709400', '40141/596213800', '-4767481/29513918280']
+unequal-weight two-retriever control ['89/1212', '-91/5610', '44837/19452600']

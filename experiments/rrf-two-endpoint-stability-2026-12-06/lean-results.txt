@@ -1,0 +1,5 @@
+'RRF.score_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRF.ahead_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRF.same_cut_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRF.three_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRF.unequal_weight_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
