@@ -1,0 +1,5 @@
+'cutoff_certificate' depends on axioms: [propext]
+'discard_below_bound' depends on axioms: [propext, Quot.sound]
+'same_threshold_mask' does not depend on any axioms
+'old_heap_cutoff_safe' depends on axioms: [propext, Quot.sound]
+'strict_survivor_counts' depends on axioms: [propext, Quot.sound]

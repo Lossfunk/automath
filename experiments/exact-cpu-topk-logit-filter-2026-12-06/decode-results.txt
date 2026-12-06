@@ -1,0 +1,8 @@
+0 stock/guard ms per token 11.4217 10.8304
+1 stock/guard ms per token 10.8636 12.9322
+2 stock/guard ms per token 11.865 11.7258
+3 stock/guard ms per token 12.3454 10.8494
+4 stock/guard ms per token 11.174 10.4965
+5 stock/guard ms per token 11.6744 11.42
+144 generated IDs matched; median ms per cached generated token 11.548048333333334 11.1347054375
+median mean filter microseconds within same loop 460.61143749999997 81.86727083333334

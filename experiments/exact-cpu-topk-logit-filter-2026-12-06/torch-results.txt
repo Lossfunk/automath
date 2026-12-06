@@ -1,0 +1,4 @@
+PyTorch 2.15.0+cpu threads 1
+(199, 50257) 50 eager / preallocated / guarded µs per row 236.447 183.772 29.654
+(1, 50257) 50 eager / preallocated / guarded µs per row 204.608 202.206 11.21
+216 additional masked rows bit-identical (ties, infinities, NaNs, fallback sizes)

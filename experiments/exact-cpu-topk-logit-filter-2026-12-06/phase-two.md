@@ -1,0 +1,2 @@
+# Ablation hypothesis, before the second test
+The first holdout favored the AVX2 heap, but ascending order made every new score a heap replacement. Try guarding after 768 replacements and using the independently exact certificate as a fallback. Require identical masks and a gain versus the best simple baseline on 199 saved real logit rows, plus no >1.25x relative to value-only nth-element for ascending order. Keep exact tie and NaN semantics. An isolated CPU stage gain is not a claim of meaningful model-wide acceleration.
