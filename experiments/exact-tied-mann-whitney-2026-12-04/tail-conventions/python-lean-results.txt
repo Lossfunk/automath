@@ -1,0 +1,11 @@
+SciPy 1.18.1
+5:6  doubled 34/462  centered 21/462  SciPy 0.0735930735930736
+8:12  doubled 5022/125970  centered 6568/125970  SciPy 0.0398666349130745
+5:5  doubled 8/252  centered 8/252  SciPy 0.0317460317460317
+8:8: 0/400 decisions differ; 0/400 p-values differ
+5:6: 4/400 decisions differ; 315/400 p-values differ
+8:12: 8/400 decisions differ; 370/400 p-values differ
+396/1022 fixed profiles differ somewhere; 2592 centered-only and 160 doubled-only rejections
+'observed_and_center' does not depend on any axioms
+'exact_counts' does not depend on any axioms
+'opposite_decisions' does not depend on any axioms
