@@ -36,6 +36,13 @@ These replays test what the proofs buy in practice. A cheaper audit or a reprodu
 
 **[See all applications, their resource folders, and the negative controls →](APPLICATIONS.md)**
 
+### Recent reliability and speed checks
+
+- **[Model evaluation: check how a leaderboard calls a winner](experiments/aeon-holm-leaderboard-2026-12-05/).** On 17 models across 71 datasets, aeon’s plotting rule flagged **52** pairs as different; standard Holm flagged **37**, with the same individual p-values. Lean checks a finite example where aeon’s combined procedure exceeds its nominal error rate.
+- **[Statistics: know when exact beats sampling](experiments/exact-tied-mann-whitney-2026-12-04/sampling/).** With 8 tied ratings per group, exact counting took **0.015 ms vs 0.078 ms** for an optimized 999-draw sampler; with 256 per group, the sampler won (**0.50 vs 101 ms**). [Matching the definition of a two-sided tail](experiments/exact-tied-mann-whitney-2026-12-04/tail-conventions/) also matters: two exact libraries can otherwise reach opposite decisions.
+- **[Data analysis: keep rolling correlations unchanged when units change](experiments/polars-rolling-correlation-invariance-2026-12-06/).** Stock Polars produced a correlation of **−1.414** after an exact offset on a three-row fixture. On a separate, deliberately rescaled Seattle weather stress test, normalizing inputs recovered all **1,432** defined correlations. This is a tested workaround, not an upstream patch or a claim about ordinary-scale data.
+
+
 ## Start here
 
 ### [How far do eight matrix multiplications go?](preprints/Degree-fifty-five-with-eight-matrix-multiplications-December-2-2026/) · Numerical linear algebra
