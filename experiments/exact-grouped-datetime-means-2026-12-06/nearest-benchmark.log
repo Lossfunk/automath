@@ -1,0 +1,19 @@
+2026.12.0 2026.11.0 0.11.2 0.16.8 2.5.5
+signed-extreme, empty, native eager and 34 Dask chunk-layout controls passed
+case unmasked 3475204 NaT 0
+groups 261 allmissing 0
+flox median ms 692.286 errors, max ticks, tasks (np.int64(250), 1580, 120)
+native_xarray median ms 7248.235 errors, max ticks, tasks (np.int64(93), 1, 15690)
+two_limb median ms 196.934 errors, max ticks, tasks (np.int64(0), 0, 172)
+numpy_groupies_eager median ms 62.448 errors, max ticks, tasks (np.int64(0), 0, 0)
+two_limb_eager median ms 192.186 errors, max ticks, tasks (np.int64(0), 0, 0)
+native_xarray floor discrepancies 25 max ticks 1
+case deliberately_masked 3475204 NaT 182906
+groups 261 allmissing 0
+flox median ms 759.634 errors, max ticks, tasks (np.int64(252), 2740070328408138354, 120)
+native_xarray median ms 7684.997 errors, max ticks, tasks (np.int64(81), 1, 15690)
+two_limb median ms 215.976 errors, max ticks, tasks (np.int64(0), 0, 172)
+numpy_groupies_eager median ms 63.383 errors, max ticks, tasks (np.int64(0), 0, 0)
+two_limb_eager median ms 204.923 errors, max ticks, tasks (np.int64(0), 0, 0)
+flox out-of-month 244 minimum repr 1938-03-19T08:09:08.369639424
+native_xarray floor discrepancies 33 max ticks 1
