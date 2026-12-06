@@ -1,0 +1,13 @@
+red numpy_draw 152.27 [6. 6.]
+red grouped 6.816 [6. 6.]
+red orderstat 0.836 [6. 6.]
+red stock 167.845 [np.float64(6.0), np.float64(6.0)]
+white numpy_draw 453.075 [6. 6.]
+white grouped 6.878 [6. 6.]
+white orderstat 0.881 [6. 6.]
+white stock 469.785 [np.float64(6.0), np.float64(6.0)]
+danish numpy_draw 247.677 [1732581.  1836444.5]
+danish grouped 913.873 [1732082.  1835162.5]
+danish orderstat 0.916 [1733277.  1836447.8]
+danish stock 262.674 [np.float64(1732581.0), np.float64(1836444.5)]
+fixed-case CDF at 6, sampled cutoff flip probability, log extra interpolation term: 0.9748382872328634 0.4508025039118059 -2252.5437248991675
