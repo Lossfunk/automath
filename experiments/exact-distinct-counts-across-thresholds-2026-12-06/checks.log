@@ -1,0 +1,2 @@
+Passed nullable group/key/measure/sum, mixed-sign thresholds in 6000 rows
+Matched Python exact sets for 24 real groups at all 32 single and 64 joint thresholds.

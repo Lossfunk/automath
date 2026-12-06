@@ -1,0 +1,7 @@
+'DistinctThreshold.peak_reaches' depends on axioms: [propext, Quot.sound]
+'DistinctThreshold.distinct_set_eq' depends on axioms: [propext, Quot.sound]
+'DistinctThreshold.bucket_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctThreshold.sum_by_buckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctThreshold.joint_threshold' depends on axioms: [propext, Quot.sound]
+'DistinctThreshold.joint_distinct_set_eq' depends on axioms: [propext, Quot.sound]
+'DistinctThreshold.independent_maxima_fail' depends on axioms: [propext, Quot.sound]
