@@ -36,7 +36,7 @@ Updated December 6, 2026. Private planning only. These are proposed contribution
 - **GEOS/Shapely line projection**: [route replay](experiments/indexed-distance-along-known-route-2026-12-04/) supports an opt-in reusable index when querying one route thousands of times. Benchmark native GEOS against existing index facilities, keeping earliest tie, zero-length-segment and XY semantics; don't replace one-off scans.
 - **SciPy peak prominence**: [prototype](experiments/linear-peak-prominence-2026-12-03/) was **86.60 → 12.89 ms** global, smaller local-window gain. Rerun against current SciPy and test all public conventions before any proposal. NeuroKit2's smaller overhead patch is independent and should go first.
 - **PostgreSQL/DuckDB rolling DISTINCT**: [engine-compatible SQL replay](preprints/Exact-rolling-distinct-counts-with-peer-exclusion-December-4-2026/). For PostgreSQL the clearest next step is a representative test for the existing native patch discussion, not a second patch or a claimed PostgreSQL speedup. For DuckDB separate the EXCLUDE case from this queue's dashboard rule.
-- **Linux bitmap allocator**: scout only. [Current source](https://github.com/torvalds/linux/blob/master/lib/bitmap.c) and [existing bounded-scan proposal](https://lists.openwall.net/linux-kernel/2026/07/06/798) are baselines. No measured speedup or upstream item.
+- **Linux bitmap allocator**: [parked after native userspace testing](experiments/linux-bitmap-first-fit-2026-12-06/). Guarded scan won **6.29–6.53×** on deliberately near-unfillable maps but was **7–15% slower** on held-out allocation/free churn. No production tracing, kernel timing or upstream proposal.
 
 ## Before anything public
 
