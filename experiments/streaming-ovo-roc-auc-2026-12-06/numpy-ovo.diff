@@ -1,0 +1,52 @@
+--- a/sklearn/metrics/_ranking.py
++++ b/sklearn/metrics/_ranking.py
+@@ -765,6 +765,34 @@
+         )
+ 
+ 
++def _stream_ovo_roc_auc(y_true, y_score, average):
++    classes, labels, counts = np.unique(
++        y_true, return_inverse=True, return_counts=True
++    )
++    n_classes = classes.size
++    if n_classes <= 3:
++        return None
++    assert len(y_true) <= 2**26
++    # Each sampled row belongs to exactly one competing label bucket.
++    row_sums = np.empty(n_classes)
++    for i, c in enumerate(classes):
++        score = np.ascontiguousarray(y_score[:, c])
++        positive = np.sort(score[labels == i])
++        left = np.searchsorted(positive, score, side="left")
++        right = np.searchsorted(positive, score, side="right")
++        # All integer bucket totals fit exactly in the float64 adder.
++        wins_twice = np.bincount(labels, weights=2 * counts[i] - left - right,
++                                 minlength=n_classes)
++        wins_twice[i] = 0
++        directed = wins_twice / (2.0 * counts[i] * counts)
++        if average == "weighted":
++            directed *= counts[i] + counts
++        row_sums[i] = np.sum(directed)
++    if average == "weighted":
++        return row_sums.sum() / (2 * (n_classes - 1) * len(y_true))
++    return row_sums.sum() / (n_classes * (n_classes - 1))
++
++
+ def _multiclass_roc_auc_score(
+     y_true, y_score, labels, multi_class, average, sample_weight
+ ):
+@@ -889,6 +917,14 @@
+             )
+         y_true_encoded = _encode_labels(y_true, uniques=classes)
+         # Hand & Till (2001) implementation (ovo)
++        if (
++            isinstance(y_score, np.ndarray)
++            and isinstance(y_true_encoded, np.ndarray)
++            and len(y_true_encoded) <= 2**26
++        ):
++            auc_score = _stream_ovo_roc_auc(y_true_encoded, y_score, average)
++            if auc_score is not None:
++                return auc_score
+         return _average_multiclass_ovo_score(
+             _binary_roc_auc_score,
+             y_true_encoded,
