@@ -1,0 +1,3 @@
+'helper_index_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lag_at_index' depends on axioms: [propext, Quot.sound]
+'offset_is_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

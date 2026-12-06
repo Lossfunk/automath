@@ -30,6 +30,8 @@ Updated December 6, 2026. Private planning only. These are proposed contribution
 
 ## Next bench queue, not ready to submit
 
+- **CuPy correlation lags**: [source check and native SciPy replay](experiments/correlation-lag-labels-2026-12-06/). SciPy #27023 has a contributor already working on its fix; don't duplicate. Confirm CuPy on CUDA using the bundled fixture and recheck upstream before considering a focused issue.
+
 - **statsmodels `acovf`**: [observed-run replay](experiments/exact-missing-autocovariance-counts-2026-12-04/). Propose exact pair counting only for suitable gap structure. Compare run, packed-bit and current FFT paths including identical numerator and lags; fragmented masks punish an unconditional shortcut. [Separate STL behavior](experiments/stl-local-linear-cutoff-2026-12-04/) is an issue candidate after verifying intent against the reference implementation, not a speed patch.
 - **GEOS/Shapely line projection**: [route replay](experiments/indexed-distance-along-known-route-2026-12-04/) supports an opt-in reusable index when querying one route thousands of times. Benchmark native GEOS against existing index facilities, keeping earliest tie, zero-length-segment and XY semantics; don't replace one-off scans.
 - **SciPy peak prominence**: [prototype](experiments/linear-peak-prominence-2026-12-03/) was **86.60 → 12.89 ms** global, smaller local-window gain. Rerun against current SciPy and test all public conventions before any proposal. NeuroKit2's smaller overhead patch is independent and should go first.

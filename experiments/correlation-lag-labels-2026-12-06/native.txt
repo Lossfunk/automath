@@ -1,0 +1,10 @@
+SciPy 1.18.1 NumPy 2.5.5
+Small integer pairs 2304, all three SciPy score modes and pinned CuPy source helper/crop agree with parity prediction
+Simple fixture [0, 1, 0] [1, 0] [0, 0, 1] [0, 1, 2] [-1, 0, 1]
+speech 1001 1000 161 correct labels recover 144 stock 1 different 161 max float fft error 1.9073486328125e-06
+speech 1001 1100 161 correct labels recover 143 stock 1 different 161 max float fft error 1.9073486328125e-06
+speech 1000 1000 161 correct labels recover 145 stock 145 different 0 max float fft error 1.9073486328125e-06
+speech 1001 1001 161 correct labels recover 144 stock 144 different 0 max float fft error 1.9073486328125e-06
+speech 1000 1001 161 correct labels recover 145 stock 145 different 0 max float fft error 1.9073486328125e-06
+retained numpy buffer bytes old 8032768 fixed 32776 not correlation storage
+lag helper only warm median us {'stock': 879.3765000000001, 'new': 77.4655}
