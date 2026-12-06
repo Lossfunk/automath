@@ -1,0 +1,7 @@
+'KStat.mean_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KStat.central_sums_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KStat.rebase_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KStat.int64_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KStat.int_fixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KStat.rebase_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KStat.float_mean_control' depends on axioms: [propext, Classical.choice, Quot.sound]
