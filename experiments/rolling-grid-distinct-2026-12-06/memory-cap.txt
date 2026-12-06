@@ -1,0 +1,43 @@
+gaps 4 60 30 [250.985] median_ms 250.985 rss_mib 224.9 rows None outputs 44641 digest 6e5875c55e7840161001a8b818d7c6606c80f4d963a22ec714d36a3c841d3046
+Traceback (most recent call last):
+  File "bench.py", line 119, in <module>
+    out,num=execute(c,args.method,args.seconds,args.width,source)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "bench.py", line 79, in execute
+    tbl=c.execute(q(method,s,w,maxk,source)).fetchnumpy()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: failed to allocate data of size 256.0 MiB (458.9 MiB/488.2 MiB used)
+Database is launched in in-memory mode and no temporary directory is specified.
+Unused blocks cannot be offloaded to disk.
+
+Launch the database with a persistent storage back-end
+Or set SET temp_directory='/path/to/tmp.tmp'
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads
+native exits 1
+Traceback (most recent call last):
+  File "bench.py", line 119, in <module>
+    out,num=execute(c,args.method,args.seconds,args.width,source)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "bench.py", line 79, in execute
+    tbl=c.execute(q(method,s,w,maxk,source)).fetchnumpy()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: failed to allocate data of size 256.0 MiB (430.8 MiB/488.2 MiB used)
+Database is launched in in-memory mode and no temporary directory is specified.
+Unused blocks cannot be offloaded to disk.
+
+Launch the database with a persistent storage back-end
+Or set SET temp_directory='/path/to/tmp.tmp'
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads
+bucket_window exits 1
