@@ -1,0 +1,2 @@
+HiGHS 1.16.1 89788 33766 231154 matrix format MatrixFormat.kColwise
+objective 445.72980817079724 max original row violation 1.0032041492573437e-13 row 2837 max bound violation 0.0 max integrality residual 0.0

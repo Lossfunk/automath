@@ -1,0 +1,5 @@
+'affine_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dominates_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'remove_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'repair_epigraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

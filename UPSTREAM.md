@@ -32,6 +32,8 @@ Updated December 6, 2026. Private planning only. These are proposed contribution
 
 - **Rasterio/GDAL GeoTIFF reads**: [source-path and nine-tile replay](experiments/geotiff-fractional-windows-2026-12-06/). Pinned GDAL band path fixed; dataset path still changed **8,192/8,192** row-index pixels with two workers. Local exact-window guard passes the fixture. Rasterio 1.5.2 with bundled GDAL 3.12.2 independently reproduced **11.35%** wrong mosaic pixels, up to **71.35 m**. Follow existing [Rasterio #3678](https://github.com/rasterio/rasterio/issues/3678) only if a human independently reviews and writes the update; [GDAL](https://gdal.org/en/stable/community/ai_tool_policy.html) and [Rasterio](https://github.com/rasterio/rasterio/blob/main/CONTRIBUTING.rst) prohibit agent submissions/comments. Do not send this local diff to GDAL. No blanket near-integer rounding. 
 
+- **HiGHS #3779**: [matched workflow comparison](experiments/highs-epigraph-incumbent-2026-12-06/) finds 225.99 vs 445.73 full-model penalty under the same 30-second budget and identical polishing, on one font model. This is a separable-penalty recipe, not a core speed or optimality fix; on the easier control, stock already wins. The maintainer's timeout guard is separate. Do not propose upstream without additional models.
+
 ## Next bench queue, not ready to submit
 
 - **CuPy correlation lags**: [source check and native SciPy replay](experiments/correlation-lag-labels-2026-12-06/). SciPy #27023 has a contributor already working on its fix; don't duplicate. Confirm CuPy on CUDA using the bundled fixture and recheck upstream before considering a focused issue.
