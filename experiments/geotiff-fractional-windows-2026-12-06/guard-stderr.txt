@@ -1,0 +1,3 @@
+Warning 1: ramp.tif, band 1: Multi-threaded reading is disabled because a floating point window is requested.
+Warning 1: ramp.tif, band 1: Multi-threaded reading is disabled because a floating point window is requested.
+Warning 1: ramp.tif, band 1: Multi-threaded reading is disabled because a floating point window is requested.

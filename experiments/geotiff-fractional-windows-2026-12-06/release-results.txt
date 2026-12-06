@@ -1,0 +1,21 @@
+Direct GDAL 3.12.2 Rasterio 1.5.2 3.12.2
+1 band fractional 32 95 mismatch 0
+1 band aligned 32 95 mismatch 0
+1 band decimated 1 1 mismatch -
+1 band snapped decimation 2 2 mismatch -
+1 dataset fractional 32 95 mismatch 0
+1 dataset aligned 32 95 mismatch 0
+1 dataset decimated 1 1 mismatch -
+1 dataset snapped decimation 2 2 mismatch -
+1 rasterio decimation raw/rounded [1, 2]
+1 rasterio 32 95 mismatch 0 aligned 0 invalid mask samples 0
+2 band fractional 31 94 mismatch 8192
+2 band aligned 32 95 mismatch 0
+2 band decimated 1 1 mismatch -
+2 band snapped decimation 2 2 mismatch -
+2 dataset fractional 31 94 mismatch 8192
+2 dataset aligned 32 95 mismatch 0
+2 dataset decimated 1 1 mismatch -
+2 dataset snapped decimation 2 2 mismatch -
+2 rasterio decimation raw/rounded [1, 2]
+2 rasterio 31 94 mismatch 8192 aligned 0 invalid mask samples 128

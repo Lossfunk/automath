@@ -1,0 +1,4 @@
+'convex_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'centered_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nearest_one_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nearest_decimation_changes' depends on axioms: [propext, Classical.choice, Quot.sound]

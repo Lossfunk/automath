@@ -1,0 +1,4 @@
+Rasterio 1.5.2 GDAL 3.12.2
+merged 1
+merged 2
+shape (10800, 10800) differences 13240084 of 116640000 fraction 0.11351237997256516 max_m 71.3526611328125
