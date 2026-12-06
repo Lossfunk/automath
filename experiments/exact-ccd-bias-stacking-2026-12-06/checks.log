@@ -1,0 +1,10 @@
+sigma 0 spot_oracle 32
+INFO: splitting each image into 46 chunks to limit memory usage to 50000000 bytes. [ccdproc.combiner]
+stock sigma 0 data max err 0.0 unc max err 1.1368683772161603e-13 num diffs > 5e-10 0 mask all matched
+bands sigma 0 data max err 0.0 unc max err 1.1368683772161603e-13 num diffs > 5e-10 0 mask all matched
+cpp_welford sigma 0 data max err 2.2737367544323206e-13 unc max err 1.1368683772161603e-13 num diffs > 5e-10 0 mask all matched
+sigma 2 spot_oracle 32
+INFO: splitting each image into 46 chunks to limit memory usage to 50000000 bytes. [ccdproc.combiner]
+stock sigma 2 data max err 0.0 unc max err 1.7763568394002505e-15 num diffs > 5e-10 0 mask all matched
+bands sigma 2 data max err 0.0 unc max err 1.7763568394002505e-15 num diffs > 5e-10 0 mask all matched
+cpp_welford sigma 2 data max err 2.2737367544323206e-13 unc max err 2.531308496145357e-14 num diffs > 5e-10 0 mask all matched

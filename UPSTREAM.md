@@ -17,6 +17,8 @@ Updated December 6, 2026. Private planning only. These are proposed contribution
 
 ## Report or discuss first
 
+- **Astropy ccdproc output streaming:** [six real Palomar FITS inputs, proof and replay](experiments/exact-ccd-bias-stacking-2026-12-06/). A complete 146 MB FITS result with data, uncertainty and mask takes **96 MiB RSS / 0.276 s**, vs limited stock **296 MiB / 3.33 s**. Follow [#1012](https://github.com/astropy/ccdproc/issues/1012) with measured output streaming if independently reviewed; the maintainer already tested open-once input bands. Ungeneralized prototype, not a drop-in patch. Keep the separate sigma boundary witness (five values, 2σ, uniform offset changes acceptance) out of the performance patch.
+
 - **scikit-learn cosine diagonals:** [six-row no-data reproducer and local diff](experiments/cosine-silhouette-2026-12-06/). One zero-feature row changes **0 → −1/3** solely when memory chunking is enabled, and **564** zero-feature rows are affected in the complete text-clustering replay. The private corrective diff restores only the unary cosine diagonal. Take the concrete downstream evidence to the existing [#12628](https://github.com/scikit-learn/scikit-learn/issues/12628) / [WIP #12635](https://github.com/scikit-learn/scikit-learn/pull/12635) in a human-authored follow-up; do not duplicate as a new issue. Keep the separate **4.85 → 1.54 s** cosine scoring-path result as an experimental performance lead, not part of the bug fix. [Contribution policy](https://scikit-learn.org/stable/developers/contributing.html#automated-contributions-policy).
 
 | Project | Where and what to bring | Evidence and scope |

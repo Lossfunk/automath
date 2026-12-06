@@ -1,0 +1,6 @@
+exact 64 2 seconds 0.55493 peak MiB 105.2 output bytes 145981440
+cpp_welford 64 2 seconds 0.42178 peak MiB 107.1 output bytes 145981440
+cpp_welford 64 2 seconds 0.4087 peak MiB 107.1 output bytes 145981440
+exact 64 2 seconds 0.52223 peak MiB 105.1 output bytes 145981440
+exact 64 2 seconds 0.38867 peak MiB 105.1 output bytes 145981440
+cpp_welford 64 2 seconds 0.59606 peak MiB 107.0 output bytes 145981440

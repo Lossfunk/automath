@@ -1,0 +1,6 @@
+5940 known exact 2-sigma ties; ccdproc rejected the low value 816 times
+example (2, 5, 5, 5, 5) exact mean 4.4 stock clipped mean 5.0
+5940 known exact 3-sigma ties; ccdproc rejected the low value 1020 times
+example (0, 11, 11, 11, 11, 11, 11, 11, 11, 11) exact mean 9.9 stock clipped mean 11.0
+uniform offset 0 exact mean 4.4 stock clipped mean 5.0 masked exposures 1
+uniform offset 2 exact mean 6.4 stock clipped mean 6.4 masked exposures 0

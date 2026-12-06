@@ -1,0 +1,7 @@
+'moment_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'centered_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'threshold_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'moment_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pixel_stack_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lone_deviation_on_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'moments_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

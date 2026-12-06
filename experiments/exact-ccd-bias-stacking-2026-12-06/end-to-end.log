@@ -1,0 +1,30 @@
+exact 64 0 seconds 0.27104 peak MiB 96.4 output bytes 145981440
+cpp_welford 64 0 seconds 0.23175 peak MiB 96.8 output bytes 145981440
+bands 64 0 seconds 0.76254 peak MiB 114.3 output bytes 145981440
+INFO: splitting each image into 46 chunks to limit memory usage to 50000000 bytes. [ccdproc.combiner]
+stock 64 0 seconds 3.32974 peak MiB 295.3 output bytes 145981440
+INFO: splitting each image into 46 chunks to limit memory usage to 50000000 bytes. [ccdproc.combiner]
+stock 64 0 seconds 3.36352 peak MiB 296.4 output bytes 145981440
+bands 64 0 seconds 0.84926 peak MiB 114.2 output bytes 145981440
+cpp_welford 64 0 seconds 0.23537 peak MiB 96.9 output bytes 145981440
+exact 64 0 seconds 0.27649 peak MiB 96.4 output bytes 145981440
+exact 64 0 seconds 0.3161 peak MiB 96.5 output bytes 145981440
+cpp_welford 64 0 seconds 0.36022 peak MiB 96.8 output bytes 145981440
+bands 64 0 seconds 0.81707 peak MiB 114.3 output bytes 145981440
+INFO: splitting each image into 46 chunks to limit memory usage to 50000000 bytes. [ccdproc.combiner]
+stock 64 0 seconds 3.00207 peak MiB 296.6 output bytes 145981440
+exact 64 2 seconds 0.54238 peak MiB 100.3 output bytes 145981440
+cpp_welford 64 2 seconds 0.46267 peak MiB 102.1 output bytes 145981440
+bands 64 2 seconds 1.5913 peak MiB 120.8 output bytes 145981440
+INFO: splitting each image into 46 chunks to limit memory usage to 50000000 bytes. [ccdproc.combiner]
+stock 64 2 seconds 4.14519 peak MiB 301.9 output bytes 145981440
+INFO: splitting each image into 46 chunks to limit memory usage to 50000000 bytes. [ccdproc.combiner]
+stock 64 2 seconds 3.85711 peak MiB 302.7 output bytes 145981440
+bands 64 2 seconds 1.78716 peak MiB 120.7 output bytes 145981440
+cpp_welford 64 2 seconds 0.56427 peak MiB 102.2 output bytes 145981440
+exact 64 2 seconds 0.43216 peak MiB 100.3 output bytes 145981440
+exact 64 2 seconds 0.64388 peak MiB 100.0 output bytes 145981440
+cpp_welford 64 2 seconds 0.48485 peak MiB 102.3 output bytes 145981440
+bands 64 2 seconds 1.63544 peak MiB 120.7 output bytes 145981440
+INFO: splitting each image into 46 chunks to limit memory usage to 50000000 bytes. [ccdproc.combiner]
+stock 64 2 seconds 3.96044 peak MiB 305.3 output bytes 145981440
