@@ -1,0 +1,6 @@
+'Spacing.two_point_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacing.affine_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacing.four_into_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacing.physical_fixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacing.index_fixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacing.cut_equality_fixture' does not depend on any axioms
