@@ -1,0 +1,4 @@
+'difference_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pair_cross_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'divide_roots_separately' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_scale_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
