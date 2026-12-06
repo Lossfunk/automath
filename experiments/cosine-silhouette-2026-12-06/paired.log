@@ -1,0 +1,10 @@
+docs zero rows 104 stock chunks discrepancies 0 worst 0.0 max cluster over zero rows 1545
+docs pipeline comparison 3387 {'corrected': (0.350599, 0.0), 'patched': (0.257862, np.float64(3.0322966360074588e-15))}
+full zero rows 564 stock chunks discrepancies 564 worst 0.00011668611435244952 max cluster over zero rows 8570
+full pipeline comparison 18846 {'corrected': (4.850044, 0.0), 'patched': (1.543025, np.float64(9.423017921506016e-15))}
+full zero rows 564 stock chunks discrepancies 564 worst 0.00011668611435244952 max cluster over zero rows 8570
+full metric comparison 18846 {'corrected': (3.176157, 0.0), 'patched': (0.059967, np.float64(9.423017921506016e-15)), 'dense': (0.055814, np.float64(9.423017921506016e-15)), 'sparse': (0.071146, np.float64(9.423017921506016e-15))}
+sample 2000 median sec 0.04168587600000251 scores min max -0.0224640295276122 0.0001679347063556956 full corrected -0.04220404814142179
+sample 5000 median sec 0.2456764220000025 scores min max -0.03393242877403178 -0.01605804847151188 full corrected -0.04220404814142179
+hash zero rows 550 stock chunks discrepancies 550 worst 0.00011668611435244952 max cluster over zero rows 8570
+hash metric comparison 18846 {'corrected': (3.39786, 0.0), 'patched': (0.092078, np.float64(9.261688638240173e-15)), 'dense': (0.184218, np.float64(9.261688638240173e-15)), 'sparse': (0.087356, np.float64(9.261688638240173e-15))}

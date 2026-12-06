@@ -1,0 +1,15 @@
+--- a/sklearn/metrics/pairwise.py
++++ b/sklearn/metrics/pairwise.py
+@@ -2285,9 +2285,9 @@
+         D_chunk = pairwise_distances(X_chunk, Y, metric=metric, n_jobs=n_jobs, **kwds)
+         if (X is Y or Y is None) and PAIRWISE_DISTANCE_FUNCTIONS.get(
+             metric, None
+-        ) is euclidean_distances:
+-            # zeroing diagonal, taking care of aliases of "euclidean",
+-            # i.e. "l2"
++        ) in (euclidean_distances, cosine_distances):
++            # Restore the self-distance diagonal on unary comparisons.
++            # A chunk is not X itself, so the metric cannot infer this.
+             D_chunk.flat[sl.start :: _num_samples(X) + 1] = 0
+         if reduce_func is not None:
+             chunk_size = D_chunk.shape[0]

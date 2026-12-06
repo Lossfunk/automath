@@ -1,0 +1,103 @@
+--- a/sklearn/metrics/cluster/_unsupervised.py
++++ b/sklearn/metrics/cluster/_unsupervised.py
+@@ -303,6 +303,21 @@
+     label_freqs = np.bincount(labels)
+     check_number_of_labels(len(le.classes_), n_samples)
+ 
++    if (
++        metric == "cosine"
++        and not kwds
++        and issparse(X)
++        and X.dtype == np.float64
++        and 64 <= n_samples <= 100_000
++        and len(label_freqs) <= min(128, n_samples // 8)
++        and (X.data >= 0).all()
++        and (X.data <= 1e100).all()
++        and ((X.data == 0) | (X.data >= 1e-100)).all()
++    ):
++        from ._cosine_summary import measure_scores
++
++        return measure_scores(X, labels, mode="auto")[0]
++
+     kwds["metric"] = metric
+     reduce_func = functools.partial(
+         _silhouette_reduce, labels=labels, label_freqs=label_freqs
+--- /dev/null
++++ b/sklearn/metrics/cluster/_cosine_summary.py
+@@ -0,0 +1,76 @@
++"""Private measurement code for float64 CSR cosine silhouette."""
++import numpy as np
++from scipy import sparse as sp
++from sklearn.preprocessing import normalize
++from sklearn.metrics.pairwise import cosine_distances
++
++def checked_units(X, y):
++    X=sp.csr_matrix(X,dtype=np.float64,copy=True)
++    X.sum_duplicates()
++    X.eliminate_zeros()
++    X.sort_indices()
++    if not np.isfinite(X.data).all():
++        raise ValueError("nonfinite input")
++    labels,codes=np.unique(y,return_inverse=True)
++    if not 2<=len(labels)<len(codes) or X.shape[0]!=len(codes):
++        raise ValueError("require 2 <= number of distinct labels < n_samples")
++    return X, normalize(X,copy=True), codes, np.bincount(codes)
++
++def measure_scores(X,y,mode="sparse",chunk=2048):
++    X,U,codes,counts=checked_units(X,y)
++    if mode=="auto":
++        mode="dense" if len(counts)*U.shape[1]*8<=8*2**20 else "sparse"
++    if mode=="sparse" and (U.data < 0).any():
++        raise ValueError("sparse summary method uses the nonnegative-input assumption")
++    n=U.shape[0]
++    k=len(counts)
++    A=sp.csr_matrix((np.ones(n),(codes,np.arange(n))),shape=(k,n))
++    summaries=(A@U).multiply((1./counts)[:,None]).tocsr()
++    if mode=='dense':
++        cohorts=np.ascontiguousarray(summaries.toarray().T)
++    elif mode=='sparse':
++        cohorts=summaries.T.tocsr()
++    else:
++        raise ValueError("bad mode")
++    norm_sq=np.asarray(U.multiply(U).sum(axis=1)).ravel()
++    scores=np.zeros(n)
++    guards=[]
++    for start in range(0,n,chunk):
++        end=min(start+chunk,n)
++        lab=codes[start:end]
++        own_n=counts[lab]
++        row=np.arange(end-start)
++        means=U[start:end]@cohorts
++        selfmean=np.asarray(means[row,lab]).ravel()
++        if mode=='dense':
++            means[row,lab]=-np.inf
++            competitor=means.max(axis=1)
++        else:
++            competitor=np.zeros(end-start)
++            ri,ci=means.nonzero()
++            block=np.asarray(means[ri,ci]).ravel()
++            other=ci!=lab[ri]
++            np.maximum.at(competitor,ri[other],block[other])
++        # Independent final tiny rounding may produce values outside [0,2].
++        a=(own_n*(1-selfmean) - (1-norm_sq[start:end]))/np.maximum(1,own_n-1)
++        a=np.clip(a,0,2); b=np.clip(1-competitor,0,2)
++        denom=np.maximum(a,b)
++        guard=(own_n>1)&(denom<=1e-4)  # protects cancellation for tiny a,b
++        ok=(own_n>1)&~guard
++        s=scores[start:end]
++        s[ok]=(b[ok]-a[ok])/denom[ok]
++        guards.extend((row[guard]+start).tolist())
++    for start in range(0,len(guards),128):
++        rows=np.array(guards[start:start+128])
++        D=cosine_distances(X[rows],X)
++        D[np.arange(len(rows)),rows]=0
++        for row,dist in zip(rows,D):
++            sums=np.bincount(codes,dist,minlength=k)
++            own=codes[row]
++            a=sums[own]/(counts[own]-1)
++            sums=sums/counts
++            sums[own]=np.inf
++            b=sums.min()
++            if max(a,b)>0:
++                scores[row]=(b-a)/max(a,b)
++    return scores,len(guards),int(summaries.nnz)

@@ -1,0 +1,5 @@
+'cluster_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cluster_cosine_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'drop_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zero_row_spurious' depends on axioms: [propext, Classical.choice, Quot.sound]

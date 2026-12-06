@@ -1,0 +1,6 @@
+Downloaded development source hashes:
+b502007bcb7eac3ee9245430bbf8a98428ba60689ebf74f28df5b78cb5e698fd  main.py
+be8c0e0368b6a9200af50817e781b9c8519d6e6c1bf0633b9d9debcfaf8eda90  main-pairwise.py
+Both diffs passed git apply --check against fetched main source files; not a native development build.
+5dea05d1237d57d62f5235af78a3dec1b4f27c239c0adc3c2088a7eaf409600e  pairwise.stock.py
+9cce7f633dc38a7030c346cde69b84061264804b1a7214738fdb7ad7e75d7936  _unsupervised.stock.py
