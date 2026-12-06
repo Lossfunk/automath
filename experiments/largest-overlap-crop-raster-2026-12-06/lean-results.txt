@@ -1,0 +1,2 @@
+'full_coverage_iff_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'center_min_max' depends on axioms: [propext, Classical.choice, Quot.sound]

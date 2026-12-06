@@ -40,6 +40,8 @@ Updated December 6, 2026. Private planning only. These are proposed contribution
 
 - **HiGHS #3779**: [matched workflow comparison](experiments/highs-epigraph-incumbent-2026-12-06/) finds 225.99 vs 445.73 full-model penalty under the same 30-second budget and identical polishing, on one font model. This is a separable-penalty recipe, not a core speed or optimality fix; on the easier control, stock already wins. The maintainer's timeout guard is separate. Do not propose upstream without additional models.
 
+- **Rasterio largest-area crop labels:** [10 m public-parcel replay and minimal case](${base}). The existing exactextract workflow beat 8 × 8 sampling **114 → 30 ms** on one real tile; the separate bespoke boundary prototype was slower. Candidate for an independently reviewed, human-written reply to [discussion #3100](https://github.com/rasterio/rasterio/discussions/3100), not a patch or a bug report. Rasterio does not allow agent-authored comments.
+
 ## Next bench queue, not ready to submit
 
 - **CuPy correlation lags**: [source check and native SciPy replay](experiments/correlation-lag-labels-2026-12-06/). SciPy #27023 has a contributor already working on its fix; don't duplicate. Confirm CuPy on CUDA using the bundled fixture and recheck upstream before considering a focused issue.

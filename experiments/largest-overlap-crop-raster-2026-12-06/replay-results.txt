@@ -1,0 +1,28 @@
+GRID 174000 487000 10 pixels 75000 covered 17789 GEOS checked 300
+exactextract median ms 29.85 parcel diff 0 class diff 0 class diff both occupied 0
+center median ms 5.88 parcel diff 1308 class diff 1287 class diff both occupied 39
+2x median ms 13.88 parcel diff 590 class diff 466 class diff both occupied 77
+4x median ms 31.73 parcel diff 240 class diff 189 class diff both occupied 22
+8x median ms 114.08 parcel diff 104 class diff 91 class diff both occupied 7
+boundary cells 5347 median ms 296.52 disagreements 0
+GRID 174005 487005 10 pixels 74451 covered 17639 GEOS checked 300
+exactextract median ms 29.62 parcel diff 0 class diff 0 class diff both occupied 0
+center median ms 6.33 parcel diff 1291 class diff 1267 class diff both occupied 40
+2x median ms 13.87 parcel diff 583 class diff 449 class diff both occupied 67
+4x median ms 31.87 parcel diff 226 class diff 172 class diff both occupied 19
+8x median ms 107.61 parcel diff 91 class diff 74 class diff both occupied 5
+boundary cells 5333 median ms 298.62 disagreements 0
+GRID 174000 487000 5 pixels 300000 covered 69649 GEOS checked 300
+exactextract median ms 38.4 parcel diff 0 class diff 0 class diff both occupied 0
+center median ms 7.08 parcel diff 3523 class diff 3485 class diff both occupied 77
+2x median ms 38.45 parcel diff 1598 class diff 1277 class diff both occupied 195
+4x median ms 115.86 parcel diff 664 class diff 579 class diff both occupied 79
+8x median ms 447.13 parcel diff 295 class diff 272 class diff both occupied 32
+boundary cells 12133 median ms 622.88 disagreements 0
+GRID 174000 487000 20 pixels 18750 covered 4574 GEOS checked 300
+exactextract median ms 25.02 parcel diff 0 class diff 0 class diff both occupied 0
+center median ms 5.55 parcel diff 471 class diff 460 class diff both occupied 23
+2x median ms 7.86 parcel diff 232 class diff 168 class diff both occupied 33
+4x median ms 10.99 parcel diff 82 class diff 67 class diff both occupied 7
+8x median ms 26.34 parcel diff 37 class diff 28 class diff both occupied 0
+boundary cells 2321 median ms 151.21 disagreements 0
