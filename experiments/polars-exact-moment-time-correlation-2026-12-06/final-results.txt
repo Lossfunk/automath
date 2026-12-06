@@ -1,0 +1,31 @@
+2.2.0 2.0.1 2.1.3 4
+common_parquet_filter_encode_sort_ms 184.856
+all rows 3330947 timestamp peers 1675314
+pandas 2.2.3
+peer, left cutoff, zero-variance, overflow, sort and window-width controls passed
+case 10000 1800 exact_checks 166
+fused ms 0.101 undefined_mismatch 0 maxdiff 0.0
+pandas_peers ms 1.296 undefined_mismatch 0 maxdiff 3.219646771412954e-15
+duck ms 8.549 undefined_mismatch 0 maxdiff 8.881784197001252e-16
+polars_sum_by ms 1.451 undefined_mismatch 0 maxdiff 0.0
+polars_group_sum ms 1.442 undefined_mismatch 0 maxdiff 0.0
+polars_stock ms 150.221 undefined_mismatch 0 maxdiff 6.661338147750939e-16
+case 100000 1800 exact_checks 166
+fused ms 1.788 undefined_mismatch 0 maxdiff 0.0
+pandas_peers ms 15.139 undefined_mismatch 0 maxdiff 1.744826505500896e-12
+duck ms 46.119 undefined_mismatch 0 maxdiff 1.2212453270876722e-15
+polars_sum_by ms 12.497 undefined_mismatch 0 maxdiff 0.0
+polars_group_sum ms 9.167 undefined_mismatch 0 maxdiff 0.0
+polars_stock ms 1301.765 undefined_mismatch 0 maxdiff 6.661338147750939e-16
+case 3330947 1800 exact_checks 167
+fused ms 50.573 undefined_mismatch 0 maxdiff 0.0
+pandas_peers ms 480.976 undefined_mismatch 0 maxdiff 4.978462087024127e-12
+duck ms 1784.993 undefined_mismatch 0 maxdiff 1.5543122344752192e-15
+polars_sum_by ms 269.346 undefined_mismatch 0 maxdiff 0.0
+polars_group_sum ms 202.909 undefined_mismatch 0 maxdiff 0.0
+case 3330947 60 exact_checks 167
+fused ms 54.875 undefined_mismatch 0 maxdiff 0.0
+pandas_peers ms 471.463 undefined_mismatch 0 maxdiff 1.9424990727046065e-08
+duck ms 1373.63 undefined_mismatch 0 maxdiff 1.4710455076283324e-15
+polars_sum_by ms 319.591 undefined_mismatch 0 maxdiff 0.0
+polars_group_sum ms 224.921 undefined_mismatch 0 maxdiff 0.0
