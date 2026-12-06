@@ -1,0 +1,61 @@
+--- pr_plugin.py
++++ scoped_plugin.py
+@@ -31,6 +31,8 @@
+         assert self.fp is not None
+ 
+         headers: dict[bytes, bytes] = {}
++        current: dict[bytes, bytes] = {}
++        primary: dict[bytes, bytes] = {}
+         header_in_progress = False
+         decoder_name = ""
+         while True:
+@@ -40,6 +42,7 @@
+                 raise OSError(msg)
+             keyword = header[:8].strip()
+             if keyword in (b"SIMPLE", b"XTENSION"):
++                current = {}
+                 header_in_progress = True
+             elif headers and not header_in_progress:
+                 # This is now a data unit
+@@ -48,7 +51,13 @@
+                 # Seek to the end of the header unit
+                 self.fp.seek(math.ceil(self.fp.tell() / 2880) * 2880)
+                 if not decoder_name:
+-                    decoder_name, offset, args = self._parse_headers(headers)
++                    if b"SIMPLE" in current:
++                        primary = current
++                    if current.get(b"INHERIT") == b"T":
++                        scaling = {**primary, **current}
++                    else:
++                        scaling = current
++                    decoder_name, offset, args = self._parse_headers(headers, scaling)
+ 
+                 header_in_progress = False
+                 continue
+@@ -63,7 +72,7 @@
+             if not headers and (not _accept(keyword) or value != b"T"):
+                 msg = "Not a FITS file"
+                 raise SyntaxError(msg)
+-            headers[keyword] = value
++            headers[keyword] = current[keyword] = value
+ 
+         if not decoder_name:
+             msg = "No image data"
+@@ -85,7 +94,7 @@
+             return int(headers[prefix + b"NAXIS1"]), int(headers[prefix + b"NAXIS2"])
+ 
+     def _parse_headers(
+-        self, headers: dict[bytes, bytes]
++        self, headers: dict[bytes, bytes], scaling: dict[bytes, bytes]
+     ) -> tuple[str, int, tuple[str | int, ...]]:
+         prefix = b""
+         decoder_name = "raw"
+@@ -130,7 +139,7 @@
+         # Section 4.4.2.5). Scaling is left to the caller; the keywords are
+         # exposed in im.info.
+         for keyword in (b"BZERO", b"BSCALE"):
+-            value = headers.get(keyword)
++            value = scaling.get(keyword)
+             if value is None:
+                 continue
+             try:
