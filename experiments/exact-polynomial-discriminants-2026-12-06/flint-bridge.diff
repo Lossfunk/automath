@@ -1,0 +1,45 @@
+--- a/sympy/polys/euclidtools.py
++++ b/sympy/polys/euclidtools.py
+@@ -852,6 +852,31 @@
+         assert False
+ 
+ 
++def _dup_discriminant_flint_mpoly(f, K):
++    """Experimental bridge for ZZ[parameters][t], or None if not available."""
++    from sympy.external.gmpy import GROUND_TYPES
++
++    if GROUND_TYPES != "flint" or not K.is_PolynomialRing or not K.domain.is_ZZ:
++        return None
++
++    if len(f) > 13 or not 1 <= len(K.symbols) <= 3:
++        return None
++
++    try:
++        from flint import fmpz_mpoly, fmpz_mpoly_ctx
++    except ImportError:
++        return None
++
++    if not hasattr(fmpz_mpoly, "discriminant"):
++        return None
++
++    D = len(f) - 1
++    ctx = fmpz_mpoly_ctx.get([f"x{i}" for i in range(len(K.symbols) + 1)], "lex")
++    data = {(D - i,) + m: int(c) for i, p in enumerate(f) for m, c in p.items()}
++    result = ctx.from_dict(data).discriminant(0)
++    return K({m[1:]: int(c) for m, c in result.to_dict().items()})
++
++
+ def dup_discriminant(f: dup[Er], K: Domain[Er]) -> Er:
+     """
+     Computes discriminant of a polynomial in `K[x]`.
+@@ -875,6 +900,10 @@
+     elif d <= 4 and K.is_Exact:
+         return _dup_discriminant_explicit(f, K)
+     else:
++        v = _dup_discriminant_flint_mpoly(f, K)
++        if v is not None:
++            return v
++
+         s = (-1)**((d*(d - 1)) // 2)
+         c = dup_LC(f, K)
+ 
