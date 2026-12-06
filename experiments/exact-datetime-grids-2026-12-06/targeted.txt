@@ -1,0 +1,20 @@
+.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+============================= slowest 30 durations =============================
+0.06s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeNonTickFreq::test_date_range_custom_business_month_end[ns]
+0.06s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeNonTickFreq::test_date_range_custom_business_month_begin[s]
+0.06s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeNonTickFreq::test_date_range_custom_business_month_end[us]
+0.06s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeNonTickFreq::test_date_range_custom_business_month_end[ms]
+0.06s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeNonTickFreq::test_date_range_custom_business_month_begin[ms]
+0.06s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeNonTickFreq::test_date_range_custom_business_month_begin[ns]
+0.06s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeNonTickFreq::test_date_range_custom_business_month_begin[us]
+0.06s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeNonTickFreq::test_date_range_custom_business_month_end[s]
+0.03s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeNonNano::test_date_range_freq_matches_reso
+0.03s call     tests/indexes/datetimes/test_date_range.py::TestCustomDateRange::test_all_custom_freq[cbh]
+0.02s call     tests/indexes/datetimes/test_date_range.py::TestDateRangeUnitInference::test_date_range_unit_inference_dateoffset_freq
+0.01s call     tests/indexes/datetimes/test_date_range.py::TestDateRanges::test_date_range_unsigned_overflow_handling
+0.01s call     tests/indexes/datetimes/test_date_range.py::TestDateRanges::test_date_range_int64_overflow_stride_endpoint_different_signs[2262-02-23-1969-11-14]
+0.01s call     tests/indexes/datetimes/test_date_range.py::TestDateRanges::test_date_range_int64_overflow_stride_endpoint_different_signs[1970-02-01-1677-10-22]
+0.01s call     tests/indexes/datetimes/test_date_range.py::TestDateRanges::test_date_range_multiplication_overflow
+
+(15 durations < 0.005s hidden.  Use -vv to show these durations.)
+661 passed in 1.35s

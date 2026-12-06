@@ -1,0 +1,122 @@
+--- a/pandas/core/arrays/datetimes.py
++++ b/pandas/core/arrays/datetimes.py
+@@ -83,6 +83,7 @@
+ from pandas.core.arrays import datetimelike as dtl
+ from pandas.core.arrays._ranges import (
+     generate_daily_offset_range,
++    generate_even_range,
+     generate_regular_range,
+     trim_range_endpoints,
+ )
+@@ -516,19 +517,8 @@
+                 if end is not None:
+                     end = end.tz_localize(tz, ambiguous, nonexistent)
+         else:
+-            # Create a linearly spaced date_range in local time
+-            # Nanosecond-granularity timestamps aren't always correctly
+-            # representable with doubles, so we limit the range that we
+-            # pass to np.linspace as much as possible
+             periods = cast("int", periods)
+-            i8values = (
+-                np.linspace(0, end._value - start._value, periods, dtype="int64")
+-                + start._value
+-            )
+-            if i8values.dtype != "i8":
+-                # 2022-01-09 I (brock) am not sure if it is possible for this
+-                #  to overflow and cast to e.g. f8, but if it does we need to cast
+-                i8values = i8values.astype("i8")
++            i8values = generate_even_range(start._value, end._value, periods)
+ 
+         i8values = trim_range_endpoints(
+             i8values,
+--- a/pandas/core/arrays/_ranges.py
++++ b/pandas/core/arrays/_ranges.py
+@@ -27,6 +27,41 @@
+         TimeUnit,
+         npt,
+     )
++
++
++_U64_MAX = (1 << 64) - 1
++
++def generate_even_range(start: int, end: int, periods: int) -> npt.NDArray[np.int64]:
++    """Return floor-interpolated ticks (a single tick is always start)."""
++    if periods < 0:
++        raise ValueError("periods must be non-negative")
++    if periods == 0:
++        return np.empty(0, dtype="i8")
++    if periods == 1:
++        return np.array([start], dtype="i8")
++
++    low, high = min(start, end), max(start, end)
++    n = periods - 1
++    q, r = divmod(high - low, n)
++    reverse = start > end
++    if r * n > _U64_MAX:
++        # Uncommon for a realizable array. Python integers preserve the full
++        # remainder product without any machine-specific wide integer type.
++        order = range(n, -1, -1) if reverse else range(periods)
++        return np.fromiter((low + i*q + (i*r)//n for i in order), dtype="i8",
++                           count=periods)
++    order = np.arange(n, -1, -1, dtype="i8") if reverse else np.arange(periods, dtype="i8")
++    index = order.view("u8")
++    value = index.copy() if r else index
++    value *= np.uint64(q)
++    if r:
++        index *= np.uint64(r)
++        index //= np.uint64(n)
++        value += index
++    # Deliberately add in uint64, then reinterpret the signed tick bits.
++    # The mathematical result is between the two signed endpoints.
++    value += np.uint64(low & _U64_MAX)
++    return value.view("i8")
+ 
+ 
+ def generate_regular_range(
+--- /dev/null
++++ b/pandas/tests/indexes/datetimes/test_integer_even_range.py
+@@ -0,0 +1,44 @@
++"""Regression cases for exact fixed-count datetime grids."""
++import pytest
++import pandas as pd
++
++@pytest.mark.parametrize(
++    "inclusive, positions", [("both", [0, 1, 2]), ("left", [0, 1]),
++                              ("right", [1, 2]), ("neither", [1])]
++)
++def test_year_endpoints(inclusive, positions):
++    a = pd.Timestamp("2020-01-01T00:00:00.000000001")
++    b = pd.Timestamp("2021-01-01T00:00:00.000000003")
++    want = [a.value, (a.value + b.value)//2, b.value]
++    assert pd.date_range(a, b, periods=3, unit="ns", inclusive=inclusive).asi8.tolist() == [
++        want[i] for i in positions
++    ]
++
++@pytest.mark.parametrize("reverse", [False, True])
++@pytest.mark.parametrize("full", [False, True])
++def test_wide_span(reverse, full):
++    if full:
++        a, b = pd.Timestamp.min, pd.Timestamp.max
++    else:
++        a = pd.Timestamp("1700-01-01").as_unit("ns")
++        b = pd.Timestamp("2100-01-01").as_unit("ns")
++    median = (a.value + b.value)//2
++    want = [a.value, median, b.value]
++    if reverse:
++        a, b = b, a
++        want.reverse()
++    assert pd.date_range(a, b, periods=3, unit="ns").asi8.tolist() == want
++
++@pytest.mark.parametrize("unit", ["s", "ms", "us", "ns"])
++def test_interior_floor(unit):
++    a, b = pd.Timestamp(0, unit=unit), pd.Timestamp(30, unit=unit)
++    assert pd.date_range(a, b, periods=23, unit=unit).asi8.tolist() == [
++        30*i//22 for i in range(23)
++    ]
++
++def test_interval_range_retains_edge_events():
++    a = pd.Timestamp("2020-01-01T00:00:00.000000001")
++    b = pd.Timestamp("2021-01-01T00:00:00.000000003")
++    idx = pd.interval_range(a, b, periods=2)
++    values = pd.DatetimeIndex([b - pd.Timedelta(2, "ns"), b - pd.Timedelta(1, "ns"), b])
++    assert pd.cut(values, idx).codes.tolist() == [1, 1, 1]

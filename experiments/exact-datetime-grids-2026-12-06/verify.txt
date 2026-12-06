@@ -1,0 +1,6 @@
+1363954 native integer tick values match independent big-int oracle
+Native interval/trim edge cases, date units, TZ/DST and untouched timedelta path passed
+1000 0 legacy and exact kernel medians ms 0.0095 0.0041
+1000 13 legacy and exact kernel medians ms 0.0089 0.007
+1000000 0 legacy and exact kernel medians ms 2.5304 0.989
+1000000 13 legacy and exact kernel medians ms 1.7141 1.5464

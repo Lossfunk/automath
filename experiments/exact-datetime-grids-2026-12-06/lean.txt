@@ -1,0 +1,7 @@
+'split_exact' depends on axioms: [propext, Quot.sound]
+'offset_bounded' depends on axioms: [propext, Quot.sound]
+'endpoints_exact' depends on axioms: [propext]
+'reverse_index' depends on axioms: [propext, Quot.sound]
+'origin_shift' depends on axioms: [propext, Quot.sound]
+'remainder_product_fits' does not depend on any axioms
+'tick_in_interval' depends on axioms: [propext, Classical.choice, Quot.sound]

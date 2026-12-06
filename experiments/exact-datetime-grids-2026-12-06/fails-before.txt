@@ -1,0 +1,536 @@
+FFFFFFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+_____________________ test_year_endpoints[both-positions0] _____________________
+
+inclusive = 'both', positions = [0, 1, 2]
+
+    @pytest.mark.parametrize(
+        "inclusive, positions", [("both", [0, 1, 2]), ("left", [0, 1]),
+                                  ("right", [1, 2]), ("neither", [1])]
+    )
+    def test_year_endpoints(inclusive, positions):
+        a = pd.Timestamp("2020-01-01T00:00:00.000000001")
+        b = pd.Timestamp("2021-01-01T00:00:00.000000003")
+        want = [a.value, (a.value + b.value)//2, b.value]
+>       assert pd.date_range(a, b, periods=3, unit="ns", inclusive=inclusive).asi8.tolist() == [
+            want[i] for i in positions
+        ]
+E       assert [157783680000...9200000000001] == [157783680000...9200000000003]
+E         
+E         At index 1 diff: 1593648000000000001 != 1593648000000000002
+E         Use -v to get more diff
+
+test_integer_even_range.py:13: AssertionError
+_____________________ test_year_endpoints[left-positions1] _____________________
+
+inclusive = 'left', positions = [0, 1]
+
+    @pytest.mark.parametrize(
+        "inclusive, positions", [("both", [0, 1, 2]), ("left", [0, 1]),
+                                  ("right", [1, 2]), ("neither", [1])]
+    )
+    def test_year_endpoints(inclusive, positions):
+        a = pd.Timestamp("2020-01-01T00:00:00.000000001")
+        b = pd.Timestamp("2021-01-01T00:00:00.000000003")
+        want = [a.value, (a.value + b.value)//2, b.value]
+>       assert pd.date_range(a, b, periods=3, unit="ns", inclusive=inclusive).asi8.tolist() == [
+            want[i] for i in positions
+        ]
+E       assert [157783680000...9200000000001] == [157783680000...8000000000002]
+E         
+E         At index 1 diff: 1593648000000000001 != 1593648000000000002
+E         Left contains one more item: 1609459200000000001
+E         Use -v to get more diff
+
+test_integer_even_range.py:13: AssertionError
+____________________ test_year_endpoints[right-positions2] _____________________
+
+inclusive = 'right', positions = [1, 2]
+
+    @pytest.mark.parametrize(
+        "inclusive, positions", [("both", [0, 1, 2]), ("left", [0, 1]),
+                                  ("right", [1, 2]), ("neither", [1])]
+    )
+    def test_year_endpoints(inclusive, positions):
+        a = pd.Timestamp("2020-01-01T00:00:00.000000001")
+        b = pd.Timestamp("2021-01-01T00:00:00.000000003")
+        want = [a.value, (a.value + b.value)//2, b.value]
+>       assert pd.date_range(a, b, periods=3, unit="ns", inclusive=inclusive).asi8.tolist() == [
+            want[i] for i in positions
+        ]
+E       assert [159364800000...9200000000001] == [159364800000...9200000000003]
+E         
+E         At index 0 diff: 1593648000000000001 != 1593648000000000002
+E         Use -v to get more diff
+
+test_integer_even_range.py:13: AssertionError
+___________________ test_year_endpoints[neither-positions3] ____________________
+
+inclusive = 'neither', positions = [1]
+
+    @pytest.mark.parametrize(
+        "inclusive, positions", [("both", [0, 1, 2]), ("left", [0, 1]),
+                                  ("right", [1, 2]), ("neither", [1])]
+    )
+    def test_year_endpoints(inclusive, positions):
+        a = pd.Timestamp("2020-01-01T00:00:00.000000001")
+        b = pd.Timestamp("2021-01-01T00:00:00.000000003")
+        want = [a.value, (a.value + b.value)//2, b.value]
+>       assert pd.date_range(a, b, periods=3, unit="ns", inclusive=inclusive).asi8.tolist() == [
+            want[i] for i in positions
+        ]
+E       assert [159364800000...9200000000001] == [1593648000000000002]
+E         
+E         At index 0 diff: 1593648000000000001 != 1593648000000000002
+E         Left contains one more item: 1609459200000000001
+E         Use -v to get more diff
+
+test_integer_even_range.py:13: AssertionError
+_________________________ test_wide_span[False-False] __________________________
+
+reverse = False, full = False
+
+    @pytest.mark.parametrize("reverse", [False, True])
+    @pytest.mark.parametrize("full", [False, True])
+    def test_wide_span(reverse, full):
+        if full:
+            a, b = pd.Timestamp.min, pd.Timestamp.max
+        else:
+            a = pd.Timestamp("1700-01-01").as_unit("ns")
+            b = pd.Timestamp("2100-01-01").as_unit("ns")
+        median = (a.value + b.value)//2
+        want = [a.value, median, b.value]
+        if reverse:
+            a, b = b, a
+            want.reverse()
+>       assert pd.date_range(a, b, periods=3, unit="ns").asi8.tolist() == want
+E       assert [-85203360000...6036854775808] == [-85203360000...4800000000000]
+E         
+E         At index 2 diff: 703036036854775808 != 4102444800000000000
+E         Use -v to get more diff
+
+test_integer_even_range.py:30: AssertionError
+__________________________ test_wide_span[False-True] __________________________
+
+reverse = True, full = False
+
+    @pytest.mark.parametrize("reverse", [False, True])
+    @pytest.mark.parametrize("full", [False, True])
+    def test_wide_span(reverse, full):
+        if full:
+            a, b = pd.Timestamp.min, pd.Timestamp.max
+        else:
+            a = pd.Timestamp("1700-01-01").as_unit("ns")
+            b = pd.Timestamp("2100-01-01").as_unit("ns")
+        median = (a.value + b.value)//2
+        want = [a.value, median, b.value]
+        if reverse:
+            a, b = b, a
+            want.reverse()
+>       assert pd.date_range(a, b, periods=3, unit="ns").asi8.tolist() == want
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_integer_even_range.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../flox-datetime-1206/deps/pandas/core/indexes/datetimes.py:2776: in date_range
+    dtarr = DatetimeArray._generate_range(
+../flox-datetime-1206/deps/pandas/core/arrays/datetimes.py:511: in _generate_range
+    np.linspace(0, end._value - start._value, periods, dtype="int64")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+start = array(0), stop = array(-12622780800000000000, dtype=object), num = 3
+endpoint = True, retstep = False, dtype = 'int64', axis = 0, device = None
+
+    @array_function_dispatch(_linspace_dispatcher)
+    def linspace(start, stop, num=50, endpoint=True, retstep=False, dtype=None,
+                 axis=0, *, device=None):
+        """
+        Return evenly spaced numbers over a specified interval.
+    
+        Returns `num` evenly spaced samples, calculated over the
+        interval [`start`, `stop`].
+    
+        The endpoint of the interval can optionally be excluded.
+    
+        .. versionchanged:: 1.20.0
+            Values are rounded towards ``-inf`` instead of ``0`` when an
+            integer ``dtype`` is specified. The old behavior can
+            still be obtained with ``np.linspace(start, stop, num).astype(np.int_)``
+    
+        Parameters
+        ----------
+        start : array_like
+            The starting value of the sequence.
+        stop : array_like
+            The end value of the sequence, unless `endpoint` is set to False.
+            In that case, the sequence consists of all but the last of ``num + 1``
+            evenly spaced samples, so that `stop` is excluded.  Note that the step
+            size changes when `endpoint` is False.
+        num : int, optional
+            Number of samples to generate. Default is 50. Must be non-negative.
+        endpoint : bool, optional
+            If True, `stop` is the last sample. Otherwise, it is not included.
+            Default is True.
+        retstep : bool, optional
+            If True, return (`samples`, `step`), where `step` is the spacing
+            between samples.
+        dtype : dtype, optional
+            The type of the output array.  If `dtype` is not given, the data type
+            is inferred from `start` and `stop`. The inferred dtype will never be
+            an integer; `float` is chosen even if the arguments would produce an
+            array of integers.
+        axis : int, optional
+            The axis in the result to store the samples.  Relevant only if start
+            or stop are array-like.  By default (0), the samples will be along a
+            new axis inserted at the beginning. Use -1 to get an axis at the end.
+        device : str, optional
+            The device on which to place the created array. Default: None.
+            For Array-API interoperability only, so must be ``"cpu"`` if passed.
+    
+            .. versionadded:: 2.0.0
+    
+        Returns
+        -------
+        samples : ndarray
+            There are `num` equally spaced samples in the closed interval
+            ``[start, stop]`` or the half-open interval ``[start, stop)``
+            (depending on whether `endpoint` is True or False).
+        step : float, optional
+            Only returned if `retstep` is True
+    
+            Size of spacing between samples.
+    
+    
+        See Also
+        --------
+        arange : Similar to `linspace`, but uses a step size (instead of the
+                 number of samples).
+        geomspace : Similar to `linspace`, but with numbers spaced evenly on a log
+                    scale (a geometric progression).
+        logspace : Similar to `geomspace`, but with the end points specified as
+                   logarithms.
+        :ref:`how-to-partition`
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> np.linspace(2.0, 3.0, num=5)
+        array([2.  , 2.25, 2.5 , 2.75, 3.  ])
+        >>> np.linspace(2.0, 3.0, num=5, endpoint=False)
+        array([2. ,  2.2,  2.4,  2.6,  2.8])
+        >>> np.linspace(2.0, 3.0, num=5, retstep=True)
+        (array([2.  ,  2.25,  2.5 ,  2.75,  3.  ]), 0.25)
+    
+        Graphical illustration:
+    
+        >>> import matplotlib.pyplot as plt
+        >>> N = 8
+        >>> y = np.zeros(N)
+        >>> x1 = np.linspace(0, 10, N, endpoint=True)
+        >>> x2 = np.linspace(0, 10, N, endpoint=False)
+        >>> plt.plot(x1, y, 'o')
+        [<matplotlib.lines.Line2D object at 0x...>]
+        >>> plt.plot(x2, y + 0.5, 'o')
+        [<matplotlib.lines.Line2D object at 0x...>]
+        >>> plt.ylim([-0.5, 1])
+        (-0.5, 1)
+        >>> plt.show()
+    
+        """
+        num = operator.index(num)
+        if num < 0:
+            raise ValueError(
+                f"Number of samples, {num}, must be non-negative."
+            )
+        div = (num - 1) if endpoint else num
+    
+        conv = _array_converter(start, stop)
+        start, stop = conv.as_arrays()
+        dt = conv.result_type(ensure_inexact=True)
+    
+        if dtype is None:
+            dtype = dt
+            integer_dtype = False
+        else:
+            integer_dtype = _nx.issubdtype(dtype, _nx.integer)
+    
+        # Use `dtype=type(dt)` to enforce a floating point evaluation:
+>       delta = np.subtract(stop, start, dtype=type(dt))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       numpy._core._exceptions._UFuncInputCastingError: Cannot cast ufunc 'subtract' input 0 from dtype('O') to dtype('float64') with casting rule 'same_kind'
+
+../flox-datetime-1206/deps/numpy/_core/function_base.py:141: UFuncTypeError
+__________________________ test_wide_span[True-False] __________________________
+
+reverse = False, full = True
+
+    @pytest.mark.parametrize("reverse", [False, True])
+    @pytest.mark.parametrize("full", [False, True])
+    def test_wide_span(reverse, full):
+        if full:
+            a, b = pd.Timestamp.min, pd.Timestamp.max
+        else:
+            a = pd.Timestamp("1700-01-01").as_unit("ns")
+            b = pd.Timestamp("2100-01-01").as_unit("ns")
+        median = (a.value + b.value)//2
+        want = [a.value, median, b.value]
+        if reverse:
+            a, b = b, a
+            want.reverse()
+>       assert pd.date_range(a, b, periods=3, unit="ns").asi8.tolist() == want
+E       assert [-9223372036854775807, 1, 1] == [-92233720368...2036854775807]
+E         
+E         At index 1 diff: 1 != 0
+E         Use -v to get more diff
+
+test_integer_even_range.py:30: AssertionError
+__________________________ test_wide_span[True-True] ___________________________
+
+reverse = True, full = True
+
+    @pytest.mark.parametrize("reverse", [False, True])
+    @pytest.mark.parametrize("full", [False, True])
+    def test_wide_span(reverse, full):
+        if full:
+            a, b = pd.Timestamp.min, pd.Timestamp.max
+        else:
+            a = pd.Timestamp("1700-01-01").as_unit("ns")
+            b = pd.Timestamp("2100-01-01").as_unit("ns")
+        median = (a.value + b.value)//2
+        want = [a.value, median, b.value]
+        if reverse:
+            a, b = b, a
+            want.reverse()
+>       assert pd.date_range(a, b, periods=3, unit="ns").asi8.tolist() == want
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_integer_even_range.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../flox-datetime-1206/deps/pandas/core/indexes/datetimes.py:2776: in date_range
+    dtarr = DatetimeArray._generate_range(
+../flox-datetime-1206/deps/pandas/core/arrays/datetimes.py:511: in _generate_range
+    np.linspace(0, end._value - start._value, periods, dtype="int64")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+start = array(0), stop = array(-18446744073709551614, dtype=object), num = 3
+endpoint = True, retstep = False, dtype = 'int64', axis = 0, device = None
+
+    @array_function_dispatch(_linspace_dispatcher)
+    def linspace(start, stop, num=50, endpoint=True, retstep=False, dtype=None,
+                 axis=0, *, device=None):
+        """
+        Return evenly spaced numbers over a specified interval.
+    
+        Returns `num` evenly spaced samples, calculated over the
+        interval [`start`, `stop`].
+    
+        The endpoint of the interval can optionally be excluded.
+    
+        .. versionchanged:: 1.20.0
+            Values are rounded towards ``-inf`` instead of ``0`` when an
+            integer ``dtype`` is specified. The old behavior can
+            still be obtained with ``np.linspace(start, stop, num).astype(np.int_)``
+    
+        Parameters
+        ----------
+        start : array_like
+            The starting value of the sequence.
+        stop : array_like
+            The end value of the sequence, unless `endpoint` is set to False.
+            In that case, the sequence consists of all but the last of ``num + 1``
+            evenly spaced samples, so that `stop` is excluded.  Note that the step
+            size changes when `endpoint` is False.
+        num : int, optional
+            Number of samples to generate. Default is 50. Must be non-negative.
+        endpoint : bool, optional
+            If True, `stop` is the last sample. Otherwise, it is not included.
+            Default is True.
+        retstep : bool, optional
+            If True, return (`samples`, `step`), where `step` is the spacing
+            between samples.
+        dtype : dtype, optional
+            The type of the output array.  If `dtype` is not given, the data type
+            is inferred from `start` and `stop`. The inferred dtype will never be
+            an integer; `float` is chosen even if the arguments would produce an
+            array of integers.
+        axis : int, optional
+            The axis in the result to store the samples.  Relevant only if start
+            or stop are array-like.  By default (0), the samples will be along a
+            new axis inserted at the beginning. Use -1 to get an axis at the end.
+        device : str, optional
+            The device on which to place the created array. Default: None.
+            For Array-API interoperability only, so must be ``"cpu"`` if passed.
+    
+            .. versionadded:: 2.0.0
+    
+        Returns
+        -------
+        samples : ndarray
+            There are `num` equally spaced samples in the closed interval
+            ``[start, stop]`` or the half-open interval ``[start, stop)``
+            (depending on whether `endpoint` is True or False).
+        step : float, optional
+            Only returned if `retstep` is True
+    
+            Size of spacing between samples.
+    
+    
+        See Also
+        --------
+        arange : Similar to `linspace`, but uses a step size (instead of the
+                 number of samples).
+        geomspace : Similar to `linspace`, but with numbers spaced evenly on a log
+                    scale (a geometric progression).
+        logspace : Similar to `geomspace`, but with the end points specified as
+                   logarithms.
+        :ref:`how-to-partition`
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> np.linspace(2.0, 3.0, num=5)
+        array([2.  , 2.25, 2.5 , 2.75, 3.  ])
+        >>> np.linspace(2.0, 3.0, num=5, endpoint=False)
+        array([2. ,  2.2,  2.4,  2.6,  2.8])
+        >>> np.linspace(2.0, 3.0, num=5, retstep=True)
+        (array([2.  ,  2.25,  2.5 ,  2.75,  3.  ]), 0.25)
+    
+        Graphical illustration:
+    
+        >>> import matplotlib.pyplot as plt
+        >>> N = 8
+        >>> y = np.zeros(N)
+        >>> x1 = np.linspace(0, 10, N, endpoint=True)
+        >>> x2 = np.linspace(0, 10, N, endpoint=False)
+        >>> plt.plot(x1, y, 'o')
+        [<matplotlib.lines.Line2D object at 0x...>]
+        >>> plt.plot(x2, y + 0.5, 'o')
+        [<matplotlib.lines.Line2D object at 0x...>]
+        >>> plt.ylim([-0.5, 1])
+        (-0.5, 1)
+        >>> plt.show()
+    
+        """
+        num = operator.index(num)
+        if num < 0:
+            raise ValueError(
+                f"Number of samples, {num}, must be non-negative."
+            )
+        div = (num - 1) if endpoint else num
+    
+        conv = _array_converter(start, stop)
+        start, stop = conv.as_arrays()
+        dt = conv.result_type(ensure_inexact=True)
+    
+        if dtype is None:
+            dtype = dt
+            integer_dtype = False
+        else:
+            integer_dtype = _nx.issubdtype(dtype, _nx.integer)
+    
+        # Use `dtype=type(dt)` to enforce a floating point evaluation:
+>       delta = np.subtract(stop, start, dtype=type(dt))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       numpy._core._exceptions._UFuncInputCastingError: Cannot cast ufunc 'subtract' input 0 from dtype('O') to dtype('float64') with casting rule 'same_kind'
+
+../flox-datetime-1206/deps/numpy/_core/function_base.py:141: UFuncTypeError
+____________________________ test_interior_floor[s] ____________________________
+
+unit = 's'
+
+    @pytest.mark.parametrize("unit", ["s", "ms", "us", "ns"])
+    def test_interior_floor(unit):
+        a, b = pd.Timestamp(0, unit=unit), pd.Timestamp(30, unit=unit)
+>       assert pd.date_range(a, b, periods=23, unit=unit).asi8.tolist() == [
+            30*i//22 for i in range(23)
+        ]
+E       assert [0, 1, 2, 4, 5, 6, ...] == [0, 1, 2, 4, 5, 6, ...]
+E         
+E         At index 11 diff: 14 != 15
+E         Use -v to get more diff
+
+test_integer_even_range.py:35: AssertionError
+___________________________ test_interior_floor[ms] ____________________________
+
+unit = 'ms'
+
+    @pytest.mark.parametrize("unit", ["s", "ms", "us", "ns"])
+    def test_interior_floor(unit):
+        a, b = pd.Timestamp(0, unit=unit), pd.Timestamp(30, unit=unit)
+>       assert pd.date_range(a, b, periods=23, unit=unit).asi8.tolist() == [
+            30*i//22 for i in range(23)
+        ]
+E       assert [0, 1, 2, 4, 5, 6, ...] == [0, 1, 2, 4, 5, 6, ...]
+E         
+E         At index 11 diff: 14 != 15
+E         Use -v to get more diff
+
+test_integer_even_range.py:35: AssertionError
+___________________________ test_interior_floor[us] ____________________________
+
+unit = 'us'
+
+    @pytest.mark.parametrize("unit", ["s", "ms", "us", "ns"])
+    def test_interior_floor(unit):
+        a, b = pd.Timestamp(0, unit=unit), pd.Timestamp(30, unit=unit)
+>       assert pd.date_range(a, b, periods=23, unit=unit).asi8.tolist() == [
+            30*i//22 for i in range(23)
+        ]
+E       assert [0, 1, 2, 4, 5, 6, ...] == [0, 1, 2, 4, 5, 6, ...]
+E         
+E         At index 11 diff: 14 != 15
+E         Use -v to get more diff
+
+test_integer_even_range.py:35: AssertionError
+___________________________ test_interior_floor[ns] ____________________________
+
+unit = 'ns'
+
+    @pytest.mark.parametrize("unit", ["s", "ms", "us", "ns"])
+    def test_interior_floor(unit):
+        a, b = pd.Timestamp(0, unit=unit), pd.Timestamp(30, unit=unit)
+>       assert pd.date_range(a, b, periods=23, unit=unit).asi8.tolist() == [
+            30*i//22 for i in range(23)
+        ]
+E       assert [0, 1, 2, 4, 5, 6, ...] == [0, 1, 2, 4, 5, 6, ...]
+E         
+E         At index 11 diff: 14 != 15
+E         Use -v to get more diff
+
+test_integer_even_range.py:35: AssertionError
+___________________ test_interval_range_retains_edge_events ____________________
+
+    def test_interval_range_retains_edge_events():
+        a = pd.Timestamp("2020-01-01T00:00:00.000000001")
+        b = pd.Timestamp("2021-01-01T00:00:00.000000003")
+        idx = pd.interval_range(a, b, periods=2)
+        values = pd.DatetimeIndex([b - pd.Timedelta(2, "ns"), b - pd.Timedelta(1, "ns"), b])
+>       assert pd.cut(values, idx).codes.tolist() == [1, 1, 1]
+E       assert [1, -1, -1] == [1, 1, 1]
+E         
+E         At index 1 diff: -1 != 1
+E         Use -v to get more diff
+
+test_integer_even_range.py:44: AssertionError
+=============================== warnings summary ===============================
+test_integer_even_range.py::test_wide_span[False-False]
+test_integer_even_range.py::test_wide_span[True-False]
+  /workspace/scratch/15229ed8ce49/flox-datetime-1206/deps/numpy/_core/function_base.py:184: RuntimeWarning: invalid value encountered in cast
+    y = conv.wrap(y.astype(dtype, copy=False))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_integer_even_range.py::test_year_endpoints[both-positions0] - ass...
+FAILED test_integer_even_range.py::test_year_endpoints[left-positions1] - ass...
+FAILED test_integer_even_range.py::test_year_endpoints[right-positions2] - as...
+FAILED test_integer_even_range.py::test_year_endpoints[neither-positions3] - ...
+FAILED test_integer_even_range.py::test_wide_span[False-False] - assert [-852...
+FAILED test_integer_even_range.py::test_wide_span[False-True] - numpy._core._...
+FAILED test_integer_even_range.py::test_wide_span[True-False] - assert [-9223...
+FAILED test_integer_even_range.py::test_wide_span[True-True] - numpy._core._e...
+FAILED test_integer_even_range.py::test_interior_floor[s] - assert [0, 1, 2, ...
+FAILED test_integer_even_range.py::test_interior_floor[ms] - assert [0, 1, 2,...
+FAILED test_integer_even_range.py::test_interior_floor[us] - assert [0, 1, 2,...
+FAILED test_integer_even_range.py::test_interior_floor[ns] - assert [0, 1, 2,...
+FAILED test_integer_even_range.py::test_interval_range_retains_edge_events - ...
+13 failed, 2 warnings in 0.35s

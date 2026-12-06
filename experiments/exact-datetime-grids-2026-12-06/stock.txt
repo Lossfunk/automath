@@ -1,0 +1,12 @@
+pandas 3.1.2 numpy 2.5.5
+exact year endpoint 1609459200000000003
+year both 3 [1577836800000000001, 1593648000000000001, 1609459200000000001] []
+year left 3 [1577836800000000001, 1593648000000000001, 1609459200000000001] []
+year right 2 [1593648000000000001, 1609459200000000001] []
+year neither 2 [1593648000000000001, 1609459200000000001] []
+small 30 23 [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 19, 20, 21, 23, 24, 25, 27, 28, 30] []
+wide dates 3 [-8520336000000000000, -2208945600000000000, 703036036854775808] ['invalid value encountered in cast']
+actual bounds 3 [-9223372036854775807, 1, 1] ['invalid value encountered in cast']
+wide descending UFuncTypeError Cannot cast ufunc 'subtract' input 0 from dtype('O') to dtype('float64') with casting rule 'same_kind' []
+timedelta compatibility 3 [-2, 0, 1] []
+interval second right 2021-01-01 00:00:00.000000001 events [np.int8(1), np.int8(-1), np.int8(-1)]
