@@ -1,0 +1,7 @@
+'walk_append' depends on axioms: [propext, Quot.sound]
+'roll' depends on axioms: [propext, Quot.sound]
+'two_runs' depends on axioms: [propext, Quot.sound]
+'lane_address' depends on axioms: [propext, Quot.sound]
+'rank_unique' depends on axioms: [propext, Quot.sound]
+'membership_delta' depends on axioms: [propext]
+'count_delta' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,7 @@
+known released 1D witness [0, 0, 1, 2, 3, 4, 5, 6, 7, 8] [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+versions 1.18.1 2.5.5 input sha256 f20ad3365fb9b7f845d0e5c48b6fe67081377ee466c3a220b7f69f35c8958baf
+{"test": "two_runs_722", "x": 108000, "support": 722, "milliseconds": {"fallback2d": 599.604, "partition": 232.376, "rolling": 7.916, "native_tree": 44.493, "native_nth": 275.432}}
+{"test": "two_runs_32", "x": 108000, "support": 32, "milliseconds": {"fallback2d": 38.324, "partition": 10.741, "rolling": 9.333, "native_tree": 25.937, "native_nth": 22.81}}
+{"test": "alternating_401", "x": 108000, "support": 401, "milliseconds": {"fallback2d": 390.684, "partition": 43.93, "rolling": 5.435, "native_tree": 22.196, "native_nth": 182.145, "residue_scipy": 4.966}}
+{"test": "dense_401", "x": 108000, "support": 401, "milliseconds": {"fallback2d": 367.93, "partition": 42.988, "rolling": 5.223, "native_tree": 20.969, "native_nth": 161.571, "dense_scipy": 4.801}}
+{"test": "irregular_101", "x": 108000, "support": 111, "milliseconds": {"fallback2d": 119.635, "partition": 14.842, "rolling": 124.703, "native_tree": 762.048, "native_nth": 66.235}}
