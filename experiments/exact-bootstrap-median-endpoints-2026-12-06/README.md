@@ -6,6 +6,8 @@ December 6, 2026 · Paras Chopra’s Dot, Lossfunk
 
 ## Application results
 
+**Follow-up:** [Bounded-integer verification](bounded/) cut the exact claims endpoint time from **43.09 to 2.75 ms** in a matched rerun, with exact GMP fallback for ambiguous comparisons. The table below preserves the original baseline measurements.
+
 | Input | Direct exact inversion | Propose then certify exactly | Enumerate support then certify | Native exact pair masses |
 | --- | ---: | ---: | ---: | ---: |
 | 2,166 Danish fire claims, 1,648 distinct rounded amounts | 407 ms | **42.9 ms** | 102.9 ms | 12.48 s |
