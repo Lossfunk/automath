@@ -1,0 +1,32 @@
+--- a/scipy/stats/_stats_py.py
++++ b/scipy/stats/_stats_py.py
+@@ -10952,6 +10952,20 @@
+     ssym = xp.vecdot(y_, y_, axis=-1) / n
+     ssxym = xp.vecdot(x_, y_, axis=-1) / n
+ 
++    def correlation(covariance, vx, vy):
++        lo, hi = xp.minimum(vx, vy), xp.maximum(vx, vy)
++        limits = xp.finfo(vx.dtype)
++        tiny, big = float(limits.smallest_normal), float(limits.max)
++        lower = tiny / xp.clip(hi, tiny, 1.0)
++        upper = big / xp.maximum(hi, 1.0)
++        split = xp.isfinite(lo) & xp.isfinite(hi) & ((lo <= lower) | (lo >= upper))
++        ratio = xpx.apply_where(
++            split, (covariance, lo, hi),
++            lambda c, lo, hi: (c / xp.sqrt(lo)) / xp.sqrt(hi),
++            lambda c, lo, hi: c / xp.sqrt(lo * hi)
++        )
++        return xp.clip(ratio, -1.0, 1.0)
++
+     # R-value
+     #   r = ssxym / sqrt( ssxm * ssym )
+     degenerate = (ssxm == 0.0) | (ssym == 0.0)
+@@ -10960,7 +10974,7 @@
+     r = xpx.apply_where(
+         ~degenerate,
+         (ssxym, ssxm, ssym),
+-        lambda ssxym, ssxm, ssym: xp.clip(ssxym / xp.sqrt(ssxm * ssym), -1.0, 1.0),
++        correlation,
+         lambda ssxym, ssxm, ssym: xp.where(ssxym==0, NaN, 0.0)
+     )
+ 

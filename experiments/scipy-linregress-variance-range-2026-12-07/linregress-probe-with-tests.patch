@@ -1,0 +1,59 @@
+--- a/scipy/stats/_stats_py.py
++++ b/scipy/stats/_stats_py.py
+@@ -10952,6 +10952,22 @@
+     ssym = xp.vecdot(y_, y_, axis=-1) / n
+     ssxym = xp.vecdot(x_, y_, axis=-1) / n
+ 
++    def correlation(covariance, vx, vy):
++        # A product outside the normal range is useful only as a branch
++        # detector; do not divide by its rounded square root.
++        with np.errstate(over='ignore', under='ignore'):
++            product = vx * vy
++        tiny = float(xp.finfo(vx.dtype).smallest_normal)
++        split = (xp.isfinite(vx) & xp.isfinite(vy)
++                 & ((product < tiny) | ~xp.isfinite(product)))
++        ratio = xpx.apply_where(
++            split, (covariance, vx, vy, product),
++            lambda c, a, b, p: (c / xp.sqrt(xp.minimum(a, b)))
++                               / xp.sqrt(xp.maximum(a, b)),
++            lambda c, a, b, p: c / xp.sqrt(p)
++        )
++        return xp.clip(ratio, -1.0, 1.0)
++
+     # R-value
+     #   r = ssxym / sqrt( ssxm * ssym )
+     degenerate = (ssxm == 0.0) | (ssym == 0.0)
+@@ -10960,7 +10976,7 @@
+     r = xpx.apply_where(
+         ~degenerate,
+         (ssxym, ssxm, ssym),
+-        lambda ssxym, ssxm, ssym: xp.clip(ssxym / xp.sqrt(ssxm * ssym), -1.0, 1.0),
++        correlation,
+         lambda ssxym, ssxm, ssym: xp.where(ssxym==0, NaN, 0.0)
+     )
+ 
+--- a/scipy/stats/tests/test_stats.py
++++ b/scipy/stats/tests/test_stats.py
+@@ -2078,6 +2078,22 @@
+ 
+ @make_xp_test_case(stats.linregress)
+ class TestRegression:
++    @pytest.mark.parametrize("dtype_name, exponent", [
++        ("float32", 35), ("float32", -45),
++        ("float64", 260), ("float64", -280),
++    ])
++    def test_linregress_variance_product_range(self, dtype_name, exponent, xp):
++        dtype = getattr(xp, dtype_name)
++        scale = 2.0 ** exponent
++        x = xp.asarray([1, 2, 3, 4, 5], dtype=dtype) * scale
++        y = xp.asarray([1, 2, 4, 3, 5], dtype=dtype) * scale
++        result = stats.linregress(x, y)
++        xp_assert_close(xp.asarray(result.rvalue), xp.asarray(0.9, dtype=dtype), rtol=1e-6)
++        xp_assert_close(xp.asarray(result.pvalue), xp.asarray(0.03738607346849865, dtype=dtype),
++                        rtol=1e-5)
++        xp_assert_close(xp.asarray(result.stderr), xp.asarray(0.2516611478423583, dtype=dtype),
++                        rtol=1e-5)
++
+     def test_linregressBIGX(self, xp):
+         # W.II.F.  Regress BIG on X.
+         dtype = xp.float64  # needed for accurate results
