@@ -1,0 +1,5 @@
+'unit_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scaled_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zero_is_unit_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'low_outlier_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'high_outlier_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
