@@ -1,0 +1,5 @@
+{"table": "Hugging Face table", "rows": 4565, "survivors": 128, "ms": {"stock": 150.5354999999895, "moocore": 4.911936000013384, "sweep": 5.695891999977221}, "all_exact": true}
+{"table": "Hugging Face table", "rows": 4565, "survivors": 2282, "ms": {"stock": 150.68162099998972, "moocore": 5.115574000001288, "sweep": 5.740990000020929}, "all_exact": true}
+{"table": "EPA table", "rows": 15470, "survivors": 128, "ms": {"stock": 72.5622450000003, "moocore": 31.433163999992075, "sweep": 12.518335999999408}, "all_exact": true}
+{"table": "EPA table", "rows": 15470, "survivors": 7735, "ms": {"stock": 79.6853950000127, "moocore": 31.656650999991598, "sweep": 13.674114000025384}, "all_exact": true}
+Fixed-seed full 420-trial simulation: identical proposed parameters, values and generation metadata; used native rank 3 times.

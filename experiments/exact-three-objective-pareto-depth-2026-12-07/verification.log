@@ -1,0 +1,8 @@
+'dominant_precedes' depends on axioms: [propext, Quot.sound]
+'cross_half_candidate' depends on axioms: [propext, Quot.sound]
+'duplicate_predecessors' does not depend on any axioms
+'best_split' depends on axioms: [propext, Quot.sound]
+'best_bound' depends on axioms: [propext, Quot.sound]
+'peeling_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'best_after_peeling' depends on axioms: [propext, Quot.sound]
+'offset_after_peeling' depends on axioms: [propext, Quot.sound]

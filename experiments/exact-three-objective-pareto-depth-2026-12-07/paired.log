@@ -1,0 +1,9 @@
+{"name": "EPA 2013+ gasoline labels", "n": 15470, "d": 3, "depth": 493, "residual_after_16": 15313, "guard": true, "ms": {"original": 16.464872000028663, "hybrid": 3.6782100000323226}}
+{"name": "Open LLM Leaderboard size/IFEval/MMLU-Pro", "n": 4565, "d": 3, "depth": 87, "residual_after_16": 2579, "guard": false, "ms": {"original": 1.486668000040936, "hybrid": 1.4843039999732355}}
+{"name": "EPA pre-2013 gasoline labels, held out", "n": 30119, "d": 3, "depth": 108, "residual_after_16": 29985, "guard": true, "ms": {"original": 10.565562000010686, "hybrid": 4.160410000054071}}
+{"name": "Open LLM Leaderboard size/BBH/MATH, held out metrics", "n": 4565, "d": 3, "depth": 111, "residual_after_16": 2960, "guard": false, "ms": {"original": 2.382622000027368, "hybrid": 2.4102140000081818}}
+{"name": "EPA, two objectives", "n": 15470, "d": 2, "depth": 87, "residual_after_16": 15294, "guard": false, "ms": {"original": 0.2855909999652795, "hybrid": 0.24990800000068703}}
+{"name": "synthetic wide single front", "n": 15000, "d": 3, "depth": 1, "residual_after_16": 0, "guard": false, "ms": {"original": 0.5619400000114183, "hybrid": 0.5726360000153363}}
+{"name": "synthetic one long chain", "n": 3500, "d": 3, "depth": 3500, "residual_after_16": 3484, "guard": true, "ms": {"original": 19.363013000031515, "hybrid": 1.2169500000140943}}
+{"name": "synthetic exact repeats", "n": 30000, "d": 3, "depth": 2, "residual_after_16": 0, "guard": false, "ms": {"original": 0.5064960000140672, "hybrid": 0.519225000005008}}
+180 deep skew/repeat regression fixtures matched the standalone exact sorter.
