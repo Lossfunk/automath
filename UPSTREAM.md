@@ -52,6 +52,8 @@ Updated December 7, 2026. Private planning only. These are proposed contribution
 
 ## Next bench queue, not ready to submit
 
+- **igraph / OSMnx graph analytics:** [exact distance-sum replay](experiments/block-distance-sums-2026-12-07/), **6.78 → 4.07 s** vs compiled all-source BFS on 25,000 California intersections. This is an undirected hop-count extract; [historical OSMnx report #153](https://github.com/gboeing/osmnx/issues/153) is not a same-semantics reproduction. Hold for directed/weighted road cases or an explicit undirected feature request; the river-tree case already has a faster dedicated tree method.
+
 - **CuPy correlation lags**: [source check and native SciPy replay](experiments/correlation-lag-labels-2026-12-06/). SciPy #27023 has a contributor already working on its fix; don't duplicate. Confirm CuPy on CUDA using the bundled fixture and recheck upstream before considering a focused issue.
 
 - **statsmodels `acovf`**: [observed-run replay](experiments/exact-missing-autocovariance-counts-2026-12-04/). Propose exact pair counting only for suitable gap structure. Compare run, packed-bit and current FFT paths including identical numerator and lags; fragmented masks punish an unconditional shortcut. [Separate STL behavior](experiments/stl-local-linear-cutoff-2026-12-04/) is an issue candidate after verifying intent against the reference implementation, not a speed patch.

@@ -1,0 +1,8 @@
+'shared_tail_cancels' depends on axioms: [propext, Quot.sound]
+'one_gateway_weight' depends on axioms: [propext, Quot.sound]
+'propagate' depends on axioms: [propext, Quot.sound]
+'bridge_difference' depends on axioms: [propext, Quot.sound]
+'front_moments' depends on axioms: [propext, Quot.sound]
+'back_moments' depends on axioms: [propext, Quot.sound]
+'half_circle_split' depends on axioms: [propext, Quot.sound]
+'advancing_threshold' depends on axioms: [propext, Quot.sound]
