@@ -1,0 +1,88 @@
+--- a/alg/gdalwarpkernel.cpp
++++ b/alg/gdalwarpkernel.cpp
+@@ -7605,7 +7605,7 @@
+     const GWKTieStrategy eTieStrategy = poWK->eTieStrategy;
+ 
+     // Only used with Q1, Med and Q3
+-    float quant = 0.0f;
++    unsigned nQuartile = 0;
+ 
+     // To control array allocation only when data type is complex
+     const bool bIsComplex = GDALDataTypeIsComplex(poWK->eWorkingDataType) != 0;
+@@ -7681,15 +7681,15 @@
+     }
+     else if (poWK->eResample == GRA_Med)
+     {
+-        quant = 0.5f;
++        nQuartile = 2;
+     }
+     else if (poWK->eResample == GRA_Q1)
+     {
+-        quant = 0.25f;
++        nQuartile = 1;
+     }
+     else if (poWK->eResample == GRA_Q3)
+     {
+-        quant = 0.75f;
++        nQuartile = 3;
+     }
+     else if (poWK->eResample != GRA_Average && poWK->eResample != GRA_RMS &&
+              poWK->eResample != GRA_Min && poWK->eResample != GRA_Max)
+@@ -8294,7 +8294,7 @@
+                 else
+                 // poWK->eResample == GRA_Med | GRA_Q1 | GRA_Q3.
+                 {
+-                    CPLAssert(quant > 0.0f);
++                    CPLAssert(nQuartile >= 1 && nQuartile <= 3);
+ 
+                     bool bFoundValid = false;
+                     std::vector<double> dfRealValuesTmp;
+@@ -8335,8 +8335,14 @@
+                     {
+                         std::sort(dfRealValuesTmp.begin(),
+                                   dfRealValuesTmp.end());
+-                        int quantIdx = static_cast<int>(
+-                            std::ceil(quant * dfRealValuesTmp.size() - 1));
++                        // Type-1 nearest rank, zero based. In particular,
++                        // ceil(3*n/4)-1 = n-floor(n/4)-1, so no product
++                        // of n by 3 (or conversion to float) is needed.
++                        const size_t n = dfRealValuesTmp.size();
++                        const size_t quantIdx =
++                            nQuartile == 1   ? (n - 1) / 4
++                            : nQuartile == 2 ? (n - 1) / 2
++                                             : n - n / 4 - 1;
+                         dfValueReal = dfRealValuesTmp[quantIdx];
+ 
+                         if (poWK->bApplyVerticalShift)
+--- a/autotest/alg/warp.py
++++ b/autotest/alg/warp.py
+@@ -2362,3 +2362,29 @@
+     src_ds = gdal.Open("../gdrivers/data/gtiff/int8.tif")
+     warped_ds = gdal.Warp("", src_ds, format="MEM")
+     assert warped_ds.ReadRaster() == src_ds.ReadRaster()
++
++@gdaltest.enable_exceptions()
++def test_warp_q3_large_window_integer_rank():
++    # 0.75 * 6249999 is 4687499.25, which rounds down in float32.
++    # The nearest rank must select the first 30, after all 4687499 twelves.
++    size = 2500
++    src = gdal.GetDriverByName("MEM").Create("", size, size, 1, gdal.GDT_Byte)
++    src.SetGeoTransform((0, 1, 0, size, 0, -1))
++    srs = osr.SpatialReference()
++    srs.ImportFromEPSG(3857)
++    src.SetSpatialRef(srs)
++    band = src.GetRasterBand(1)
++    band.SetNoDataValue(255)
++    band.WriteRaster(0, 0, size, size, b"\x0c" * 4687499 + b"\x1e" * 1562500 + b"\xff")
++    dst = gdal.Warp(
++        "",
++        src,
++        format="MEM",
++        outputBounds=(0, 0, size, size),
++        width=1,
++        height=1,
++        resampleAlg="q3",
++        errorThreshold=0,
++        warpMemoryLimit=256,
++    )
++    assert dst.ReadRaster() == b"\x1e"

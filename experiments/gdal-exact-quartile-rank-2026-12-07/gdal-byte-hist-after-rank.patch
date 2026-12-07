@@ -1,0 +1,80 @@
+--- a/alg/gdalwarpkernel.cpp
++++ b/alg/gdalwarpkernel.cpp
+@@ -23,6 +23,7 @@
+ #include <cstring>
+ 
+ #include <algorithm>
++#include <array>
+ #include <limits>
+ #include <mutex>
+ #include <new>
+@@ -8298,6 +8299,15 @@
+ 
+                     bool bFoundValid = false;
+                     std::vector<double> dfRealValuesTmp;
++                    // Leave small footprints on the simple sort path.
++                    const bool bUseByteHistogram =
++                        poWK->eWorkingDataType == GDT_Byte &&
++                        (static_cast<double>(iSrcXMax) - iSrcXMin) *
++                            (static_cast<double>(iSrcYMax) - iSrcYMin) >= 65536;
++                    std::array<size_t, 256> anCounts;
++                    size_t nValid = 0;
++                    if (bUseByteHistogram)
++                        anCounts.fill(0);
+ 
+                     // This code adapted from nAlgo 1 method, GRA_Average.
+                     for (int iSrcY = iSrcYMin; iSrcY < iSrcYMax; iSrcY++)
+@@ -8326,24 +8336,48 @@
+                                 dfBandDensity > BAND_DENSITY_THRESHOLD)
+                             {
+                                 bFoundValid = true;
+-                                dfRealValuesTmp.push_back(dfValueRealTmp);
++                                if (bUseByteHistogram)
++                                {
++                                    ++anCounts[static_cast<GByte>(dfValueRealTmp)];
++                                    ++nValid;
++                                }
++                                else
++                                {
++                                    dfRealValuesTmp.push_back(dfValueRealTmp);
++                                }
+                             }
+                         }
+                     }
+ 
+                     if (bFoundValid)
+                     {
+-                        std::sort(dfRealValuesTmp.begin(),
+-                                  dfRealValuesTmp.end());
+                         // Type-1 nearest rank, zero based. In particular,
+                         // ceil(3*n/4)-1 = n-floor(n/4)-1, so no product
+                         // of n by 3 (or conversion to float) is needed.
+-                        const size_t n = dfRealValuesTmp.size();
++                        const size_t n = bUseByteHistogram ? nValid : dfRealValuesTmp.size();
+                         const size_t quantIdx =
+                             nQuartile == 1   ? (n - 1) / 4
+                             : nQuartile == 2 ? (n - 1) / 2
+                                              : n - n / 4 - 1;
+-                        dfValueReal = dfRealValuesTmp[quantIdx];
++                        if (bUseByteHistogram)
++                        {
++                            size_t iRemaining = quantIdx;
++                            for (size_t i = 0; i < anCounts.size(); ++i)
++                            {
++                                if (iRemaining < anCounts[i])
++                                {
++                                    dfValueReal = static_cast<double>(i);
++                                    break;
++                                }
++                                iRemaining -= anCounts[i];
++                            }
++                        }
++                        else
++                        {
++                            std::sort(dfRealValuesTmp.begin(),
++                                      dfRealValuesTmp.end());
++                            dfValueReal = dfRealValuesTmp[quantIdx];
++                        }
+ 
+                         if (poWK->bApplyVerticalShift)
+                         {
