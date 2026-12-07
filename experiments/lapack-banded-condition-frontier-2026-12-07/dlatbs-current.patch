@@ -1,0 +1,100 @@
+--- a/SRC/dlatbs.f
++++ b/SRC/dlatbs.f
+@@ -238,6 +238,9 @@
+       SUBROUTINE DLATBS( UPLO, TRANS, DIAG, NORMIN, N, KD, AB, LDAB,
+      $                   X,
+      $                   SCALE, CNORM, INFO )
++      USE, INTRINSIC :: IEEE_ARITHMETIC, ONLY: IEEE_IS_FINITE,
++     $     IEEE_ROUND_TYPE, IEEE_GET_ROUNDING_MODE, IEEE_NEAREST,
++     $     OPERATOR(==)
+       IMPLICIT NONE
+ *
+ *  -- LAPACK auxiliary routine --
+@@ -261,6 +264,9 @@
+ *     ..
+ *     .. Local Scalars ..
+       LOGICAL            NOTRAN, NOUNIT, UPPER
++      INTEGER            IA, IFAR, ISTAT
++      INTEGER, ALLOCATABLE :: FARMAX( : )
++      TYPE( IEEE_ROUND_TYPE ) ROUNDMODE
+       INTEGER            I, IMAX, J, JFIRST, JINC, JLAST, JLEN, MAIND
+       DOUBLE PRECISION   BIGNUM, GROW, REC, SMLNUM, SUMJ, TJJ, TJJS,
+      $                   TMAX, TSCAL, USCAL, XBND, XJ, XMAX
+@@ -533,8 +539,31 @@
+ *
+          IF( NOTRAN ) THEN
+ *
+-*           Solve A * x = b
++*           Solve A * x = b.
+ *
++*           Only the next KD unsolved entries can have received a
++*           local update. Outside this frontier an index maximizing
++*           the initial absolute RHS stays a maximizer under a
++*           uniform nonnegative scale (including rounded ties).
++*           A singular reset makes all remaining entries zero.
++*
++            IF( N.GE.32 .AND. KD.LE.N/8 ) THEN
++               CALL IEEE_GET_ROUNDING_MODE( ROUNDMODE )
++               IF( ROUNDMODE.EQ.IEEE_NEAREST .AND.
++     $             ALL( IEEE_IS_FINITE( X( 1:N ) ) ) .AND.
++     $             ALL( IEEE_IS_FINITE( CNORM( 1:N ) ) ) .AND.
++     $             ALL( IEEE_IS_FINITE( AB( MAIND, 1:N ) ) ) ) THEN
++                  ALLOCATE( FARMAX( N ), STAT=ISTAT )
++                  IF( ISTAT.EQ.0 ) THEN
++                     IA = JLAST
++                     DO I = JLAST, JFIRST, -JINC
++                        IF( ABS( X( I ) ).GT.ABS( X( IA ) ) )
++     $                     IA = I
++                        FARMAX( I ) = IA
++                     END DO
++                  END IF
++               END IF
++            END IF
+             DO 110 J = JFIRST, JLAST, JINC
+ *
+ *              Compute x(j) = b(j) / A(j,j), scaling x if necessary.
+@@ -634,8 +663,19 @@
+                      JLEN = MIN( KD, J-1 )
+                      CALL DAXPY( JLEN, -X( J )*TSCAL,
+      $                           AB( KD+1-JLEN, J ), 1, X( J-JLEN ), 1 )
+-                     I = IDAMAX( J-1, X, 1 )
+-                     XMAX = ABS( X( I ) )
++                     IF( ALLOCATED( FARMAX ) .AND. ALL(
++     $                   IEEE_IS_FINITE( X( J-JLEN:J-1 ) ) ) ) THEN
++                        XMAX = ZERO
++                        IFAR = J-JLEN-1
++                        IF( IFAR.GE.1 ) XMAX = ABS( X( FARMAX(
++     $                                                   IFAR ) ) )
++                        DO I = J-JLEN, J-1
++                           XMAX = MAX( XMAX, ABS( X( I ) ) )
++                        END DO
++                     ELSE
++                        I = IDAMAX( J-1, X, 1 )
++                        XMAX = ABS( X( I ) )
++                     END IF
+                   END IF
+                ELSE IF( J.LT.N ) THEN
+ *
+@@ -647,8 +687,20 @@
+                   IF( JLEN.GT.0 )
+      $               CALL DAXPY( JLEN, -X( J )*TSCAL, AB( 2, J ), 1,
+      $                           X( J+1 ), 1 )
+-                  I = J + IDAMAX( N-J, X( J+1 ), 1 )
+-                  XMAX = ABS( X( I ) )
++                  IF( ALLOCATED( FARMAX ) .AND. ALL(
++     $                IEEE_IS_FINITE( X( J+1:J+JLEN ) ) ) ) THEN
++                     XMAX = ZERO
++                     IF( J+JLEN.LT.N ) THEN
++                        IFAR = J+JLEN+1
++                        XMAX = ABS( X( FARMAX( IFAR ) ) )
++                     END IF
++                     DO I = J+1, J+JLEN
++                        XMAX = MAX( XMAX, ABS( X( I ) ) )
++                     END DO
++                  ELSE
++                     I = J + IDAMAX( N-J, X( J+1 ), 1 )
++                     XMAX = ABS( X( I ) )
++                  END IF
+                END IF
+   110       CONTINUE
+ *

@@ -1,0 +1,12 @@
+DLATBS bitwise upper/lower, trans/nontrans, unit/nonunit, both normin: 2880 first-pass rescaled: 103 first-pass scale 0: 402
+DTBCON bitwise across paired build and packaged wheel: 320
+Nondefault-rounding bypass: 6 matched
+input-sha256 f20ad3365fb9b7f845d0e5c48b6fe67081377ee466c3a220b7f69f35c8958baf 1.18.1 2.5.5 libscipy_openblas-5f890258.so
+{"label": "whittaker", "n": 4000, "lam": 36.0, "rcond": 0.0015072295265878986, "fact_ms": 0.254971000003934, "solve_ms": 0.08, "no_condition_ms": 0.254, "pipeline_ms": {"far": 0.887, "wheel": 8.166, "ref": 8.589}, "max_estimate_ulp": 0.0, "repetitions": 3}
+{"label": "whittaker", "n": 16000, "lam": 36.0, "rcond": 0.0015072295265878986, "fact_ms": 0.7527239999944868, "solve_ms": 0.313, "no_condition_ms": 1.084, "pipeline_ms": {"far": 3.774, "wheel": 129.689, "ref": 130.474}, "max_estimate_ulp": 0.0, "repetitions": 3}
+{"label": "whittaker", "n": 108000, "lam": 36.0, "rcond": 0.0015072295265878986, "fact_ms": 4.360864000034326, "solve_ms": 2.438, "no_condition_ms": 6.6, "pipeline_ms": {"far": 23.458, "wheel": 5645.349, "ref": 5718.027}, "max_estimate_ulp": 0.0, "repetitions": 3}
+{"label": "fast_control", "n": 108000, "lam": 0.0002, "rcond": 0.9960165725584902, "fact_ms": 3.816685000003872, "solve_ms": 2.057, "no_condition_ms": 7.423, "pipeline_ms": {"far": 26.514, "wheel": 25.829, "ref": 25.299}, "max_estimate_ulp": 0.0, "repetitions": 3}
+{"label": "high_lambda", "n": 108000, "lam": 4500.0, "rcond": 1.2184457214834312e-05, "fact_ms": 4.273887000010745, "solve_ms": 1.861, "no_condition_ms": 6.526, "pipeline_ms": {"far": 25.315, "wheel": 4930.841, "ref": 5217.617}, "max_estimate_ulp": 0.0, "repetitions": 3}
+tridiagonal control (DPTCON includes factor; DPBCON reuses factor): (1.46, 0.2) (14.27, 0.2000000000000001)
+{"routine": "DPBCON", "n": 64000, "condition_only_ms": {"ref": 2149.928, "far": 12.593, "wheel": 2115.769}, "rcond": 0.11917506418055566}
+{"routine": "DTBCON", "n": 64000, "condition_only_ms": {"ref": 1274.404, "far": 6.901, "wheel": 1228.846}, "rcond": 0.33822823122247564}

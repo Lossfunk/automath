@@ -1,0 +1,6 @@
+'lower_far_unchanged' depends on axioms: [propext, Quot.sound]
+'upper_far_unchanged' depends on axioms: [propext, Quot.sound]
+'argmax_transform' does not depend on any axioms
+'reset_constant' depends on axioms: [propext]
+'join_max' depends on axioms: [propext, Quot.sound]
+'extend_cache' depends on axioms: [propext, Quot.sound]
