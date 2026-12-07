@@ -1,0 +1,35 @@
+Test project cmake3
+    Start 8: LAPACK-xlintstd_dtest_in
+1/1 Test #8: LAPACK-xlintstd_dtest_in .........   Passed    5.08 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   5.09 sec
+lapack_testing.py: 115 expected output file(s) were missing (rerun without -s/-n for details)
+
+                        -->  LAPACK TESTING SUMMARY  <--
+                   Processing LAPACK Testing output found in:
+       cmake3/TESTING
+
+ ---------------------------- LAPACK: Default API ----------------------------- 
+
+  SUMMARY                nb test run      numerical error          other error
+  ==================   =============   ==================   ==================
+  REAL                             0          0   (0.00%)          0   (0.00%)
+  DOUBLE PRECISION            741582          0   (0.00%)          0   (0.00%)
+  COMPLEX                          0          0   (0.00%)          0   (0.00%)
+  COMPLEX16                        0          0   (0.00%)          0   (0.00%)
+
+  --> ALL PRECISIONS          741582          0   (0.00%)          0   (0.00%)
+
+ ----------------------------- BLAS: Default API ------------------------------ 
+
+  SUMMARY                nb test run      numerical error          other error
+  ==================   =============   ==================   ==================
+  REAL                             0          0   (0.00%)          0   (0.00%)
+  DOUBLE PRECISION                 0          0   (0.00%)          0   (0.00%)
+  COMPLEX                          0          0   (0.00%)          0   (0.00%)
+  COMPLEX16                        0          0   (0.00%)          0   (0.00%)
+
+  --> ALL PRECISIONS               0          0   (0.00%)          0   (0.00%)
+

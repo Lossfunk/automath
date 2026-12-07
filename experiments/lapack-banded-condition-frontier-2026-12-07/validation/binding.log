@@ -1,0 +1,2 @@
+         5:	binding file nightly/scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so [0] to preload-guarded.so [0]: normal symbol `scipy_dlatbs_'
+         5:	binding file nightly/scipy.libs/libscipy_openblas-a2ea93dd.so [0] to preload-guarded.so [0]: normal symbol `scipy_dlatbs_'

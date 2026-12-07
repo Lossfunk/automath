@@ -10,17 +10,19 @@
        IMPLICIT NONE
  *
  *  -- LAPACK auxiliary routine --
-@@ -261,6 +264,9 @@
+@@ -260,7 +263,10 @@
+       PARAMETER          ( ZERO = 0.0D+0, HALF = 0.5D+0, ONE = 1.0D+0 )
  *     ..
  *     .. Local Scalars ..
-       LOGICAL            NOTRAN, NOUNIT, UPPER
+-      LOGICAL            NOTRAN, NOUNIT, UPPER
++      LOGICAL            NOTRAN, NOUNIT, UPPER, FINITE_DIAG
 +      INTEGER            IA, IFAR, ISTAT
 +      INTEGER, ALLOCATABLE :: FARMAX( : )
 +      TYPE( IEEE_ROUND_TYPE ) ROUNDMODE
        INTEGER            I, IMAX, J, JFIRST, JINC, JLAST, JLEN, MAIND
        DOUBLE PRECISION   BIGNUM, GROW, REC, SMLNUM, SUMJ, TJJ, TJJS,
       $                   TMAX, TSCAL, USCAL, XBND, XJ, XMAX
-@@ -533,8 +539,31 @@
+@@ -533,8 +539,37 @@
  *
           IF( NOTRAN ) THEN
  *
@@ -35,10 +37,16 @@
 +*
 +            IF( N.GE.32 .AND. KD.LE.N/8 ) THEN
 +               CALL IEEE_GET_ROUNDING_MODE( ROUNDMODE )
-+               IF( ROUNDMODE.EQ.IEEE_NEAREST .AND.
++               FINITE_DIAG = .TRUE.
++*              For DIAG = 'U' the diagonal is implied and its
++*              stored locations need not contain initialized data.
++               IF( NOUNIT ) THEN
++                  FINITE_DIAG = ALL(
++     $               IEEE_IS_FINITE( AB( MAIND, 1:N ) ) )
++               END IF
++               IF( ROUNDMODE.EQ.IEEE_NEAREST .AND. FINITE_DIAG .AND.
 +     $             ALL( IEEE_IS_FINITE( X( 1:N ) ) ) .AND.
-+     $             ALL( IEEE_IS_FINITE( CNORM( 1:N ) ) ) .AND.
-+     $             ALL( IEEE_IS_FINITE( AB( MAIND, 1:N ) ) ) ) THEN
++     $             ALL( IEEE_IS_FINITE( CNORM( 1:N ) ) ) ) THEN
 +                  ALLOCATE( FARMAX( N ), STAT=ISTAT )
 +                  IF( ISTAT.EQ.0 ) THEN
 +                     IA = JLAST
@@ -53,7 +61,7 @@
              DO 110 J = JFIRST, JLAST, JINC
  *
  *              Compute x(j) = b(j) / A(j,j), scaling x if necessary.
-@@ -634,8 +663,19 @@
+@@ -634,8 +669,19 @@
                       JLEN = MIN( KD, J-1 )
                       CALL DAXPY( JLEN, -X( J )*TSCAL,
       $                           AB( KD+1-JLEN, J ), 1, X( J-JLEN ), 1 )
@@ -75,7 +83,7 @@
                    END IF
                 ELSE IF( J.LT.N ) THEN
  *
-@@ -647,8 +687,20 @@
+@@ -647,8 +693,20 @@
                    IF( JLEN.GT.0 )
       $               CALL DAXPY( JLEN, -X( J )*TSCAL, AB( 2, J ), 1,
       $                           X( J+1 ), 1 )

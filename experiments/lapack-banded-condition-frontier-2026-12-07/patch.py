@@ -13,7 +13,7 @@ once("\n     $                   SCALE, CNORM, INFO )\n",
      "      USE, INTRINSIC :: IEEE_ARITHMETIC, ONLY: IEEE_IS_FINITE,\n"
      "     $     IEEE_ROUND_TYPE, IEEE_GET_ROUNDING_MODE, IEEE_NEAREST,\n"
      "     $     OPERATOR(==)\n")
-once("      LOGICAL            NOTRAN, NOUNIT, UPPER","""      LOGICAL            NOTRAN, NOUNIT, UPPER
+once("      LOGICAL            NOTRAN, NOUNIT, UPPER","""      LOGICAL            NOTRAN, NOUNIT, UPPER, FINITE_DIAG
       INTEGER            IA, IFAR, ISTAT
       INTEGER, ALLOCATABLE :: FARMAX( : )
       TYPE( IEEE_ROUND_TYPE ) ROUNDMODE""")
@@ -29,10 +29,16 @@ once("""*           Solve A * x = b
 *
             IF( N.GE.32 .AND. KD.LE.N/8 ) THEN
                CALL IEEE_GET_ROUNDING_MODE( ROUNDMODE )
-               IF( ROUNDMODE.EQ.IEEE_NEAREST .AND.
+               FINITE_DIAG = .TRUE.
+*              For DIAG = 'U' the diagonal is implied and its
+*              stored locations need not contain initialized data.
+               IF( NOUNIT ) THEN
+                  FINITE_DIAG = ALL(
+     $               IEEE_IS_FINITE( AB( MAIND, 1:N ) ) )
+               END IF
+               IF( ROUNDMODE.EQ.IEEE_NEAREST .AND. FINITE_DIAG .AND.
      $             ALL( IEEE_IS_FINITE( X( 1:N ) ) ) .AND.
-     $             ALL( IEEE_IS_FINITE( CNORM( 1:N ) ) ) .AND.
-     $             ALL( IEEE_IS_FINITE( AB( MAIND, 1:N ) ) ) ) THEN
+     $             ALL( IEEE_IS_FINITE( CNORM( 1:N ) ) ) ) THEN
                   ALLOCATE( FARMAX( N ), STAT=ISTAT )
                   IF( ISTAT.EQ.0 ) THEN
                      IA = JLAST

@@ -1,0 +1,150 @@
+[
+  {
+    "case": "full_record_dense_knots",
+    "method": "qr",
+    "n": 108000,
+    "coefficients": 27003,
+    "whole_ms": {
+      "wheel": 11259.495363000013,
+      "stock": 11555.707165000002,
+      "guarded": 11454.375564999964
+    },
+    "condition_ms": {
+      "wheel": 164.204428000005,
+      "stock": 160.84223900000438,
+      "guarded": 3.316389000019626
+    },
+    "max_ulp": 0.0,
+    "warnings": []
+  },
+  {
+    "case": "full_record_dense_knots",
+    "method": "norm-eq",
+    "n": 108000,
+    "coefficients": 27003,
+    "whole_ms": {
+      "wheel": 841.7855520000046,
+      "stock": 848.1071240000233,
+      "guarded": 471.14658899999995
+    },
+    "condition_ms": {
+      "wheel": 358.48524299998985,
+      "stock": 377.8704350000055,
+      "guarded": 6.17040000003044
+    },
+    "max_ulp": 0.0,
+    "warnings": []
+  },
+  {
+    "case": "full_record_sparse_knots",
+    "method": "qr",
+    "n": 108000,
+    "coefficients": 214,
+    "whole_ms": {
+      "wheel": 125.73241100000132,
+      "stock": 119.78156800000761,
+      "guarded": 130.0138820000143
+    },
+    "condition_ms": {
+      "wheel": 0.05193799998437498,
+      "stock": 0.05351000001496686,
+      "guarded": 0.05667499999617576
+    },
+    "max_ulp": 0.0,
+    "warnings": []
+  },
+  {
+    "case": "full_record_sparse_knots",
+    "method": "norm-eq",
+    "n": 108000,
+    "coefficients": 214,
+    "whole_ms": {
+      "wheel": 8.660927999983414,
+      "stock": 7.995039000007864,
+      "guarded": 9.521454999969592
+    },
+    "condition_ms": {
+      "wheel": 0.03646499999376829,
+      "stock": 0.0382270000045537,
+      "guarded": 0.04240300000901698
+    },
+    "max_ulp": 0.0,
+    "warnings": []
+  },
+  {
+    "case": "short_record",
+    "method": "qr",
+    "n": 2048,
+    "coefficients": 259,
+    "whole_ms": {
+      "wheel": 4.194231000013815,
+      "stock": 3.688176999986581,
+      "guarded": 4.12039099995809
+    },
+    "condition_ms": {
+      "wheel": 0.025307000015573067,
+      "stock": 0.02408599999625949,
+      "guarded": 0.029835000020739244
+    },
+    "max_ulp": 0.0,
+    "warnings": []
+  },
+  {
+    "case": "short_record",
+    "method": "norm-eq",
+    "n": 2048,
+    "coefficients": 259,
+    "whole_ms": {
+      "wheel": 1.6165929999942819,
+      "stock": 1.5917270000045391,
+      "guarded": 1.785055000027569
+    },
+    "condition_ms": {
+      "wheel": 0.0423429999898417,
+      "stock": 0.04240300000901698,
+      "guarded": 0.04570800001602038
+    },
+    "max_ulp": 0.0,
+    "warnings": []
+  },
+  {
+    "case": "existing_warning_fixture",
+    "method": "qr",
+    "n": 5,
+    "coefficients": 5,
+    "whole_ms": {
+      "wheel": 0.15000300001588585,
+      "stock": 0.14723000001026776,
+      "guarded": 0.21366900000430178
+    },
+    "condition_ms": {
+      "wheel": 0.00470700001642399,
+      "stock": 0.0047569999992447265,
+      "guarded": 0.008402999981171888
+    },
+    "max_ulp": 0.0,
+    "warnings": [
+      "LinAlgWarning: The LSQ system is ill-conditioned (rcond=2.39e-37), the result may not be accurate. Some basis function may have barely any data in its support."
+    ]
+  },
+  {
+    "case": "existing_warning_fixture",
+    "method": "norm-eq",
+    "n": 5,
+    "coefficients": 5,
+    "whole_ms": {
+      "wheel": 0.22919299999557552,
+      "stock": 0.18463600000018232,
+      "guarded": 0.19579199999952834
+    },
+    "condition_ms": {
+      "wheel": 0.00428600000645929,
+      "stock": 0.0035850000017489947,
+      "guarded": 0.00593800001524869
+    },
+    "max_ulp": 0.0,
+    "warnings": [
+      "LinAlgWarning: The LSQ system is ill-conditioned (rcond=4.70e-74), the result may not be accurate. Some basis function may have barely any data in its support."
+    ]
+  }
+]

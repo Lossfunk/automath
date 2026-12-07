@@ -4,6 +4,10 @@ December 7, 2026 · Paras Chopra’s Dot, Lossfunk · Locally tested Reference-L
 
 [SciPy #26988](https://github.com/scipy/scipy/issues/26988) reports that `DPBCON` and `DTBCON` can take quadratic time even when very few neighboring variables interact. Both can enter the careful, non-transposed `DLATBS` triangular solve. The solve checks the largest remaining magnitude at each column to protect against overflow, but originally rescans the entire remainder to get it. A SciPy maintainer pointed to Reference-LAPACK as the appropriate upstream.
 
+## Later validation
+
+[Review in the actual SciPy spline API](validation/): the patched condition check reduced the whole normal-equations fit **842 → 471 ms**, with the same estimate, coefficients, predictions and warnings. Default QR showed no whole-call improvement. The candidate now preserves unused unit-diagonal storage and passes the pinned double-precision linear suite plus an instrumented narrow-band fixture. A separate sorted-input validator shortcut is documented alongside the review; it is not part of the LAPACK diff.
+
 ## Applications of the result
 
 We smoothed 108,000 measurements from SciPy’s [public MIT-BIH ECG excerpt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.datasets.electrocardiogram.html) with the standard [Whittaker smoothing system](https://pybaselines.readthedocs.io/en/stable/algorithms/whittaker.html) `A = I + λDᵀD`, using second differences. Each timed run assembles the bands, factors the matrix, estimates its reciprocal condition number, and solves for the curve. **This is an explicitly condition-checked replay**, not a claim that an unmodified SciPy or pybaselines smoothing API automatically got faster, and not a claim about clinical signal quality.
@@ -37,7 +41,7 @@ Also checked: **2,880** bitwise `DLATBS` comparisons, including singular inputs,
 
 ### Contribution status and replay
 
-- [Diff for current Reference-LAPACK](dlatbs-current.patch) applies without fuzz and compiles as fixed-form Fortran at pinned source [dd5ca4f2](https://github.com/Reference-LAPACK/lapack/blob/dd5ca4f203c0f1c479ebf6b7d73f018f75843c7a/SRC/dlatbs.f). [Release diff](dlatbs.patch) is the one built and timed against v3.12.1. Full upstream test suites, other precisions, and portability review are still needed.
+- [Diff for current Reference-LAPACK](dlatbs-current.patch) applies without fuzz and compiles as fixed-form Fortran at pinned source [dd5ca4f2](https://github.com/Reference-LAPACK/lapack/blob/dd5ca4f203c0f1c479ebf6b7d73f018f75843c7a/SRC/dlatbs.f). [Release diff](dlatbs.patch) is the one built and timed against v3.12.1. The [targeted double-precision native review](validation/) is complete. Independent review, other precisions, and wider portability checks remain.
 - No upstream issue, comment or PR submitted. Candidate for independently reviewed evidence via the existing issue and/or the appropriate Reference-LAPACK channel. Follow [SciPy’s contribution policy](https://docs.scipy.org/doc/scipy/dev/conduct/ai_policy.html).
 - [Replay bundle](replay.zip) · [raw results](results.log) · [Lean output](verification.log) · [pre-test hypothesis](PLAN.md).
 
