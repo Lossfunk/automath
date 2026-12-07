@@ -1,0 +1,160 @@
+--- a/cmd/tools/tred.c
++++ b/cmd/tools/tred.c
+@@ -34,6 +34,8 @@
+ #include <getopt.h>
+ #include <util/exit.h>
+ #include <util/unreachable.h>
++
++extern bool graphviz_try_tred_fast(Agraph_t *g);
+ 
+ static char **Files;
+ static char *CmdName;
+@@ -105,8 +107,12 @@
+     newIngraph(&ig, Files);
+ 
+     while ((g = nextGraph(&ig)) != 0) {
+-	if (agisdirected(g))
+-	    graphviz_tred(g, &opts);
++	if (agisdirected(g)) {
++	    if (!opts.Verbose && !opts.PrintRemovedEdges && graphviz_try_tred_fast(g))
++	        agwrite(g, opts.out);
++	    else
++	        graphviz_tred(g, &opts);
++	}
+ 	agclose(g);
+     }
+ 
+--- a/cmd/tools/Makefile.am
++++ b/cmd/tools/Makefile.am
+@@ -92,7 +92,7 @@
+ 	$(top_builddir)/lib/util/libutil_C.la \
+ 	$(MATH_LIBS)
+ 
+-tred_SOURCES = tred.c
++tred_SOURCES = tred.c tred_fast.cpp
+ 
+ tred_LDADD = \
+ 	$(top_builddir)/lib/gvc/libgvc.la \
+--- /dev/null
++++ b/cmd/tools/tred_fast.cpp
+@@ -0,0 +1,120 @@
++#include <cgraph/cgraph.h>
++#include <algorithm>
++#include <cstdint>
++#include <functional>
++#include <new>
++#include <queue>
++#include <unordered_map>
++#include <vector>
++
++namespace {
++using Bits = std::vector<uint64_t>;
++struct Edge {
++  int to;
++  Agedge_t *graph_edge;
++};
++
++bool try_reduce(Agraph_t *graph) {
++  const int n = agnnodes(graph);
++  // A bounded, optional fast path. The dense upper bound is 128 MiB
++  // of bitset payload plus graph and container memory.
++  if (n < 512 || n > 32768)
++    return false;
++  std::unordered_map<Agnode_t *, int> number;
++  std::vector<Agnode_t *> nodes;
++  for (auto v = agfstnode(graph); v; v = agnxtnode(graph, v)) {
++    number.emplace(v, nodes.size());
++    nodes.push_back(v);
++  }
++
++  std::vector<std::vector<Edge>> edges(n);
++  std::vector<int> indegree(n, 0), ordered, order(n);
++  for (int u = 0; u < n; ++u) {
++    for (auto e = agfstout(graph, nodes[u]); e; e = agnxtout(graph, e)) {
++      int v = number.at(aghead(e));
++      edges[u].push_back({v, e});
++      ++indegree[v];
++    }
++  }
++  std::priority_queue<int, std::vector<int>, std::greater<int>> ready;
++  for (int u = 0; u < n; ++u)
++    if (!indegree[u]) ready.push(u);
++  auto uses = indegree;
++  while (!ready.empty()) {
++    int u = ready.top();
++    ready.pop();
++    order[u] = ordered.size();
++    ordered.push_back(u);
++    for (const auto &e : edges[u])
++      if (!--indegree[e.to]) ready.push(e.to);
++  }
++  if (static_cast<int>(ordered.size()) != n)
++    return false; // Cyclic: leave the graph untouched for the stock path.
++
++  std::vector<int> first(n, n), id(n, -1), targets;
++  for (int u = 0; u < n; ++u) {
++    auto &row = edges[u];
++    std::sort(row.begin(), row.end(), [&](Edge a, Edge b) {
++      return order[a.to] < order[b.to];
++    });
++    for (size_t k = 1; k < row.size(); ++k) {
++      int v = row[k].to;
++      if (v == row[k - 1].to)
++        return false; // Preserve stock parallel-edge policy.
++      if (uses[v] > 1)
++        first[v] = std::min(first[v], order[u]);
++    }
++  }
++  for (int u = 0; u < n; ++u)
++    if (first[u] < n) targets.push_back(u);
++  std::stable_sort(targets.begin(), targets.end(),
++                   [&](int a, int b) { return first[a] < first[b]; });
++  for (size_t k = 0; k < targets.size(); ++k)
++    id[targets[k]] = k;
++
++  std::vector<Bits> reach(n);
++  std::vector<Agedge_t *> redundant;
++  size_t columns = targets.size();
++  for (int pos = n - 1; pos >= 0; --pos) {
++    int u = ordered[pos];
++    while (columns && first[targets[columns - 1]] > pos)
++      --columns;
++    auto &row = reach[u];
++    row.assign((columns + 63) / 64, 0);
++    bool first_edge = true;
++    for (const auto &e : edges[u]) {
++      int v = e.to, bit = id[v];
++      bool hit = !first_edge && bit >= 0 &&
++                 static_cast<size_t>(bit) < columns &&
++                 ((row[bit / 64] >> (bit % 64)) & 1);
++      if (hit) {
++        redundant.push_back(e.graph_edge);
++      } else {
++        const auto &child = reach[v];
++        for (size_t k = 0; k < row.size(); ++k)
++          row[k] |= child[k];
++      }
++      first_edge = false;
++      if (!--uses[v]) Bits().swap(reach[v]);
++    }
++    int bit = id[u];
++    if (bit >= 0 && static_cast<size_t>(bit) < columns)
++      row[bit / 64] |= UINT64_C(1) << (bit % 64);
++    if (!uses[u]) Bits().swap(row);
++  }
++
++  // Do not mutate before all eligibility checks and allocations succeed.
++  for (auto e : redundant)
++    if (agdeledge(graph, e) != 0)
++      return false;
++  return true;
++}
++} // namespace
++
++extern "C" bool graphviz_try_tred_fast(Agraph_t *g) {
++  try {
++    return try_reduce(g);
++  } catch (const std::bad_alloc &) {
++    return false;
++  }
++}
