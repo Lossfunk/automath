@@ -1,0 +1,108 @@
+--- a/astropy/coordinates/funcs.py
++++ b/astropy/coordinates/funcs.py
+@@ -181,6 +181,55 @@
+ 
+ # global dictionary that caches repeatedly-needed info for get_constellation
+ _constellation_data = {}
++
++
++_NO_CONSTELLATION=np.uint16(65535)
++
++def _make_constellation_index(table):
++    lo, hi, dec = (np.asarray(table[k], dtype=np.float64) for k in ("ral","rau","decl"))
++    ra=np.unique(np.r_[lo,hi])
++    dc=np.unique(dec)
++    events=np.empty(2*len(ra))
++    events[::2]=ra
++    events[1::2]=np.nextafter(ra,np.inf)
++    assert np.all(events[:-1]<=events[1:])
++    ids=np.full((len(events)+1,len(dc)+1),_NO_CONSTELLATION,dtype=np.uint16)
++    L=np.searchsorted(ra,lo)*2+2
++    U=np.searchsorted(ra,hi)*2+1
++    D=np.searchsorted(dc,dec)+1
++    for k in range(len(lo)-1,-1,-1):
++        ids[L[k]:U[k],D[k]:]=k
++    return events,dc,ids
++
++def _indexed_constellations(index,ra,dec):
++    events, dc, ids=index
++    out=ids[np.searchsorted(events,ra,side="right"),np.searchsorted(dc,dec)]
++    if np.any(np.isnan(ra)|np.isnan(dec)):out=np.where(np.isnan(ra)|np.isnan(dec),_NO_CONSTELLATION,out)
++    return out
++
++def _constellation_bucket_ranks(cuts, q, low, high, side):
++    starts=np.arange(low,high)/q
++    ends=np.nextafter(starts+1/q,-np.inf)
++    l=np.searchsorted(cuts,starts,side=side)
++    h=np.searchsorted(cuts,ends,side=side)
++    assert l.max()<32767
++    return np.where(l==h,l,-1).astype(np.int16)
++
++def _make_constellation_bucket_index(table):
++    e,d,g=_make_constellation_index(table)
++    return (e,d,g,_constellation_bucket_ranks(e,128,0,24*128,"right"),_constellation_bucket_ranks(d,64,-90*64,90*64,"left"))
++
++def _constellation_bucket_lookup(index,ra,dec):
++    e,d,g,er,dr=index
++    if not (np.all((0<=ra)&(ra<24)) and np.all((-90<=dec)&(dec<90))):
++        return _indexed_constellations((e,d,g),ra,dec)
++    rr=er[np.floor(ra*128).astype(np.intp)]
++    ds=dr[np.floor(dec*64).astype(np.intp)+90*64]
++    miss=rr<0
++    rr[miss]=np.searchsorted(e,ra[miss],side="right")
++    miss=ds<0
++    ds[miss]=np.searchsorted(d,dec[miss])
++    return g[rr,ds]
+ 
+ 
+ def get_constellation(coord, short_name=False, constellation_list="iau"):
+@@ -251,19 +300,37 @@
+         rah = constel_coord.ra.hour
+         decd = constel_coord.dec.deg
+ 
+-    constellidx = -np.ones(len(rah), dtype=int)
+-
+-    notided = constellidx == -1  # should be all
+-    for i, row in enumerate(ctable):
+-        msk = (row["ral"] < rah) & (rah < row["rau"]) & (decd > row["decl"])
+-        constellidx[notided & msk] = i
+-        notided = constellidx == -1
+-        if np.sum(notided) == 0:
+-            break
++    # Keep the established behavior of exceptional shapes and masked columns.
++    if (
++        type(rah) is np.ndarray
++        and type(decd) is np.ndarray
++        and rah.ndim == decd.ndim == 1
++        and rah.dtype == decd.dtype == np.float64
++    ):
++        index = _constellation_data.get("index")
++        if index is None:
++            index = _make_constellation_bucket_index(ctable)
++            _constellation_data["index"] = index
++        constellidx = _constellation_bucket_lookup(index, rah, decd)
++        notided = constellidx == _NO_CONSTELLATION
++        if np.any(notided):
++            raise ValueError(
++                f"Could not find constellation for coordinates {constel_coord[notided]}"
++            )
+     else:
+-        raise ValueError(
+-            f"Could not find constellation for coordinates {constel_coord[notided]}"
+-        )
++        constellidx = -np.ones(len(rah), dtype=int)
++
++        notided = constellidx == -1  # should be all
++        for i, row in enumerate(ctable):
++            msk = (row["ral"] < rah) & (rah < row["rau"]) & (decd > row["decl"])
++            constellidx[notided & msk] = i
++            notided = constellidx == -1
++            if np.sum(notided) == 0:
++                break
++        else:
++            raise ValueError(
++                f"Could not find constellation for coordinates {constel_coord[notided]}"
++            )
+ 
+     if short_name:
+         names = ctable["name"][constellidx]
