@@ -71,6 +71,8 @@ The [next step](preprints/Exact-recovery-of-hidden-diagonal-plus-low-rank-matric
 
 The [limited-precision follow-up](preprints/Precision-costs-for-rank-one-product-query-trace-estimation-December-8-2026/) shows exactly why the query savings are not a precision guarantee. For a rank-one class, one exact probe can become super-exponentially many at fixed error, even with adaptive queries. The matching construction makes the precision–probe tradeoff explicit without assuming that real workloads have such errors.
 
+A [positive counterpart](preprints/Two-product-probes-under-response-relative-error-December-8-2026/) separates two ways to specify error. When the allowed error scales with the exact reply, the first answer can reveal its direction even when its magnitude is tiny. A second targeted call estimates the scale. Lean checks the dimension-independent guarantee, and an exact replay validates sampling a compressed reply without building its dense vector.
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.

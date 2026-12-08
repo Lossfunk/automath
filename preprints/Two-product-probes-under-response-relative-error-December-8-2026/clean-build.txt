@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b
+Relative.lean:81:53: warning: unused variable `hE`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'RelativeProbe.two_query_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finite.lean:108:0: warning: automatically included section variable(s) unused in theorem 'RelativeProbe.floor_mass_le':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'RelativeProbe.coordinate_axis_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeProbe.momentInput_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeProbe.two_product_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeProbe.finite_random_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeProbe.deterministic_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeProbe.coordinate_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeProbe.prefix_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeProbe.prefix_counts_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeProbe.prefix_slots_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]

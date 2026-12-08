@@ -1,0 +1,13 @@
+Exact match with enumerated inverse CDF on all 512 tickets
+q=32 N=4,294,967,296 max reply bond dimension=3, true trace=1
+  one-probe exact-response formula: 0.00250030166
+  two probes choosing largest coordinate: 0.200036618
+  two probes with weighted coordinate: 1.00018309 on 99.961867% of slots
+q=64 N=18,446,744,073,709,551,616 max reply bond dimension=3, true trace=1
+  one-probe exact-response formula: 9.81220589e-08
+  two probes choosing largest coordinate: 0.000975729074
+  two probes with weighted coordinate: 1.0001223 on 99.975544% of slots
+q=80 N=1,208,925,819,614,629,174,706,176 max reply bond dimension=3, true trace=1
+  one-probe exact-response formula: 6.13955119e-10
+  two probes choosing largest coordinate: 6.10388818e-05
+  two probes with weighted coordinate: 1.00012208 on 99.975589% of slots
