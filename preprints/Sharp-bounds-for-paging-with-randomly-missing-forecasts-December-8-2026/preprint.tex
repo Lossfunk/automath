@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.17in}\setlength{\oddsidemargin}{0.16in}
+\setlength{\textheight}{9.25in}\setlength{\topmargin}{-0.57in}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ALG}{\mathrm{ALG}}
+\title{Sharp bounds for paging with randomly missing forecasts}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A paging policy receives the exact next-use time of the requested page on
+an independent fraction $p$ of requests. It sees an erasure otherwise and
+cannot ask about pages it chooses. The optimal worst-case expected
+competitive ratio is $\Theta(1+\log\min\{k,1/p\})$ for a cache of size $k$.
+A marking policy attains the upper bound. A distribution with fixed resets,
+hot dummy pages, and randomly revealed core pages gives the matching lower
+bound even for randomized policies. These are guarantees for exact but
+occasionally missing hints, not for erroneous forecasts or deployed caches.
+\end{abstract}
+
+\paragraph{Model and result.}
+We use ordinary unweighted demand paging without prefetch. A request sequence
+is fixed before the independent hint and algorithm coins. At each request
+the feed reveals the next occurrence of the requested page, or infinity
+if none, with probability $0<p\le1$. The alternative symbol is a known
+erasure. Let $\ell$ be the least nonnegative integer with $p2^\ell\ge1$
+and $m=\min(\lfloor\log_2 k\rfloor,\ell)$. The policy below costs at most
+$(26+8m)\OPT+2k$ in expectation. Every policy has competitive ratio at
+least $(1+m)/29$ (as usual allowing a fixed additive startup term).
+The constants are not optimized. Active queries \cite{im22}, a prediction
+of which resident to evict \cite{eps22}, and short advice on every request
+\cite{succinct23} are different information interfaces.
+
+\paragraph{Policy.}
+A marking phase ends just before the request that would introduce its
+$(k+1)$st distinct page. Start the next phase with all marks cleared.
+Always mark the requested page, and only evict unmarked residents.
+A miss on a page absent from the preceding phase is clean. On a clean
+miss, evict the unmarked resident with farthest \emph{available} next-use
+hint, with any fixed available fallback. On a miss to an old page, evict a
+uniformly random unmarked resident. Only the hint on the most recent
+request to a resident is ever used; a returning page consumes its old hint.
+This is a variant of the guidance-plus-marking approach of \cite{lv18}.
+
+\paragraph{Protected prefix.}
+At the start of a noninitial phase, the cache contains the $k$ old pages
+from the preceding phase. Label them backwards by next first use, with the
+latest at rank zero, including dead pages (those that do not return in the
+current phase) at the latest end. Suppose $c>0$ clean pages appear.
+There are at least $c$ dead pages, and every returning old page has rank
+at least $c$. Starting at rank $c$, scan for $c$ advised old pages;
+stop after $T$ ranks or at the end if fewer are found. Let $b=c+T$.
+$\mathbb E T\le c/p$ by the stopped Bernoulli count. No old rank $\ge b$
+can miss. Before the first such miss, any clean eviction still has an
+advised candidate of rank $<b$ unless $b=k$ (when there is nothing to prove):
+it has used fewer than $c$ holes, out of at least $c$ advised ranks in
+the suffix. All later evictions are also below $b$.
+\newpage
+
+\paragraph{Logarithmic stale-miss bound.}
+If $r$ old ranks remain after a stale request, there are at most $c$ holes.
+At least a quarter of the available old residents have labels at most
+$r/2$ whenever $r\ge4c$: at least $\lceil r/2\rceil-c$ such candidates
+remain. Use the potential
+\[
+  4\sum_{j\ \mathrm{a\ hole}}\left\lfloor\log_2\left(\left\lfloor
+  j/c\right\rfloor\right)\right\rfloor,
+\]
+taking $\log_2 0$ as zero in this expression.
+A stale miss removes the hole at label $r$ and assigns it to a smaller
+label. The conditional expected decrease pays for one miss when $r\ge4c$,
+because halving the label drops the logarithm by at least one.
+At smaller labels, the potential still cannot rise, and there are at
+most $4c$ such stale requests. A clean miss raises the potential by at most
+$4\lfloor\log_2\lfloor b/c\rfloor\rfloor$.
+Thus expected phase cost conditional on the hint mask is at most
+$c(5+4\lfloor\log_2\lfloor b/c\rfloor\rfloor)$.
+Use $\lfloor\log_2 x\rfloor\le\ell+x/2^\ell$ for nonnegative
+integer $x$ under the same zero convention. Since
+$\mathbb E b\le c(1+1/p)$, the bound is at most $(13+4\ell)c$ after
+averaging. The bound $b\le k$ also gives $(5+4\lfloor\log_2 k\rfloor)c$.
+A zero-clean phase has no misses. Each adjacent phase pair with $c$ clean
+pages in the later phase has $k+c$ distinct pages and requires at least
+$c$ offline misses. Each request belongs to at most two such pairs.
+Allowing $2k$ for endpoint phases finishes the stated upper bound.
+
+\paragraph{Matching lower bound.}
+Choose $2\le L\le k$ with $pL^2\le1/4$. Use $L+1$ core page IDs and
+$k-L$ fixed dummy IDs. In every epoch, first request every core ID in
+a fixed reset sequence. Draw an independent uniform core permutation and
+reveal its first $L$ entries one at a time. Before each fresh reveal,
+sweep the dummies and the already-revealed core IDs; do a final such
+sweep. The reset and challenge have
+$N_c=L+1+L+L(L+1)/2\le2L^2$ core requests. Their common erasure event
+has probability at least $1-pN_c\ge1/2$. Old core hints cannot see past
+the reset, and dummy next-use times depend only on the fixed request
+positions, not on the hidden permutation.
+
+Condition on that erased epoch. Before revealing the $j$-th new core
+page, either the preceding sweep incurred a fault, or all the sweep pages
+were resident at its start. Demand paging cannot add any page during a
+fault-free sweep. Thus at least one of the $L+2-j$ unseen core pages is
+missing when the next request is drawn uniformly. Charging each
+preceding sweep together with its fresh reveal, the erased-epoch
+expected cost is at least $H_{L+1}-1$.
+Offline can keep the dummies and the $L$ core pages that actually
+appear in the challenge. From the previous epoch's target set, the
+reset and challenge together cost at most three faults: one for any
+previously missing desired page, one for the omitted page in the reset,
+and one to restore a desired page displaced while serving that omitted
+page. As all desired pages occur in the challenge, the target set is
+fully restored for the next epoch.
+\newpage
+
+\paragraph{From epochs to a fixed trace.}
+The prefix argument applies to every online policy after conditioning
+on prior history and internal randomness; it does not assume the policy
+marks pages. Weighted averaging over independently drawn epochs gives
+expected cost at least $(H_{L+1}-1)/2$ per epoch, while offline pays at
+most three per epoch plus startup. Averaging over traces yields a
+fixed trace defeating any smaller claimed ratio after enough epochs.
+Since $H_{L+1}-1\ge (\lfloor\log_2(L+1)\rfloor)/2$, choose
+$L=2^j$ for $j=\lfloor(\min(\lfloor\log_2 k\rfloor,\ell)-3)/2\rfloor$
+when $j\ge1$. This choice has $pL^2\le1/4$ and shows a lower bound
+$j/12$. Combining with the trivial lower bound one gives $(1+m)/29$.
+
+\paragraph{Verification and scope.}
+The Lean development checks the finite stochastic phase potential,
+Bernoulli scan length, marking transitions, and overlap charge.
+For the lower bound it checks the erased-epoch uniform-reveal inequality,
+the distinct-page argument for a free sweep, the three-fault offline
+witness, absence of leaked next-use information via the reset and dummy
+positions, and the passage from a distribution to a worst fixed trace.
+An independent exact small-instance replay checks the first-occurrence
+compression and the offline witness. There is no claim of speedup,
+actual hit-rate improvement, tolerance to inaccurate timestamps, or
+robustness to correlated or selective missingness.
+
+\begin{thebibliography}{9}
+\bibitem{lv18} T. Lykouris and S. Vassilvitskii. Competitive caching with
+machine learned advice. ICML, 2018.
+\bibitem{im22} S. Im, R. Kumar, A. Petety, and M. Purohit.
+Parsimonious learning-augmented caching. ICML, 2022.
+\bibitem{eps22} A. Gupta, D. Panigrahi, B. Subercaseaux, and K. Sun.
+Augmenting online algorithms with $\varepsilon$-accurate predictions.
+NeurIPS, 2022.
+\bibitem{succinct23} A. Antoniadis et al. Paging with succinct predictions.
+ICML, 2023.
+\end{thebibliography}
+\end{document}

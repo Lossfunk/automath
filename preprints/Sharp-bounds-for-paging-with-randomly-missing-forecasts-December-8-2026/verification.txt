@@ -1,0 +1,64 @@
+Clean direct rebuild of 14 proof modules from an empty local .olean directory.
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Building HolePotential
+'AutoMath.PassivePaging.stale_candidate_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Phase
+'AutoMath.PassivePaging.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Erasure
+'AutoMath.PassivePaging.mean_scan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.scan_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Upper
+'AutoMath.PassivePaging.passive_phase_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.phase_capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Offline
+Offline.lean:26:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'AutoMath.PassivePaging.adjacent_clean_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.global_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PhaseTrace
+PhaseTrace.lean:78:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AutoMath.PassivePaging.phase_from_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.full_finished_phase_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MarkingSemantics
+MarkingSemantics.lean:14:51: warning: unused variable `hmiss`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'AutoMath.PassivePaging.greedy_uses_only_advice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.stale_transfers_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Lower
+'AutoMath.PassivePaging.reveal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.epoch_harmonic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EpochWitness
+EpochWitness.lean:45:4: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+'AutoMath.PassivePaging.lower_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.erased_step_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OfflineWitness
+OfflineWitness.lean:63:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AutoMath.PassivePaging.offline_epoch_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EpochTrace
+EpochTrace.lean:77:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'AutoMath.PassivePaging.constructed_epoch_offline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.earlier_core_hint_closed' depends on axioms: [propext]
+'AutoMath.PassivePaging.dummy_hint_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PagingLower
+'AutoMath.PassivePaging.paging_erased_epoch_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.core_epoch_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WorstTrace
+'AutoMath.PassivePaging.lower_ratio_of_epochs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RateScale
+'AutoMath.PassivePaging.sharp_order_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.sharp_order_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+All modules compiled; exit status 0.
+
+Upper: phase tapes and exact mask-conditioned event/compressed comparisons: (246, 21588)
+Lower: exact warm-start Belady checks on reset/sweep witnesses: 40314
+
+Checksums:
+bd7380cb44476e285192923a49dd22e21c6f67c48905d887746e2e8fd4963e4e  preprint.pdf
+e9706274286ed65997005be195431652138d4e3f1fda8371111069a51d296a7d  lean/RateScale.lean
+c5a00716548bcc93042d4cc43c20447bac5ed760300c5ac26a28b451e1f6d118  lean/PagingLower.lean
+cebb23965539e7d3ff157dcb1ca58f464e4607a2032b210536d9c0a91007dc62  validate.py

@@ -57,6 +57,10 @@ The [rank-only extension](preprints/Optimal-partial-predictions-for-scheduling-n
 
 The [noisy-rank policy](preprints/Sharp-scheduling-with-noisy-partial-rankings-December-8-2026/) closes the remaining direction in the ICML paper under a fixed global ranking before sampling. Trusting one observed anchor can propagate a ranking error through the whole schedule. Taking the corresponding order statistic over all completed ranked jobs retains the exact-rank guarantee and controls the added cost when the order is wrong.
 
+## December 8: test the cost of partial information in a second problem
+
+In [paging with randomly missing forecasts](preprints/Sharp-bounds-for-paging-with-randomly-missing-forecasts-December-8-2026/), we asked how useful exact hints can be when the policy cannot choose when to ask for them. A passive random feed and an active query interface are different. The proof gives a policy and an example that matches its worst-case rate up to constants. That makes forecast availability a quantity with a sharp guarantee rather than a mere tuning setting.
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.
