@@ -1,0 +1,116 @@
+Clean direct Lean rebuild of the 29-module proof from an empty local .olean directory.
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Building Prefix
+Prefix.lean:92:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RankTransfer.anchor_strict' depends on axioms: [propext, Quot.sound]
+'RankTransfer.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalPrefix
+OptimalPrefix.lean:202:78: warning: 'omega' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+OptimalPrefix.lean:202:78: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+OptimalPrefix.lean:224:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RankTransfer.Optimal.opt_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Optimal.sum_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Optimal.cutoff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Optimal.cutoff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinalPrefix
+'RankTransfer.Ordinal.ordinal_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalLayers
+'RankTransfer.Optimal.row_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Optimal.cert_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalLift
+'RankTransfer.Optimal.cert_bound_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Layers
+'RankTransfer.row_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.cert_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Lift
+'RankTransfer.cert_bound_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Delete
+'RankTransfer.delete_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinalLayers
+'RankTransfer.Ordinal.deletion_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinalLocal
+'RankTransfer.Ordinal.ord_delete_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalDelete
+'RankTransfer.Optimal.opt_delete_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Finish
+'RankTransfer.consistency_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.alpha_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Floor
+'RankTransfer.floor_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Raise
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+'RankTransfer.raised_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.floor_row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Local
+Local.lean:52:4: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+'RankTransfer.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SortBridge
+SortBridge.lean:25:0: warning: automatically included section variable(s) unused in theorem 'RankTransfer.value_get':
+  [LinearOrder α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+SortBridge.lean:30:0: warning: automatically included section variable(s) unused in theorem 'RankTransfer.value_sentinel':
+  [LinearOrder α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'RankTransfer.ordered_delete_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Sampling
+'RankTransfer.deletion_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.one_member_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.two_members_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Expect
+'RankTransfer.mixed_total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Smooth
+'RankTransfer.cdf_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.expected_penalty_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Breakpoint
+'RankTransfer.breakpoint_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.breakpoint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Realization
+Realization.lean:24:33: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Realization.lean:39:45: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'RankTransfer.realize_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Cohort
+'RankTransfer.exact_cohort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalRealization
+'RankTransfer.Optimal.opt_cohort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalFinish
+OptimalFinish.lean:12:50: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'RankTransfer.Optimal.sharp_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Weights
+'RankTransfer.choose_single_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.choose_mixed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PairAverage
+'RankTransfer.ordered_sample_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.complement_pair_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalExact
+'RankTransfer.Optimal.sharp_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Building OrdinalExact
+'RankTransfer.Ordinal.ordinal_sharp_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinalOnline
+'RankTransfer.Ordinal.ordinal_clock_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Ordinal.cut_is_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Ordinal.cut_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Ordinal.completion_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+All modules compiled; exit status 0.
+
+48778 exact event/pair comparisons and all-sample competitive checks
+45445 exact integer capped cohort prefix checks
+
+Checksums:
+ee319ee4b6e4d9d4a568941541281d4fb8c61c74223d903fbfe23ac4525e18aa  preprint.pdf
+fb5db0ca96480b074fdaa23cb42d5e1f5bfd212c4e90ad7a20fb438deb6981b7  lean/OrdinalOnline.lean
+26e66fec618ea81959945e7528b9e788852d862e3817d61b43584ee15509d9fb  validate.py

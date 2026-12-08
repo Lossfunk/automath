@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.05in}\setlength{\oddsidemargin}{0.22in}
+\setlength{\textheight}{9in}\setlength{\topmargin}{-0.48in}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ALG}{\mathrm{ALG}}
+\newcommand{\ii}{\mathbf 1}
+\title{Optimal partial predictions for scheduling\protect\\need only give the order}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a batch of $n$ jobs on one preemptive machine. A uniformly selected
+$K$-subset comes with its correct processing-time order, but no numerical
+estimates. We obtain the same sharp asymptotic competitive ratio as if all
+$K$ processing times had been revealed. The policy uses the measured runtimes
+of completed jobs to set breakpoints and randomizes only how it handles the
+largest ranked job. The result assumes a correct order, simultaneous
+arrivals, and free preemption. It is not a measured speedup.
+\end{abstract}
+
+\paragraph{Theorem.}
+Let $3\le K<n$, and minimize the sum of completion times of a batch with
+nonnegative processing times. With a correctly ordered uniform $K$-subset,
+the expected cost satisfies
+\[
+  \mathbb E\,\ALG\;\le\;
+  \left(2-\frac Kn-(3-2\sqrt2)\frac{K(n-K)}{n(n-1)}\right)\OPT.
+\]
+For $K/n\to w\in(0,1)$ this matches the lower bound of Benomar and Perchet
+\cite{bp24}, Corollary 2.3, which already allows knowledge of the exact
+values. At half coverage the limiting factor is $1.45710678\ldots$ rather
+than $1.5$ for their rank-only CRRR policy. This is a worst-case expected
+ratio, not a finite-$n$ matching lower bound or a claim about typical traces.
+
+\paragraph{Policy.}
+Index the ranked jobs $1$ (largest) through $K$ (smallest). Process them from
+smallest to largest, keeping a common attained-service clock for unfinished
+unranked jobs. For ranked job $r\ge4$, its cutoff is the completed duration
+of rank $1+\lfloor\sqrt2(r-1)\rfloor$; a rank beyond $K$ means cutoff zero.
+For $r=3,2$ instead use ranks $4,3$. Advance the unranked jobs in round
+robin to the cutoff, then run the ranked job alone. Complete unranked
+jobs at the cutoff before beginning the ranked block.
+For $r=1$, with probability $13/16$ use rank 2's duration in the same way.
+Otherwise, let the last ranked job catch up to the existing unranked clock
+(rank 3's duration), and run it in lockstep with the unranked jobs until it
+finishes. Finally finish the unranked jobs by round robin. All finite cutoffs
+refer to ranks already completed. The cutoffs are nondecreasing in execution
+order, and the catch-up clock is at most the last job's duration.
+\newpage
+
+\paragraph{Pair accounting.}
+A schedule's total completion time is the sum of durations plus the mutual
+delay of every unordered pair (the service each receives before the other
+completes). Ranked pairs contribute $\min$, since ranked jobs do not overlap.
+Unranked pairs contribute $2\min$, since their clocks are shared. For a
+ranked duration $a$, an unranked duration $u$, and block cutoff $z$, the
+mixed pair contributes $\min(z,u)+a\ii[z<u]$. For the lockstep branch
+with preceding clock $p\le a$, it contributes $u$ if $u\le p$, and
+$2\min(a,u)$ otherwise. These formulas include ties.
+
+Adjoin one unranked job to obtain a cohort $T$ of size $m=K+1$. Write its
+sorted durations as $b_1\ge\cdots\ge b_m\ge b_{m+1}=0$ and sum over
+deleting each possible unranked job $j$. For a block of rank $r$ and anchor
+cut $s$ clipped at $m$, split the deletions into $j\le r$, $r<j\le s$,
+and $s<j$. Their costs are bounded respectively by
+$b_{r+1}+b_{s+1}$, $b_r+b_{s+1}$, and $b_j$.
+In the catch-up branch the same bound with $r=s=1$ needs just an
+additional $b_2+b_3$: for $j=1$ the contribution is at most $2b_2$,
+for $j=2,3$ at most $2b_j$, and for $j>3$ exactly $b_j$.
+Thus the weighted mixed bound is a linear function of the sorted cohort.
+
+\paragraph{The prefix inequality.}
+Decompose $b$ into nonnegative multiples of prefixes of ones. On a prefix
+of length $h$, the block row contributes at most
+$s\ii[r\le h]-h\ii[r=h]+h\ii[s<h]$. Unclipping $s$ cannot reduce this
+quantity, since $h\le m$. Including the absent row $r=m$ when $h=m$ cannot
+reduce the sum either. Write $k=\sqrt2$, $s_i=1+\lfloor ki\rfloor$, and
+\[
+ S(h)=\sum_{i=0}^{h-1}\big(s_i-1+h\ii[s_i<h]\big).
+\]
+Using the stated two branches, the mixed prefix bound for $h\ge5$ is
+$S(h)+51/16$. Indeed the two middle shifts each add one, the final block
+shift adds one with probability $13/16$, and the final catch-up correction
+adds two with probability $3/16$. Below $h=5$ use the row formula directly.
+
+For $h\ge13$, the count of $s_i<h$ is at most $(h-1)/k+1$. Therefore
+$S(h)\le k h(h-1)+h-\sum_{i<h}\{ki\}$. The first thirteen fractional
+parts sum to $78k-104$, and every adjacent disjoint pair in the remaining
+tail sums to at least $k-1$. Consequently
+$\sum_{i<h}\{ki\}\ge (3-2k)h+51/16$ for $h\ge13$.
+For $h<13$, evaluate the integer weighted rows using
+$\lfloor ki\rfloor=\lfloor\sqrt{2i^2}\rfloor$ and compare with
+$1393/985\le k$. Hence all prefix bounds are at most
+$k h(h-1)+(2k-2)h$. Summing the layers gives a cohort mixed bound
+$k\sum_{v\ne u\in T}\min(x_u,x_v)+(2k-2)\sum_{u\in T}x_u$.
+\newpage
+\paragraph{Averaging.}
+Each cohort $T$ of size $K+1$ accounts for the $K+1$ distinct choices of
+ranked sample and appended unranked job. After division by
+$\binom nK$, the ordered-pair coefficient from the mixed part is
+$k K(n-K)/(n(n-1))$; the duration coefficient is $(2k-2)(n-K)/n$.
+Adding the within-group pairs gives the displayed competitive factor on the
+unordered-pair part of $\OPT$. The duration coefficient including own service
+is $1+(2k-2)(n-K)/n$, no larger than that factor since $K\le n-1$.
+Shortest-processing-time order realizes the offline optimum.
+A numerical oracle can always provide the corresponding order, so its
+asymptotic lower bound applies unchanged.
+
+\paragraph{What changes.}
+The stronger guarantee no longer requires calibrated duration forecasts,
+even for the longest predicted job. It requires reliable relative order of
+the sampled jobs. It does not give a guarantee at the same factor when ranks
+are wrong, or for scheduling with live arrivals, multiple machines, or
+switching costs. The full-order consistency--robustness trade-offs in
+\cite{bp26,ord26,li26} concern a different information model; the
+comparison here is to the uniform-subset model and rank-only CRRR of
+\cite{bp24}.
+
+\paragraph{Formal verification.}
+The companion Lean development verifies the prefix certificate, mixed-pair
+bounds including equality at a cutoff, exact cohort counting, and the
+finite-batch expected-cost upper bound for the ideal service-clock model.
+The lower bound is a citation to the original mathematical result, not a
+claim of a new formalization of that lower bound.
+
+\begin{thebibliography}{9}
+\bibitem{bp24} Z. Benomar and V. Perchet.
+Non-clairvoyant scheduling with partial predictions.
+ICML 2024, PMLR 235:3506--3538, arXiv:2405.01013.
+\bibitem{bp26} Z. Benomar and V. Perchet.
+Pareto-optimal non-clairvoyant scheduling with predictions.
+arXiv:2610.32503, 2026.
+\bibitem{ord26} Anonymous.
+Ordinal predictions suffice for non-clairvoyant scheduling: closing the gap
+in the consistency--robustness trade-off. OpenReview LXpuTbjZhR, 2026.
+\bibitem{li26} Li et al. Near-optimal consistency--robustness bounds for
+non-clairvoyant scheduling. arXiv:2610.29037, 2026.
+\end{thebibliography}
+\end{document}

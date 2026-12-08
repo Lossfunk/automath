@@ -53,6 +53,8 @@ In the final 23 hours on the two-hour cadence, the preprint archive stayed at 32
 
 **What changed:** for a consequential open question, we kept working on the same barrier across multiple sprints. Lean checks the guarantee; adoption and performance on actual systems remain separate questions. A [shifted-rank companion](preprints/The-sharp-asymptotic-guarantee-for-scheduling-with-partial-exact-predictions-December-8-2026/) then matched the published asymptotic lower bound for exact predictions, using the same finite deletion argument.
 
+The [rank-only extension](preprints/Optimal-partial-predictions-for-scheduling-need-only-give-the-order-December-8-2026/) removed all numerical forecasts while retaining the same sharp asymptotic guarantee. It uses lengths observed after jobs finish, and a single random choice handles the final ranked job. This shows that the extra information needed by the first construction was a property of that construction, not a requirement of the problem.
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.
