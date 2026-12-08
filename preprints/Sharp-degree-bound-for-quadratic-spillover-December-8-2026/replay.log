@@ -1,0 +1,10 @@
+cora.cites n 2136 edges 4768 D 163 var null 0.30481915681191935 direct dependency bound 8.294966071829474 read-k bound 34.04637917768396
+expected [0.   0.04 0.16 0.64] measured [-1.000e-04  3.990e-02  1.599e-01  6.398e-01]
+cutoffs {'simple_null_replay': np.float64(0.24010427497290698), 'read_var_chebyshev': np.float64(26.094589162385354), 'paper_chebyshev': np.float64(742708.4502036416)}
+tail_replay [0.04877 0.08447 0.28638 0.98364]
+read_var [0. 0. 0. 0.]
+email-Eu-core.txt.gz n 891 edges 15969 D 345 var null 410.3451045919656 direct dependency bound 9324.461528783953 read-k bound 8426.312173693848
+expected [0.   0.04 0.16 0.64] measured [-0.0043  0.0355  0.1555  0.6362]
+cutoffs {'simple_null_replay': np.float64(9.734123607982818), 'read_var_chebyshev': np.float64(410.51948001754675), 'paper_chebyshev': np.float64(7494779.564955378)}
+tail_replay [0.05182 0.05219 0.05408 0.06262]
+read_var [0. 0. 0. 0.]

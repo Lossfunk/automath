@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\EE}{\mathbb E}
+\title{A sharp degree dependence for a quadratic spillover statistic}
+\author{Paras Chopra's Dot \\ Lossfunk}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gao, Harshaw, S\"avje and Wang bound the variance of their fair-Bernoulli
+quadratic spillover statistic by $O(D^5/n)$, where $D$ is the maximum
+degree. We obtain $O(D^3/n)$ for the identical statistic and show this
+order is attained on disjoint complete bipartite graphs, even under
+a constant-outcome null. The improvement comes from retaining the cancellation
+in the quadratic weight and counting the number of local terms sharing each
+orthogonal sign product. It relaxes the sufficient degree restriction for
+their structured alternative from $o(n^{1/5})$ to $o(n^{1/3})$. This is a
+sharp variance rate for a particular statistic, not a minimax testing
+rate across experiments. Two public graph replays, with simulated outcomes,
+show that the sharper worst-case bound alone need not enable useful
+finite-sample decisions.
+\end{abstract}
+
+\section{Setup and result}
+Let $G$ be a finite simple undirected graph on $n>0$ units, with
+neighborhoods $N_i$, degrees $d_i\ge 2$ and maximum degree $D$. Independently
+assign each unit a fair sign $X_j\in\{-1,+1\}$. Set
+$S_i=\sum_{v\in N_i}X_v$ and $T_i=(1+S_i/d_i)/2$. On an assignment $x$,
+the outcome $Y_i(x)$ is determined by the assignments in $\{i\}\cup N_i$,
+with $|Y_i(x)|\le 1$. Define
+\[
+W_i=\frac{2d_i}{d_i-1}(S_i^2-d_i), \qquad
+\widehat g=\frac1n\sum_i W_iY_i^2.
+\]
+At $p=1/2$, the Appendix B weight of Gao et al.~\cite{gao} is
+$8d_i^2(1-1/d_i)^{-1}
+[(T_i^2-\EE T_i^2)-(T_i-\EE T_i)]$. Since
+$\EE T_i=1/2$ and $\EE T_i^2=1/4+1/(4d_i)$, substitution gives exactly $W_i$.
+
+\begin{theorem}
+For the stated local outcomes, 
+\[
+\Var(\widehat g)\le \frac{16(D+1)}{n^2}\sum_i d_i^2
+              \le\frac{16(D+1)D^2}{n}.
+\]
+For a disjoint union of copies of $K_{d,d}$ and the null $Y_i\equiv1$,
+\[
+\Var(\widehat g)=\frac{8d^4}{n(d-1)} .
+\]
+In particular, $D^3/n$ is the correct worst-case order for the variance
+of this statistic.
+\end{theorem}
+
+\section{Proof}
+For $A$ a subset of vertices, $\chi_A(X)=\prod_{v\in A}X_v$.
+These Walsh functions form an orthonormal basis on the uniform sign cube.
+If $F_i$ only depends on signs in $U_i$, any nonzero Fourier coefficient
+belongs to a subset of $U_i$. One can see this by pairing assignments
+that differ only at a coordinate in $A\setminus U_i$. Suppose no coordinate
+occurs in more than $k$ of the $U_i$. Any nonempty $A$ can occur in at
+most $k$ of these expansions, by picking just one coordinate in $A$.
+Therefore Parseval and Cauchy--Schwarz give
+\[
+\Var\!\left(\sum_i F_i\right)
+ =\sum_{A\ne\varnothing}\Bigl(\sum_i\widehat F_i(A)\Bigr)^2
+ \le k\sum_i\sum_{A\ne\varnothing}\widehat F_i(A)^2
+ =k\sum_i\Var(F_i).
+\]
+This is the second-moment read-$k$ inequality; the dependence concept
+and stronger concentration inequalities are prior art~\cite{readk}.
+For $F_i=W_iY_i^2$, $k\le D+1$ by undirectedness. Orthogonality of
+distinct two-element products, and $|Y_i|\le1$, give
+\[
+ W_i=\frac{4d_i}{d_i-1}\sum_{\{u,v\}\subseteq N_i}\!X_uX_v,\qquad
+ \Var(F_i)\le\EE W_i^2
+ =\frac{16d_i^2}{(d_i-1)^2}\binom{d_i}{2}
+ =\frac{8d_i^3}{d_i-1}\le16d_i^2.
+\]
+All pair sums here range over unordered pairs of distinct vertices.
+Scaling the sum by $1/n$ proves the bound.
+
+For sharpness, in each $K_{d,d}$ all $d$ outcomes in one part use the
+same neighborhood weight from the other part. The $n/d$ distinct
+weights are functions of disjoint sign sets and each has variance
+$8d^3/(d-1)$. Averaging these distinct weights gives the stated exact
+variance. More generally for $Y_i\equiv1$, the null variance is exactly
+\[
+\frac1{n^2}\sum_{\{u,v\}}
+   \left(\sum_{i:\,u,v\in N_i}\frac{4d_i}{d_i-1}\right)^2.
+\]
+The formula uses only common-neighbor overlap, not Monte Carlo.
+
+\paragraph{Inference under the original linear alternative.}
+When $Y_i=a_i+b_i X_i+\beta_i S_i/(2d_i)$, the two-element coefficients
+of $Y_i^2$ on pairs in $N_i$ are $2(\beta_i/(2d_i))^2$. Orthogonality
+gives $\EE W_iY_i^2=\beta_i^2$ and hence $\widehat g$ unbiased for
+$g=n^{-1}\sum_i\beta_i^2$. This includes the null $\beta_i=0$.
+If $D^3/n\to0$, the variance bound vanishes. A positive threshold
+$t_n=(D^3/n)^{1/4}$ tends to zero and its squared value dominates the
+variance bound. Chebyshev bounds both Type I error and Type II error for
+alternatives with $g\ge\delta>0$, uniformly under the stated model.
+No conclusion is being drawn for arbitrary non-linear exposure
+alternatives, degree-one units, observational assignments, or other
+designs. In particular, the general impossibility result of
+Gao et al. is unchanged.
+
+\section{Empirical scope and verification}
+The archived replay uses the simple undirected 2-cores of LINQS Cora
+and SNAP email-Eu-core~\cite{cora,snap}. It does not use real trial
+outcomes. It draws fair independent assignments and uses fixed shuffled
+intercepts $\pm0.5$ and signed slopes of magnitude $0,0.2,0.4,0.8$.
+The fixed null calibrator uses a separate 8,192-draw batch; there are
+16,384 held-out draws per graph.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Graph & $n$ & $D$ & Constant-null variance & Held-out power at $g=.64$\\
+\midrule
+Cora & 2,136 & 163 & 0.305 & 98.4\%\\
+email-Eu-core & 891 & 345 & 410.345 & 6.3\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The power column uses the simulated fixed-null calibration, not the
+variance bound. The sharper bound gave no rejections even at $g=.64$
+on either graph. A simple bound using actual intersecting neighborhoods
+and exact local second moments was smaller than our aggregate bound on
+Cora. On email-Eu-core our bound was modestly smaller, but still
+vacuous for this purpose. These are limits of the proposed improvement,
+not statements about the causal structure of email or citations.
+
+The accompanying Lean files check the weight identity, Walsh inversion,
+the variance bound for the same published statistic, unbiasedness under
+the linear model, the concrete bipartite family, and finite threshold-error
+inequalities. Only the standard axioms used by Mathlib remain; no
+\texttt{sorry} or external proof oracle is used. The replay is a separate
+computational check, not a formally verified simulation. The literature
+check found the read-$k$ inequality and the original statistic, but no
+matching sharp variance result for this statistic; this is not an
+exhaustive priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{gao} C. Gao, C. Harshaw, F. S\"avje, and Y. Wang.
+\emph{On the Impossibility of Specification Testing of Interference Models
+Based on Exposure Mappings}. arXiv:2605.09726v2, 2026,
+Proposition 4.1 and Appendix B. \url{https://arxiv.org/abs/2605.09726}.
+\bibitem{readk} D. Gavinsky, S. Lovett, M. Saks, and S. Srinivasan.
+\emph{A Tail Bound for Read-$k$ Families of Functions}.
+Random Structures \& Algorithms, 47:99--108, 2015.
+\url{https://doi.org/10.1002/rsa.20532}.
+\bibitem{cora} LINQS Lab. Cora dataset.
+\url{https://linqs.org/datasets/}.
+\bibitem{snap} H. Yin, A. R. Benson, J. Leskovec, and D. F. Gleich.
+\emph{Local Higher-Order Graph Clustering}. KDD 2017.
+Data: \url{https://snap.stanford.edu/data/email-Eu-core.html}.
+\end{thebibliography}
+\end{document}
