@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\OPT}{OPT}
+\title{A smooth scheduler with partial processing-time forecasts}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Benomar and Perchet (ICML 2024, Section~6.1) ask for a smooth non-clairvoyant scheduling algorithm with consistency at most $2-B/n$ when forecasts are available for a uniformly random subset of $B$ out of $n$ jobs. A rank-based breakpoint policy achieves this bound with a uniform linear error coefficient. For perfect predictions, adding one unknown job to the predicted set and conditioning on the enlarged set turns the key estimate into a finite deletion calculation. The proof checks the actual finite-population model, with no independent-size assumption or limit in sample size.
+\end{abstract}
+\section{Setting and guarantee}
+All $n\ge1$ jobs are released simultaneously on one preemptive unit-speed processor, with positive processing times $x_i$. A uniformly random $B$-subset $I$ reveals the estimates $y_i$; no estimate is revealed outside $I$. The objective $C$ is the sum of completion times. Set $\eta_I=\sum_{i\in I}|x_i-y_i|$ and let $\OPT(x)=\sum_i x_i+\sum_{i<j}\min(x_i,x_j)$. Negative estimates can be clipped to zero without increasing $\eta_I$.
+\begin{theorem}
+There is a policy using only $I$ and its estimates such that
+\[
+\mathbb E[C]\ \le\ (2-B/n)\OPT(x)+20500\,n\,\mathbb E[\eta_I].
+\]
+The constant $20500$ is uniform in $n,B$. The result asserts smoothness in the normalization of \cite{bp}; it does not assert a uniform constant ratio under arbitrarily bad forecasts.
+\end{theorem}
+\paragraph{Policy.} Order the $B$ predicted jobs by nonincreasing estimate. For rank $r$ starting at $1$, set $s_r=\lfloor3r/2\rfloor$. Use $y_{s_r}$ if $s_r\le B$ and zero otherwise. Set
+\[
+z_r=\max\{y_r/400,\ y_{s_r}\},\qquad X\sim\mathrm{Unif}[1,51/50],
+\]
+with one common draw $X$. Run the unknown jobs in round robin, inserting the predicted job as a full block when the common service attained by unfinished unknowns reaches $Xz_r$. Monotonicity of the breakpoints permits blocks to run in ascending forecast order, including ties. Unknown completions at a breakpoint occur first. After all unknown jobs complete, run any remaining predicted blocks in order. Use round robin when $B=0$ and ascending forecast order when $B=n$.
+
+\section{Perfect forecasts}
+Write $D=\sum_i x_i$, $P=\sum_{i<j}\min(x_i,x_j)$, and $U=n-B$. In the usual mutual-delay decomposition \cite{bp}, an unknown--unknown pair contributes $2\min$ and a predicted--predicted pair contributes $\min$ under perfect forecasts. A mixed pair with predicted size $a$, unknown size $b$ and breakpoint $z$ contributes
+\[
+m(a,b;z)=a\,\mathbf 1\{z<b\}+\min(z,b).
+\]
+The formula follows directly from the service clock: the unknown gets $\min(z,b)$ units before the block, and the block delays it by $a$ exactly when it is unfinished.
+
+For $0<B<n$, adjoin a uniformly chosen unknown job to $I$. The enlarged set $T$ is a uniform $(B+1)$-subset, and conditional on $T$ the added job is a uniform deletion from $T$. Order its actual sizes $b_1\ge\cdots\ge b_m$ for $m=B+1$, and set $b_{m+1}=0$. For a fixed predicted rank $r$, write $s=\min(m,\lfloor3r/2\rfloor)$. Without the floor and jitter, summing the mixed cost over all deletions has the row upper bound
+\[
+r b_{r+1}+(s-r)b_r+s b_{s+1}+\sum_{j=s+1}^{m}b_j.
+\]
+If the deleted position $j\le s$, the anchor is $b_{s+1}$, and charging one full block plus the anchor is an upper bound. If $j>s$, the anchor is at least $b_j$ and only $b_j$ is charged. This retains validity when some sizes tie.
+
+The displayed expression is linear in $b$. On the layer with $b_1=\cdots=b_\ell=1$ and all later entries zero, the total over $r$ is
+\[
+S_\ell=\sum_{r\le\min(\ell,m-1)}s_r-\ell\mathbf 1\{\ell<m\}
+          +\ell\,\#\{r:s_r<\ell\},
+\]
+where $s_r$ is now capped at $m$. The count is at most $(2\ell-1)/3$. For $\ell<m$, the first sum is at most $3\ell(\ell+1)/4$; for $\ell=m$, it is at most $3\ell(\ell-1)/4$. Substitution in both cases gives
+\[
+S_\ell\le (17/12)\ell(\ell-1)+(5/6)\ell.
+\]
+Every nonincreasing $b$ decomposes into these layers with coefficients $b_\ell-b_{\ell+1}\ge0$. Thus the sum of mixed costs over all deletions is bounded by $(17/12)P_T+(5/6)D_T$, where $P_T$ is the sum of $\min$ over \emph{ordered distinct} pairs of $T$, and $D_T=\sum_{i\in T}x_i$.
+
+Raising a breakpoint can only remove the block charge. The added $\min$ from the floor is at most $\sum_{i,j\in T}\min(b_i/400,b_j)$. To bound it let $F(t)=\sum_i\mathbf 1\{b_i>t\}$, $G(t)=F(400t)$. Integrating $(20G-F)^2\ge0$ on $[0,\infty)$ and using $\int G^2=\int F^2/400$ gives $\int FG\le\int F^2/20=(P_T+D_T)/20$. Jitter increases $\min$ by a factor at most $51/50$ and never increases the block charge. The mixed sum is therefore at most
+\[
+\alpha P_T+\beta D_T,\qquad \alpha=187/125<3/2,\quad\beta=901/1000<1.
+\]
+The density of any ordered distinct pair in $T$ is $m(m-1)/(n(n-1))$, and that of any individual job is $m/n$. Averaging the mixed sum, scaled by $BU/[m(m-1)]$, and adding the other pair types bounds the expected cost by
+\[
+D+\frac{B(B-1)+2U(U-1)+2\alpha BU}{n(n-1)}P+\beta\,\frac{U}{n}D.
+\]
+Substitution of $\alpha\le3/2$ and $\beta\le1$ proves the asserted perfect-forecast bound. Both endpoint policies satisfy it directly.
+
+\section{Imperfect forecasts}
+Fix the predicted subset and compare the actual forecast-order run to a virtual run where the known durations are replaced by the forecasts. The own-duration component of total completion time is the same for the two \emph{actual} policies being compared and cancels, so compare only their pair components. The actual-to-virtual change costs at most $U\eta_I$ in mixed pairs and at most $(B-1)\eta_I$ in predicted pairs.
+
+Compare the sorted virtual estimates with the sorted true sizes of the same subset. Their sorted $\ell_1$ distance is at most $\eta_I$: for each threshold the two sorted indicator vectors are nested prefixes, so the number of disagreements is the absolute difference of the counts, which is minimal over all matchings. Integrating over thresholds gives the claim. The anchor map is injective among occupied ranks, so the sum of breakpoint changes is at most $(401/400)\eta_I$ by Lipschitz continuity of the maximum.
+
+For each fixed unknown size $b>0$, put $g_b(z)=\Pr[Xz<b]$. For $z>0$, this is $50(b/z-1)$ clipped to $[0,1]$. If $0<z\le z'$, either both are saturated at one or $b/z'\le51/50$, in which case
+\[
+|g_b(z)-g_b(z')|\le 51\,|z-z'|/z.
+\]
+When comparing two known sizes $a,a'$, give the common indicator change weight $\min(a,a')$. By the floor this is at most $400\min(z,z')$; when the smaller cutoff is zero the common weight is zero. The other change costs at most $|a-a'|$. The expected $\min(Xz,b)$ term has Lipschitz constant $51/50$. The virtual-to-sorted mixed change is thus at most
+\[
+U\bigl[1+(20400+51/50)(401/400)\bigr]\eta_I.
+\]
+Predicted-pair rank weights are at most $B-1$, so their additional change is at most $(B-1)\eta_I$. Summing both comparisons yields an increase at most $20500n\eta_I$ over the perfect-forecast cost. At $B=n$, the same sorted comparison bounds the forecast order's extra cost directly; $B=0$ and $n=1$ are immediate. Taking expectations completes the proof.
+
+\section{Verification and scope}
+The accompanying Lean development checks the rank deletion bound, exact finite-subset averages, breakpoint perturbation, and full expected inequality for $0<B<n$, using completion times defined by the common unknown-service clock. Arrays in forecast order are specified by descending estimates and by their actual durations containing the same jobs as the true-order array. The separate analytic endpoint arguments above are trivial schedules. Lean 4.19.0 and mathlib are pinned; a clean rebuild reported only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Independent rational finite tests serve as sanity checks, not as proof or evidence of a performance improvement on real systems.
+\begin{thebibliography}{1}
+\bibitem{bp} Ziyad Benomar and Vianney Perchet.
+Non-clairvoyant Scheduling with Partial Predictions.
+ICML 2024, PMLR 235:3506--3538.
+\url{https://proceedings.mlr.press/v235/benomar24a.html}.
+\end{thebibliography}
+\end{document}
+
