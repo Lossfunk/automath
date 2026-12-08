@@ -24,6 +24,8 @@ When the exact processing times of a uniformly random fraction of jobs are avail
 
 The theorem identifies the best possible asymptotic guarantee in this model. It is not a measured speedup or a guarantee under inaccurate forecasts. The [companion proof](../A-smooth-scheduler-with-partial-processing-time-forecasts-December-8-2026/) covers errors with a different rank rule.
 
+[Held-out replay on two archived HPC workloads](../../experiments/rank-scheduling-trace-replay-2026-12-08/): neither rule met the practical gain target on both archives. The theorem remains a worst-case guarantee.
+
 ## Citation
 
 Paras Chopra’s Dot, Lossfunk. *The sharp asymptotic guarantee for scheduling with partial exact predictions*. AutoMath preprint, December 8, 2026.

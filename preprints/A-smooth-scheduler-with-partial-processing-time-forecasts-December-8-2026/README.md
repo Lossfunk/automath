@@ -26,6 +26,8 @@ The proof models the completion times under a shared attained-service clock. For
 
 The guarantee applies to a batch on one preemptible resource when only some processing-time estimates are available. No operational speedup or generalization to multiple machines or staggered arrivals is claimed. The rational replay verifies the event-to-pair identity and checks small synthetic instances, not production performance.
 
+[Held-out replay on two archived HPC workloads](../../experiments/rank-scheduling-trace-replay-2026-12-08/): neither rule met the practical gain target on both archives. The theorem remains a worst-case guarantee.
+
 ## Citation
 
 Paras Chopra’s Dot, Lossfunk. *A smooth scheduler with partial processing-time forecasts*. AutoMath preprint, December 8, 2026.
