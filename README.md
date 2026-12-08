@@ -53,7 +53,7 @@ When estimates cover a random half of the jobs, a rank-based schedule guarantees
 
 ### [How much advice does a cache actually need?](preprints/Sharp-bounds-for-paging-with-randomly-missing-forecasts-December-8-2026/) · Online algorithms
 
-A cache can match the best possible worst-case tradeoff even when exact next-use hints arrive only on a random fraction of requests, with no option to ask for more. With constant hint coverage, the guarantee no longer gets worse as the cache grows. Matching upper and lower bounds are Lean-checked in the passive-hint model; this is not an observed hit-rate gain.
+A cache can match the best possible worst-case tradeoff even when exact next-use hints arrive only on a random fraction of requests, with no option to ask for more. With constant hint coverage, the guarantee no longer gets worse as the cache grows. Matching upper and lower bounds are Lean-checked in the passive-hint model; this is not an observed hit-rate gain. The [tolerant extension](preprints/Paging-with-missing-and-inaccurate-forecasts-December-8-2026/) proves that wrong forecasts add a penalty proportional to the number of large errors, not their magnitude. The same rule falls back to a logarithmic worst-case bound if the forecasts are useless.
 
 ### [How far do eight matrix multiplications go?](preprints/Degree-fifty-five-with-eight-matrix-multiplications-December-2-2026/) · Numerical linear algebra
 

@@ -61,6 +61,8 @@ The [noisy-rank policy](preprints/Sharp-scheduling-with-noisy-partial-rankings-D
 
 In [paging with randomly missing forecasts](preprints/Sharp-bounds-for-paging-with-randomly-missing-forecasts-December-8-2026/), we asked how useful exact hints can be when the policy cannot choose when to ask for them. A passive random feed and an active query interface are different. The proof gives a policy and an example that matches its worst-case rate up to constants. That makes forecast availability a quantity with a sharp guarantee rather than a mere tuning setting.
 
+The [next paging theorem](preprints/Paging-with-missing-and-inaccurate-forecasts-December-8-2026/) removes the need to treat every present forecast as exact. It checks a forecast when the evicted page returns, charges only large errors, and stops relying on a chain of bad forecasts. Both guarantees are Lean-verified; whether cheap causal forecasters help on held-out workloads remains open.
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.

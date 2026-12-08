@@ -1,0 +1,51 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'AutoMath.PassivePaging.stale_candidate_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Offline.lean:26:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'AutoMath.PassivePaging.adjacent_clean_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoMath.PassivePaging.global_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceIndex.lean:78:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'MixedPaging.bernoulli_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.quarter_good' depends on axioms: [propext, Quot.sound]
+'MixedPaging.capped_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.geometric_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.early_greedy_is_wrong' depends on axioms: [propext, Quot.sound]
+'MixedPaging.surviving_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.deficit_controls_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.uniform_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.switch_capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.local_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.causal_early_return' depends on axioms: [propext, Quot.sound]
+'MixedPaging.maxReport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.finite_run_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.holesCredit_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.holesCredit_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.validTape_of_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.fixed_tape_paging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.clean_start_fixed_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.branch_spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.rankSafe_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.rankSafe_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.cutoff_linear_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.expected_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.deficit_if_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.dyadic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixBound.lean:20:6: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'MixedPaging.stopped_suffix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.mixed_phase_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.tolerant_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.cutoff_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.wrong_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.suffix_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPaging.robust_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Robust.lean:47:30: warning: unused variable `hquota`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Robust.lean:48:5: warning: unused variable `hsafe`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'MixedPaging.robust_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Global.lean:82:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'MixedPaging.both_trace_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
