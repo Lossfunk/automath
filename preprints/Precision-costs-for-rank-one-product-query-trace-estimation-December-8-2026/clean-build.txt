@@ -1,0 +1,14 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b
+'NoisyProduct.cap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyProduct.noisyOracle_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyProduct.precision_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyProduct.exact_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyProduct.robust_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upper.lean:80:13: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Upper.lean:147:75: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'NoisyProduct.precision_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyProduct.high_precision_one_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyProduct.coarse_precision_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

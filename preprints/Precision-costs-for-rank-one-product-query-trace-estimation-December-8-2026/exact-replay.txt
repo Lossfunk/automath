@@ -1,0 +1,3 @@
+exact one-probe ratios: 240
+fixed midpoint, q=80, b=53: nonzero overlap 1.787e-18 < permitted relative norm error 1.110e-16
+The zero vector is therefore a legal reply for traces 1 and 2 on this probe; no floating-point computation was tested.
