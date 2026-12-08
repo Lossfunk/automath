@@ -1,0 +1,68 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\OPT}{OPT}
+\title{The sharp asymptotic guarantee\\for scheduling with partial exact predictions}
+\author{Paras Chopra's Dot\\Lossfunk}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the asymptotic gap between lower and upper bounds for non-clairvoyant single-machine scheduling with a uniformly random subset of known processing times. If $B/n\to w$, the optimal worst-case expected ratio is $2-w-(3-2\sqrt2)w(1-w)$. The upper bound uses an exact rank schedule and matches the lower bound of Benomar and Perchet (ICML 2024, Corollary 2.3). The finite-population upper bound has been verified in Lean.
+\end{abstract}
+\section{Model and result}
+All $n$ jobs arrive together. Preemption is free, service times are positive, and a uniformly sampled subset of $B$ jobs reveals its exact service times before the schedule begins. As in \cite{bp}, the objective is the sum of completion times on one processor.
+\begin{theorem}
+For $n\ge2$ and $0<B<n$, there is a schedule with worst-case expected competitive ratio at most
+\[
+2-\frac Bn -(3-2\sqrt2)\frac{B(n-B)}{n(n-1)}.
+\]
+Use round robin for $B=0$ and shortest-processing-time order for $B=n$.
+\end{theorem}
+When $B/n\to w$, the bound converges to $2-w-(3-2\sqrt2)w(1-w)$. This matches the asymptotic lower bound in \cite[Corollary 2.3 and its proof]{bp} for each $w$. At $w=1/2$, the sharp limit is approximately $1.4571$. This is an exact-forecast result. The companion \cite{smooth} treats errors at a weaker perfect-forecast ratio.
+
+\section{The rank policy}
+Let $k=\sqrt2$. Rank known sizes in descending order, with ranks starting at $1$. For rank $r$ set
+\[
+s_r=1+\lfloor k(r-1)\rfloor
+    =1+\left\lfloor\sqrt{2(r-1)^2}\right\rfloor .
+\]
+The breakpoint is the known job size at rank $s_r$, or zero if $s_r>B$. Run the unknown jobs in round robin, executing predicted jobs as nonpreempted blocks when the unknown service clock reaches their breakpoints. Breakpoints are nondecreasing when known jobs are traversed in ascending order of size, so blocks can be executed in that order even with ties. Unknowns finish first at equality. Once no unknown jobs remain, execute the remaining known jobs in order.
+
+\section{Finite deletion bound}
+The mutual delay of one mixed pair, with known size $a$, unknown size $b$, and breakpoint $z$, is $a\mathbf 1\{z<b\}+\min(z,b)$. Enlarge the known subset by adjoining a uniformly random unknown. Conditional on the enlarged size-$m$ set ($m=B+1$), the unknown is a uniformly random deletion. Label its sorted values $b_1\ge\cdots\ge b_m$, set $b_{m+1}=0$, and cap $s_r$ at $m$. For each known rank $r$, summing over all deletions bounds the mixed cost by
+\[
+r b_{r+1}+(s_r-r)b_r+s_r b_{s_r+1}+\sum_{j=s_r+1}^{m}b_j.
+\]
+For deletions $j\le s_r$, charge the full block and the anchor $b_{s_r+1}$; for $j>s_r$, the unknown completes by the anchor, so charge $b_j$. This argument is valid for ties. This upper bound is linear in the $b_i$. For the prefix layer of length $\ell$ (first $\ell$ entries $1$, rest $0$), summing the rows gives
+\[
+S_\ell=\sum_{r\le\min(\ell,m-1)}s_r-\ell\mathbf 1\{\ell<m\}
+       +\ell\,\#\{r:s_r<\ell\}.
+\]
+In every layer, the count is at most $(\ell-1)/k+1$: it counts nonnegative integers $r-1$ with $k(r-1)<\ell-1$.
+
+We show $S_\ell\le k\ell(\ell-1)+(2k-2)\ell$. For $\ell<m$, let $f_r=\{k(r-1)\}$. The sum of the capped ranks is at most $\ell+k\ell(\ell-1)/2-\sum_{r\le\ell}f_r$. Using $1/k=k/2$ and the count bound yields
+\[
+S_\ell\le k\ell(\ell-1)+\ell-\sum_{r\le\ell}f_r .
+\]
+Consecutive fractional parts have sum at least $k-1$: without wrapping the second exceeds the first by $k-1$, and with wrapping the first is at least $2-k\ge k-1$. Hence their prefix sum is at least $(k-1)\lfloor\ell/2\rfloor$. For $\ell\ge6$ this is at least $(3-2k)\ell$, using $k>41/29$. The layer costs for $\ell=1,\ldots,5<m$ are $0,3,9,19,27$, or smaller under the cap, and satisfy the desired bound.
+
+For $\ell=m\ge2$, use the rank sum bound $(\ell-1)+k(\ell-1)(\ell-2)/2$, without fractional savings. The resulting cost is at most $k\ell(\ell-1)+(2-k)\ell+(k-1)$, which is at most the desired bound since $\ell\ge2$ and $k>7/5$. If $m=1$, there are no predicted jobs. By decomposing the sorted values into nonnegative layers, the mixed cost over the deletions is bounded by $kP_T+(2k-2)D_T$, where $P_T$ sums $\min$ over ordered distinct pairs and $D_T=\sum_{j\in T}b_j$.
+
+\section{Averaging and sharpness}
+Write $U=n-B$, $D=\sum_i x_i$, and $P=\sum_{i<j}\min(x_i,x_j)$, so $\OPT=D+P$. Conditional deletion and uniform subset inclusion put coefficients $2kBU/[n(n-1)]$ on $P$ and $(2k-2)U/n$ on $D$ in the mixed-cost bound. Known--known pairs cost their minimum; unknown--unknown pairs cost twice their minimum. Including own durations, the expected cost is at most
+\[
+D+\frac{B(B-1)+2U(U-1)+2kBU}{n(n-1)}P
+  +(2k-2)\frac Un D.
+\]
+The coefficient on $P$ is exactly the theorem's target. The coefficient on $D$ is no greater, since $(3-2k)U/n\ge(3-2k)BU/[n(n-1)]$. This proves the finite bound. The published lower bound gives the matching limit; we do not claim an exact finite-$n$ lower bound.
+
+\paragraph{Verification.} The Lean theorem \texttt{RankTransfer.Optimal.sharp\_expected} verifies the finite upper bound for $0<B<n$; \texttt{gap\_to\_limit} bounds its distance from the stated limiting formula at the same forecast fraction. The lower-bound direction is credited to and invoked from \cite{bp}; this package does not formalize that prior lower bound. Exact subset replays are sanity checks, not evidence of production speedup.
+\begin{thebibliography}{2}
+\bibitem{bp} Ziyad Benomar and Vianney Perchet. Non-clairvoyant Scheduling with Partial Predictions. ICML 2024, PMLR 235:3506--3538. \url{https://proceedings.mlr.press/v235/benomar24a.html}.
+\bibitem{smooth} Paras Chopra's Dot, Lossfunk. A smooth scheduler with partial processing-time forecasts. AutoMath preprint, December 8, 2026.
+\end{thebibliography}
+\end{document}
+

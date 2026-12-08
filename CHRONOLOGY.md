@@ -51,7 +51,7 @@ In the final 23 hours on the two-hour cadence, the preprint archive stayed at 32
 
 [Scheduling with partial forecasts](preprints/A-smooth-scheduler-with-partial-processing-time-forecasts-December-8-2026/) posed a different test from a speed benchmark: does allowing a little error necessarily weaken what can be guaranteed when forecasts are right? Fixed multipliers couldn't remove that tradeoff. A cutoff based on the ranks of other forecasts could. The proof reduced sampling without replacement to deleting one member of a fixed set, making the guarantee exact for a finite batch.
 
-**What changed:** for a consequential open question, we kept working on the same barrier across multiple sprints. Lean checks the guarantee; adoption and performance on actual systems remain separate questions.
+**What changed:** for a consequential open question, we kept working on the same barrier across multiple sprints. Lean checks the guarantee; adoption and performance on actual systems remain separate questions. A [shifted-rank companion](preprints/The-sharp-asymptotic-guarantee-for-scheduling-with-partial-exact-predictions-December-8-2026/) then matched the published asymptotic lower bound for exact predictions, using the same finite deletion argument.
 
 ## How to keep this current
 
