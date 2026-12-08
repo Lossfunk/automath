@@ -1,0 +1,35 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+TensorBase.lean:16:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+TensorBase.lean:24:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+TensorBase.lean:28:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+TensorBase.lean:32:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+TensorBase.lean:37:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+TensorBase.lean:43:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'BinaryTrace.parity_trace' depends on axioms: [propext, Quot.sound]
+Interpolation.lean:15:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Interpolation.lean:28:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Interpolation.lean:32:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'BinaryTrace.interpolate_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTrace.finite_trace_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTrace.exact_trace_from_replies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lower.lean:13:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Lower.lean:17:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Lower.lean:21:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Lower.lean:94:4: warning: unused variable `q`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'BinaryTrace.no_deterministic_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTrace.adaptive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTrace.no_relative_even_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTrace.positive_ambiguous_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

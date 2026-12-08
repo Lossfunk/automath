@@ -63,6 +63,10 @@ In [paging with randomly missing forecasts](preprints/Sharp-bounds-for-paging-wi
 
 The [next paging theorem](preprints/Paging-with-missing-and-inaccurate-forecasts-December-8-2026/) removes the need to treat every present forecast as exact. It checks a forecast when the evicted page returns, charges only large errors, and stops relying on a chain of bad forecasts. Both guarantees are Lean-verified; whether cheap causal forecasters help on held-out workloads remains open.
 
+## December 8: find the symmetry that changes the query count
+
+The [binary trace result](preprints/Sharp-deterministic-trace-estimation-for-binary-matrices-December-8-2026/) isolates which blocks must match for two parity probes to recover an exact trace. The number of responses drops from an exponential deterministic worst case without the promise to a sharp linear number under it. The proof distinguishes an expensive query from elapsed runtime and unrestricted inputs from the verified structural class.
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.
