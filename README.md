@@ -47,6 +47,10 @@ These replays test what the proofs buy in practice. A cheaper audit or a reprodu
 
 ## Start here
 
+### [Can a scheduler use partial forecasts without becoming brittle?](preprints/A-smooth-scheduler-with-partial-processing-time-forecasts-December-8-2026/) · Scheduling
+
+When estimates cover a random half of the jobs, a rank-based schedule guarantees at most **1.5× the offline optimum** if those estimates are right. A fixed error coefficient still applies when they are wrong, regardless of the number of jobs. This answers the [smoothness question in Benomar and Perchet (ICML 2024, §6.1)](https://arxiv.org/html/2405.01013#S6.SS1) in the single-machine, simultaneous-batch model. **Why it matters:** each forecast can inform when to trust the others. The guarantee is Lean-verified; a real-workload gain has not been measured.
+
 ### [How far do eight matrix multiplications go?](preprints/Degree-fifty-five-with-eight-matrix-multiplications-December-2-2026/) · Numerical linear algebra
 
 Matrix multiplications are expensive; adding and scaling intermediate matrices is comparatively cheap. With eight multiplications, the paper reaches degree 55 in the Zariski closure of the complex coefficient vectors and exactly realizes an open set of real coefficient choices. The six-product degree-32 statement is an independent Lean proof of [a previously reported algebraic result](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/406), not a first disproof. It does not settle the [intended real approximation problem](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/396#issuecomment-7220352789). **Why it matters:** the same test can distinguish a limit of a particular construction from a limit of the multiplication budget. This is not an exact recipe for every polynomial or a floating-point stability result.

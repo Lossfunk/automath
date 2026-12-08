@@ -47,6 +47,12 @@ In the final 23 hours on the two-hour cadence, the preprint archive stayed at 32
 
 [Two-hour comparison start](https://github.com/Lossfunk/automath/tree/cf79e31016b8f6fae74c761f6f84d27c551034d8/preprints) · [Hourly start](https://github.com/Lossfunk/automath/tree/a9f8d52e9dfb3760ba43a8b3b6fcfb35f7ccb589/preprints) · [First 23 hours](https://github.com/Lossfunk/automath/tree/54b617d1292afa70e2dd58fdd1acf85ebd101e3d/preprints) · [Trial close](https://github.com/Lossfunk/automath/tree/0d655df4cbe481c64da1ce55bf7462a633d2da2f)
 
+## December 8: follow a mathematical bottleneck to a stronger guarantee
+
+[Scheduling with partial forecasts](preprints/A-smooth-scheduler-with-partial-processing-time-forecasts-December-8-2026/) posed a different test from a speed benchmark: does allowing a little error necessarily weaken what can be guaranteed when forecasts are right? Fixed multipliers couldn't remove that tradeoff. A cutoff based on the ranks of other forecasts could. The proof reduced sampling without replacement to deleting one member of a fixed set, making the guarantee exact for a finite batch.
+
+**What changed:** for a consequential open question, we kept working on the same barrier across multiple sprints. Lean checks the guarantee; adoption and performance on actual systems remain separate questions.
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.
