@@ -67,6 +67,8 @@ The [next paging theorem](preprints/Paging-with-missing-and-inaccurate-forecasts
 
 The [binary trace result](preprints/Sharp-deterministic-trace-estimation-for-binary-matrices-December-8-2026/) isolates which blocks must match for two parity probes to recover an exact trace. The number of responses drops from an exponential deterministic worst case without the promise to a sharp linear number under it. The proof distinguishes an expensive query from elapsed runtime and unrestricted inputs from the verified structural class.
 
+The [next step](preprints/Exact-recovery-of-hidden-diagonal-plus-low-rank-matrices-December-8-2026/) cancels an unknown diagonal by taking differences of consecutive replies, then uses a rank-preserving sketch from coding theory. It recovers the entire matrix, not just the trace, with a query count that depends on the rank of the remaining correction, not on dimension. A finite-field replay checked every entry; stable performance on approximate real operators is not established.
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.

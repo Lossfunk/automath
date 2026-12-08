@@ -1,0 +1,4 @@
+exact fixtures: 105
+N=1024, r=3: 7 queries, 1024 coordinate queries, 1048576 entries match
+N=4096, r=2: 5 queries, 4096 coordinate queries, 16777216 entries match
+bad-seed control nonzero trace: 2420

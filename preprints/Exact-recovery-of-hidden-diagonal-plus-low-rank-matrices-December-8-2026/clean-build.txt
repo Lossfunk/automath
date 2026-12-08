@@ -1,0 +1,54 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b
+Core.lean:15:0: warning: automatically included section variable(s) unused in theorem 'CommProbe.simulate':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Core.lean:23:0: warning: automatically included section variable(s) unused in theorem 'CommProbe.displacement_skew':
+  [Fintype I]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Core.lean:30:0: warning: automatically included section variable(s) unused in theorem 'CommProbe.from_skew_span':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'CommProbe.transcript_identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Structure.lean:11:0: warning: automatically included section variable(s) unused in theorem 'CommProbe.displacement_factor':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Structure.lean:43:0: warning: automatically included section variable(s) unused in theorem 'CommProbe.bad_span_count':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Echelon.lean:14:0: warning: automatically included section variable(s) unused in theorem 'CommProbe.pivot_spec':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Echelon.lean:68:10: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Recovery.lean:8:0: warning: automatically included section variable(s) unused in theorem 'CommProbe.column_in_image':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Recovery.lean:12:0: warning: automatically included section variable(s) unused in theorem 'CommProbe.image_transpose_skew':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Recovery.lean:62:0: warning: automatically included section variable(s) unused in theorem 'CommProbe.trajectory_prefix':
+  [Fintype I]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'CommProbe.trajectory_is_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommProbe.exact_binary_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
