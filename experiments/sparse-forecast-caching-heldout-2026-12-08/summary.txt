@@ -1,0 +1,36 @@
+brightkite 62
+active       ('active', 2, 0, 4, 10)          val= 10221.8 test= 10410.2/52500 p95win= 21.41% calls=  8.17% out=  0.00%
+full_price   ('guard', 2, 0, 0, 100)          val=  9152.6 test=  9314.6/52500 p95win= 19.34% calls=100.00% out=  0.00%
+no_advice    ('lfu', 0, 0, 8, 10)             val=  9058.0 test=  9251.0/52500 p95win= 18.89% calls=  0.00% out=  0.00%
+offline      ('belady', 0, 0, 0, 10)          val=  7555.0 test=  7716.0/52500 p95win= 15.82% calls=  0.00% out=  0.00%
+oracle10     ('oracle', 0, 0, 0, 10)          val= 10401.0 test= 10577.6/52500 p95win= 21.73% calls= 10.01% out=  0.00%
+oracle100    ('oracle', 0, 0, 0, 100)         val=  7555.0 test=  7716.0/52500 p95win= 15.82% calls=100.00% out=  0.00%
+ours_exact10 ('ours_exact', 0, 0, 0, 10)      val= 10252.6 test= 10504.8/52500 p95win= 21.64% calls= 10.01% out=  0.00%
+ours_exact100 ('ours_exact', 0, 0, 0, 100)     val=  9436.0 test=  9617.0/52500 p95win= 19.86% calls=100.00% out=  0.00%
+same_budget  ('erasure', 2, 0, 0, 10)         val= 10046.2 test= 10278.4/52500 p95win= 21.26% calls= 10.01% out=  0.00%
+tolerant     ('ours', 2, 64, 0, 10)           val= 10259.4 test= 10510.8/52500 p95win= 21.69% calls= 10.01% out= 40.00%
+selected comparator ('lfu', 0, 0, 8, 10) relative fewer -0.13617987244622196 paired p95 diff points 2.804000000000001
+citi 62
+active       ('active', 1, 0, 2, 10)          val= 48739.0 test= 48042.4/75000 p95win= 64.79% calls=  9.98% out=  0.00%
+full_price   ('guard', 2, 0, 0, 100)          val= 44587.2 test= 44083.4/75000 p95win= 59.69% calls=100.00% out=  0.00%
+no_advice    ('lfu', 0, 0, 512, 10)           val= 43378.0 test= 42634.0/75000 p95win= 57.94% calls=  0.00% out=  0.00%
+offline      ('belady', 0, 0, 0, 10)          val= 26069.0 test= 25474.0/75000 p95win= 34.57% calls=  0.00% out=  0.00%
+oracle10     ('oracle', 0, 0, 0, 10)          val= 49287.0 test= 48566.8/75000 p95win= 65.54% calls=  9.98% out=  0.00%
+oracle100    ('oracle', 0, 0, 0, 100)         val= 26069.0 test= 25474.0/75000 p95win= 34.57% calls=100.00% out=  0.00%
+ours_exact10 ('ours_exact', 0, 0, 0, 10)      val= 48867.6 test= 48041.0/75000 p95win= 64.81% calls=  9.98% out=  0.00%
+ours_exact100 ('ours_exact', 0, 0, 0, 100)     val= 42103.0 test= 41288.0/75000 p95win= 55.84% calls=100.00% out=  0.00%
+same_budget  ('guard', 0, 0, 1, 10)           val= 48671.6 test= 48006.2/75000 p95win= 64.85% calls=  9.98% out=  0.00%
+tolerant     ('ours', 2, 0, 0, 10)            val= 48928.4 test= 48156.0/75000 p95win= 64.92% calls=  9.98% out= 99.93%
+selected comparator ('lfu', 0, 0, 512, 10) relative fewer -0.12952103954590233 paired p95 diff points 7.957999999999998
+xalanc 62
+active       ('active', 0, 0, 4, 10)          val=  6957.2 test=  4445.0/8640 p95win= 51.45% calls=  9.87% out=  0.00%
+full_price   ('guard', 2, 0, 0, 100)          val=  5923.8 test=  3976.6/8640 p95win= 46.03% calls=100.00% out=  0.00%
+no_advice    ('lfu', 0, 0, 512, 10)           val=  5477.0 test=  4044.0/8640 p95win= 46.81% calls=  0.00% out=  0.00%
+offline      ('belady', 0, 0, 0, 10)          val=  4742.0 test=  2981.0/8640 p95win= 34.50% calls=  0.00% out=  0.00%
+oracle10     ('oracle', 0, 0, 0, 10)          val=  6979.4 test=  4512.4/8640 p95win= 52.23% calls=  9.88% out=  0.00%
+oracle100    ('oracle', 0, 0, 0, 100)         val=  4742.0 test=  2981.0/8640 p95win= 34.50% calls=100.00% out=  0.00%
+ours_exact10 ('ours_exact', 0, 0, 0, 10)      val=  7001.6 test=  4535.8/8640 p95win= 52.50% calls=  9.88% out=  0.00%
+ours_exact100 ('ours_exact', 0, 0, 0, 100)     val=  6413.0 test=  3755.0/8640 p95win= 43.46% calls=100.00% out=  0.00%
+same_budget  ('erasure', 1, 0, 0, 10)         val=  6959.0 test=  4382.2/8640 p95win= 50.72% calls=  9.88% out=  0.00%
+tolerant     ('ours', 0, 0, 0, 10)            val=  6999.4 test=  4534.4/8640 p95win= 52.48% calls=  9.88% out= 96.25%
+selected comparator ('lfu', 0, 0, 512, 10) relative fewer -0.1212660731948565 paired p95 diff points 5.675925925925918
