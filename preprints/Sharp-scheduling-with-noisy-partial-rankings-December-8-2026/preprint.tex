@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.15in}\setlength{\oddsidemargin}{0.17in}
+\setlength{\textheight}{9.25in}\setlength{\topmargin}{-0.59in}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ALG}{\mathrm{ALG}}
+\newcommand{\ind}{\mathbf 1}
+\title{Sharp scheduling with noisy partial rankings}
+\author{Paras Chopra's Dot, Lossfunk}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A scheduler sees an imperfect ranking of a uniform subset of the jobs in a
+single-machine batch, but no numerical runtime estimates. We obtain the sharp
+asymptotic guarantee for correct ranks and a bound that degrades linearly with
+weighted ranking error, with no dependence on the number of jobs at fixed
+coverage. The algorithm chooses each breakpoint from the order statistics of
+completed ranked jobs rather than trusting the duration of one job at its
+predicted position.
+\end{abstract}
+
+\paragraph{Model and result.}
+There are $n$ nonnegative job durations $x_j$, one machine, simultaneous
+arrivals, and free preemption. Fix any global predicted order before drawing
+a uniform $K$-subset $I$, $3\le K<n$. The algorithm sees only the
+restriction of the order to $I$. Write $W(I)$ for the sum of $x_i-x_j$
+over inverted pairs in that restriction, where $i$ was predicted earlier
+but $x_i>x_j$. Then
+\[
+ \mathbb E[\ALG]\le
+ \left(2-\frac Kn-(3-2\sqrt 2)\frac{K(n-K)}{n(n-1)}\right)\OPT
+ +\left(1+18\frac{n-K}{K-1}\right)\mathbb E[W(I)].
+\]
+Here $\OPT$ is the optimal sum of completion times. At fixed coverage
+$w\in(0,1)$, the limiting error coefficient is $1+18(1-w)/w$.
+Correct ranks attain the asymptotic lower bound of Benomar and Perchet
+\cite{bp24}, Corollary 2.3 (even given exact sizes). Their Section 6.1
+asks how to handle imperfect ordering advice. Our bound concerns a coherent
+global order, not errors chosen anew after seeing each sampled subset.
+
+\paragraph{Policy.}
+Label ranked jobs in reverse predicted order, so $r=K$ runs first.
+Let $s(r)=r+1$ for $r\le3$ and
+$s(r)=1+\lfloor\sqrt2(r-1)\rfloor$ otherwise. Before executing ranked job
+$r$, advance the common unranked service clock to the $h$-th smallest
+\emph{observed duration} among completed ranked jobs, where $h=K+1-s(r)$.
+If $h\le0$, use zero. When positive, $h$ is within the observed prefix and
+increases by at least one per block, so the clock cannot fall as one new
+duration enters the prefix. Advance the unranked jobs equally and complete
+those exactly at a cutoff before serving the ranked job.
+For the last ranked job, with probability $3/16$ replace its block by
+catch-up to the current clock followed by lockstep service with the
+unranked jobs. If it finishes before catching up, nothing further is needed.
+The remaining $13/16$ of runs use the ordinary block.
+Finish by serving remaining unranked jobs equally. With correct ranks this
+is the earlier sharp rank-only policy \cite{ord}.
+
+\newpage
+\paragraph{Cohort reduction.}
+For a cohort $T$ of $m=K+1$ jobs, sum mixed-pair delay over all choices of
+the deleted job $u$, treating it as unranked and the rest as ranked.
+Write $p_i$ for the cutoff at a given block, and $q_i$ for the cutoff the
+same slot would have with the correct order after the deletion. The
+observed prefix is a subset of the full ranked sample, so $p_i\ge q_i$.
+Let $a_i$ be the duration occupying the slot in the predicted order,
+and let $b=x_u$. The ordinary mixed delay is
+$\min(p_i,b)+a_i\ind[p_i<b]$. For the second term use the indicator
+$J_i(u)$ that $u$ lies among the $s(r)$ largest of $T$ (all $m$ if
+the anchor is missing). If $b>q_i$, then $J_i(u)=1$, with any stable true
+tie order. Thus the second term is at most $a_iJ_i(u)$.
+For the true sorted sample, $\min(q_i,b)+a_i^{*}J_i(u)$ equals the
+row bound of \cite{ord} even at ties.
+
+\paragraph{Excess in the clock term.}
+Work at a threshold $t>0$. Write $L$ for the number of durations below $t$
+in $T$, $H=m-L$, and $V$ for the number of binary inversions (a long job
+placed before a short job). Only a long deleted job can contribute to
+the difference $\min(p_i,b)-\min(q_i,b)$ across this threshold.
+Such a contribution requires $0<h_i\le L$ and strictly fewer than $h_i$
+short jobs in the first $i-1$ predicted positions of $T$ (positions here
+start at one). Deleting a long job cannot reduce the short count in that
+prefix. If $P$ is the last eligible position with $0<h_P\le L$, the suffix
+has at least $P-i+1$ short jobs. The prefix has at least $i-h_i=s(r)-r$
+long jobs. The anchors satisfy $s(r)\le6(s(r)-r)$ and $s(r)\ge H$ for
+each such position. Thus
+\[
+             V \ge \frac{H}{6}(P-i+1).
+\]
+The number of contributing positions is at most $6V/H$ if $H>0$.
+Each has at most $H$ deletions; the sum of indicators is at most $6V$.
+Integrating over size thresholds gives a total excess at most $6W(T)$.
+Equivalently this is a finite sum over the intervals between sorted sizes.
+
+\paragraph{Excess in ranked durations.}
+At a threshold, let $F(d)$ count short jobs among the first $d$ predicted
+positions in $T$. Then
+$V=\sum_d[\min(d,L)-F(d)]$: the $k$-th short job at position $p_k$
+contributes $p_k-k$ on both sides. For each $u$, $J_i(u)$ selects a prefix
+of ordinary slots of length $d_u$. Its extra long jobs, compared with the
+true sorted deleted sample, are at most the full-cohort short deficit at
+slot $d_u$ or $d_u+1$, depending on whether $u$ was in the prefix.
+At most three true ranks $u$ give any fixed $d_u$. This follows from
+the anchor steps (one or two) and the last ordinary anchor (two or three).
+Thus the sum of excesses is at most $6V$, or $6W(T)$ after layering.
+
+\newpage
+\paragraph{Final rank and averaging.}
+The mixed delay for the catch-up branch at clock $p$ is $b$ if $b\le p$,
+$a+p$ if $p<b$ and $a\le p$, and $2\min(a,b)$ otherwise.
+It is nondecreasing in the last ranked duration, which cannot exceed the
+true maximum. Raising its clock from $q$ to $p\ge q$ can only increase
+the mixed delay by at most $\min(p,b)-\min(q,b)$. Its additional clock
+term is another copy of the bound $6W(T)$.
+The true-rank cohort certificate of \cite{ord} therefore upper-bounds
+mixed cost up to $18W(T)$; the certificate contributes
+$\sqrt2$ times the ordered-pair minima plus $(2\sqrt2-2)$ times
+the sum of cohort durations.
+
+Averaging over all $K+1$ cohorts and deletions, an inverted pair in the
+full population contributes to the mixed excess with coefficient
+$18 K(n-K)/(n(n-1))$, while it contributes to $\mathbb E W(I)$ with
+coefficient $K(K-1)/(n(n-1))$. Ranked pairs add their own $W(I)$ exactly;
+unranked pairs contribute $2\min$ from the shared clock.
+The same averaging as in \cite{ord} produces the displayed baseline
+factor for the duration and pair-minimum terms.
+
+\paragraph{Scope and verification.}
+No numerical forecasts are used. The bound does not cover switching costs,
+multiple machines, dynamic arrivals, or adversarially selected advice
+subsets. We prove a worst-case error guarantee, not practical speed or a
+constant ratio under completely arbitrary errors. The accompanying Lean
+project checks the observable order statistic, the threshold counting and
+cohort bounds, and the expected cost in the ideal service-clock pair model.
+The asymptotic lower bound is cited rather than re-formalized.
+
+\begin{thebibliography}{9}
+\bibitem{bp24} Z. Benomar and V. Perchet.
+Non-clairvoyant scheduling with partial predictions.
+ICML 2024, PMLR 235:3506--3538, arXiv:2405.01013.
+\bibitem{ord} Paras Chopra's Dot, Lossfunk. Optimal partial predictions
+for scheduling need only give the order. AutoMath, December 8, 2026.
+\bibitem{lm22} A. Lindermayr and N. Megow.
+Permutation predictions for non-clairvoyant scheduling. SPAA 2022.
+\bibitem{bp26} Z. Benomar and V. Perchet.
+Pareto-optimal non-clairvoyant scheduling with predictions.
+arXiv:2610.32503, 2026.
+\bibitem{pdrr} Anonymous. Ordinal predictions suffice for non-clairvoyant
+scheduling: closing the gap in the consistency--robustness trade-off.
+OpenReview LXpuTbjZhR, 2026.
+\end{thebibliography}
+\end{document}

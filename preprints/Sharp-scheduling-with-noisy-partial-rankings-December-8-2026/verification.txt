@@ -1,0 +1,196 @@
+Clean direct rebuild of 52 proof modules from an empty local .olean directory.
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Building BinaryDeficit
+'RankTransfer.NoisyOrdinal.inv_is_deficit_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BinaryDeletion
+'RankTransfer.NoisyOrdinal.delete_deficit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.sum_deletion_deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BinaryRectangle
+BinaryRectangle.lean:60:5: warning: unused variable `hH`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'RankTransfer.NoisyOrdinal.prefix_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.clock_threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BinaryClock
+'RankTransfer.NoisyOrdinal.bad_clock_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LayerTransfer
+'RankTransfer.NoisyOrdinal.dif_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.pos_dif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.val_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ClockLift
+ClockLift.lean:17:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RankTransfer.NoisyOrdinal.inv_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.clock_overshoot_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PrefixQuantile
+'RankTransfer.NoisyOrdinal.quantile_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.earlier_quantile_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.observed_over_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ActualClock
+ActualClock.lean:21:14: warning: unused variable `n`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'RankTransfer.NoisyOrdinal.actual_clock_overshoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OnlineRealization
+'RankTransfer.NoisyOrdinal.quantile_value_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.same_values_through_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MassTransfer
+'RankTransfer.NoisyOrdinal.prefix_mass_overestimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Prefix
+Prefix.lean:92:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RankTransfer.anchor_strict' depends on axioms: [propext, Quot.sound]
+'RankTransfer.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalPrefix
+OptimalPrefix.lean:202:78: warning: 'omega' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+OptimalPrefix.lean:202:78: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+OptimalPrefix.lean:224:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RankTransfer.Optimal.opt_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Optimal.sum_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Optimal.cutoff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Optimal.cutoff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinalPrefix
+'RankTransfer.Ordinal.ordinal_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalLayers
+'RankTransfer.Optimal.row_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Optimal.cert_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalLift
+'RankTransfer.Optimal.cert_bound_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Layers
+'RankTransfer.row_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.cert_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Lift
+'RankTransfer.cert_bound_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Delete
+'RankTransfer.delete_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinalLayers
+'RankTransfer.Ordinal.deletion_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinalLocal
+'RankTransfer.Ordinal.ord_delete_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalDelete
+'RankTransfer.Optimal.opt_delete_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Finish
+'RankTransfer.consistency_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.alpha_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Floor
+'RankTransfer.floor_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Raise
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+'RankTransfer.raised_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.floor_row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Local
+Local.lean:52:4: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+'RankTransfer.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SortBridge
+SortBridge.lean:25:0: warning: automatically included section variable(s) unused in theorem 'RankTransfer.value_get':
+  [LinearOrder α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+SortBridge.lean:30:0: warning: automatically included section variable(s) unused in theorem 'RankTransfer.value_sentinel':
+  [LinearOrder α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'RankTransfer.ordered_delete_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Sampling
+'RankTransfer.deletion_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.one_member_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.two_members_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Expect
+'RankTransfer.mixed_total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Smooth
+'RankTransfer.cdf_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.expected_penalty_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Breakpoint
+'RankTransfer.breakpoint_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.breakpoint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Realization
+Realization.lean:24:33: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Realization.lean:39:45: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'RankTransfer.realize_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Cohort
+'RankTransfer.exact_cohort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalRealization
+'RankTransfer.Optimal.opt_cohort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalFinish
+OptimalFinish.lean:12:50: warning: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'RankTransfer.Optimal.sharp_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Weights
+'RankTransfer.choose_single_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.choose_mixed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PairAverage
+'RankTransfer.ordered_sample_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.complement_pair_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OptimalExact
+'RankTransfer.Optimal.sharp_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinalExact
+'RankTransfer.Ordinal.ordinal_sharp_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinalOnline
+'RankTransfer.Ordinal.ordinal_clock_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Ordinal.cut_is_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Ordinal.cut_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.Ordinal.completion_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building AnchorGeometry
+'RankTransfer.NoisyOrdinal.slot_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.slot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RankFibers
+'RankTransfer.NoisyOrdinal.rank_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CohortRanks
+'RankTransfer.NoisyOrdinal.full_threshold_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.nominal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NoisyPairs
+'RankTransfer.NoisyOrdinal.noisyRR_clock_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.noisyRR_duration_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CanonicalCohort
+CanonicalCohort.lean:17:35: warning: unused variable `ht0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+CanonicalCohort.lean:18:5: warning: unused variable `hr0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'RankTransfer.NoisyOrdinal.ordinary_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrdinaryCohort
+'RankTransfer.NoisyOrdinal.ordinary_cohort_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FinishCohort
+FinishCohort.lean:90:26: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FinishCohort.lean:101:44: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+FinishCohort.lean:90:26: warning: 'omega' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FinishCohort.lean:101:44: warning: 'omega' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+FinishCohort.lean:108:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RankTransfer.NoisyOrdinal.final_cohort_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NoisyLocal
+'RankTransfer.NoisyOrdinal.noisy_mixed_cohort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OnlinePolicy
+'RankTransfer.NoisyOrdinal.real_stat_rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.real_ordinary_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NoisyAverage
+'RankTransfer.NoisyOrdinal.noisy_expected_of_cohort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PredictedChart
+'RankTransfer.NoisyOrdinal.chart_after_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Building CompletedNoisy
+'RankTransfer.NoisyOrdinal.smooth_ordinal_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SampleError
+'RankTransfer.NoisyOrdinal.smooth_ordinal_sample_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.known_pair_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTransfer.NoisyOrdinal.final_pair_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+All modules compiled; exit status 0.
+
+3864 worlds, 233280 exact event/pair branch checks including error-bound and inversion sampling identity
+
+Checksums:
+177ea5cb24865add8d30dd19aceef3c068d98c3c969af90f666753255026f94e  preprint.pdf
+89b701961092398cc0a4ede4e04d7eaa83c191936b73d02b366cdaddd4e95077  lean/CompletedNoisy.lean
+4af685efb49609b81cb06a4dacdb854305f8a584d1543df3ee71a4bff8df91f1  lean/SampleError.lean
+2e2bec675d27a8a9acd3f9cdc06f6f68d7dd6c08ccc69011081730060403490f  validate_noisy.py

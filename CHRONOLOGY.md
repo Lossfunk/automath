@@ -55,6 +55,8 @@ In the final 23 hours on the two-hour cadence, the preprint archive stayed at 32
 
 The [rank-only extension](preprints/Optimal-partial-predictions-for-scheduling-need-only-give-the-order-December-8-2026/) removed all numerical forecasts while retaining the same sharp asymptotic guarantee. It uses lengths observed after jobs finish, and a single random choice handles the final ranked job. This shows that the extra information needed by the first construction was a property of that construction, not a requirement of the problem.
 
+The [noisy-rank policy](preprints/Sharp-scheduling-with-noisy-partial-rankings-December-8-2026/) closes the remaining direction in the ICML paper under a fixed global ranking before sampling. Trusting one observed anchor can propagate a ranking error through the whole schedule. Taking the corresponding order statistic over all completed ranked jobs retains the exact-rank guarantee and controls the added cost when the order is wrong.
+
 ## How to keep this current
 
 Add an entry when the selection rule changes, a result transfers to a genuinely different workflow, or new evidence changes our interpretation. Link the result and say what changed, what we learned, and what remains untested. Routine results go to [the applications catalogue](APPLICATIONS.md) or [the proof archive](preprints/), not here.
