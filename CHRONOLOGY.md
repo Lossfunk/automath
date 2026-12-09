@@ -35,7 +35,7 @@ The current arc starts from an actual workflow and a plausible large gain before
 - **Make a more useful audit affordable.** [Cancellation profiles](preprints/All-single-trip-cancellations-in-one-sparse-timetable-scan-December-4-2026/) go beyond one normal route; [the jobs-access companion](preprints/All-single-trip-cancellations-in-one-sparse-timetable-scan-December-4-2026/job-access/) also changes which scenario looks most consequential. It shows the sensitivity to choosing departure samples too, rather than treating one modeled number as a fact on the ground.
 - **Save information, not only compute.** The [PromptEval archive audit](preprints/How-Often-Is-One-Model-Better-November-28-2026/README.md#exact-model-gain-audit-with-fewer-prediction-reads) reached the same decisions with fewer reads. No live calls were measured.
 
-This is where we are now. Keep the domain search wide. Choose problems where the improved guarantee, cost, or diagnostic would matter at realistic scale. Prove first, reproduce second, and publish the caveats with the result.
+Keep the domain search wide. Choose problems where the improved guarantee, cost, or diagnostic would matter at realistic scale. Prove first, reproduce second, and publish the caveats with the result.
 
 [Average-precision replay](preprints/Exact-leave-one-out-average-precision-from-two-suffix-scans-December-4-2026/) made a further distinction concrete: a provably equivalent formula can still change a downstream comparison when nearly equal floating-point values straddle a tie. Keep the reliability check separate from the speed measurement; test both against the stock workflow.
 
@@ -61,7 +61,7 @@ The [noisy-rank policy](preprints/Sharp-scheduling-with-noisy-partial-rankings-D
 
 In [paging with randomly missing forecasts](preprints/Sharp-bounds-for-paging-with-randomly-missing-forecasts-December-8-2026/), we asked how useful exact hints can be when the policy cannot choose when to ask for them. A passive random feed and an active query interface are different. The proof gives a policy and an example that matches its worst-case rate up to constants. That makes forecast availability a quantity with a sharp guarantee rather than a mere tuning setting.
 
-The [next paging theorem](preprints/Paging-with-missing-and-inaccurate-forecasts-December-8-2026/) removes the need to treat every present forecast as exact. It checks a forecast when the evicted page returns, charges only large errors, and stops relying on a chain of bad forecasts. Both guarantees are Lean-verified; whether cheap causal forecasters help on held-out workloads remains open.
+The [next paging theorem](preprints/Paging-with-missing-and-inaccurate-forecasts-December-8-2026/) removes the need to treat every present forecast as exact. It checks a forecast when the evicted page returns, charges only large errors, and stops relying on a chain of bad forecasts. Both guarantees are Lean-verified. In the [held-out replay](experiments/sparse-forecast-caching-heldout-2026-12-08/), the proposed policy had 12–14% more cache misses than a tuned policy that used no forecasts, across three workloads. Even giving it perfect hints on 10% of accesses did not reverse the result. The guarantee stands; the replay does not support switching policies.
 
 ## December 8: find the symmetry that changes the query count
 
@@ -72,6 +72,14 @@ The [next step](preprints/Exact-recovery-of-hidden-diagonal-plus-low-rank-matric
 The [limited-precision follow-up](preprints/Precision-costs-for-rank-one-product-query-trace-estimation-December-8-2026/) shows exactly why the query savings are not a precision guarantee. For a rank-one class, one exact probe can become super-exponentially many at fixed error, even with adaptive queries. The matching construction makes the precision–probe tradeoff explicit without assuming that real workloads have such errors.
 
 A [positive counterpart](preprints/Two-product-probes-under-response-relative-error-December-8-2026/) separates two ways to specify error. When the allowed error scales with the exact reply, the first answer can reveal its direction even when its magnitude is tiny. A second targeted call estimates the scale. Lean checks the dimension-independent guarantee, and an exact replay validates sampling a compressed reply without building its dense vector.
+
+The [whole-reply precision limit](preprints/When-five-matrix-probes-are-not-enough-December-8-2026/) then tested the five-probe result itself. Even when the matrix is well-conditioned, a small error measured across the entire reply can hide one strong connection. In the proof's roughly 17-million-coordinate example, at least 683 probes can be needed just to detect such a connection. This is a worst-case error model, not a measurement of rounding in a real solver.
+
+## December 9: ask when one test panel can serve several decisions
+
+The [fixed-panel theorem](preprints/One-fixed-test-panel-without-overlap-December-9-2026/) asks whether several known traffic mixes can share a set of tests chosen in advance, even when some items are exclusive to one mix. The Lean proof compares a fixed plan with a plan that chooses each test after seeing earlier replies. The fixed plan can approximate all the scores, but the theorem allows a looser error tolerance and a larger test budget.
+
+**What changed:** we began treating the tests themselves as the scarce resource. A shared panel might make evaluation easier to run in parallel. Whether it saves tests at the same accuracy on a real workload remains untested.
 
 ## How to keep this current
 
