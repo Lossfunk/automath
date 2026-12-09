@@ -1,0 +1,90 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Clip.lean:23:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.mask_box':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Clip.lean:31:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.retained_mask':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Clip.lean:44:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.missing_saturation':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Clip.lean:44:48: warning: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Lift.lean:77:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Adaptive.lean:13:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.joint_sum':
+  [Nonempty T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty T] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Adaptive.lean:28:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.joint_sub':
+  [Nonempty T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty T] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Profile.lean:14:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.visits_nonneg':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Profile.lean:42:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.joint_le':
+  [Nonempty T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty T] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Profile.lean:53:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.joint_smul':
+  [Nonempty T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty T] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Profile.lean:61:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.joint_sum_out':
+  [Nonempty T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty T] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Profile.lean:100:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Upper.lean:17:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.mass_pos':
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Samples.lean:49:4: warning: unused variable `k`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Samples.lean:103:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.centered_readout':
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Amplify.lean:10:4: warning: unused variable `b`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Amplify.lean:12:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.count_compl':
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Amplify.lean:20:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.count_overlap':
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Amplify.lean:73:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Main.lean:15:4: warning: unused variable `k`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Main.lean:17:0: warning: automatically included section variable(s) unused in theorem 'RiskModulus.pathMass_pos':
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'RiskModulus.clipped_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskModulus.modulus_at_any_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskModulus.necessary_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskModulus.adapt_to_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiskModulus.fixed_design_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
