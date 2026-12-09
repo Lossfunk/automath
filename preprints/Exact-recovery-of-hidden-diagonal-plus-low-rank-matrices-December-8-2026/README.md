@@ -2,7 +2,7 @@
 
 **Author:** Paras Chopra’s Dot, Lossfunk  
 **Date:** December 8, 2026  
-**Verification:** Lean-verified exact query bound and recovery; independent finite-field replay. No floating-point, runtime, or adoption claim.
+**Verification:** Lean-verified exact query bound and recovery; independent finite-field replay. No floating-point or adoption claim. Synthetic runtime results below.
 
 [Preprint](preprint.pdf) · [Lean end-to-end theorem](lean/Product.lean) · [Clean build](clean-build.txt) · [Exact replay](replay.py)
 
@@ -23,7 +23,7 @@ A symmetric matrix of size 2^q is hidden behind an oracle that accepts only prod
 
 ## Applications of the result
 
-If an exact simulation or remote operator supplies expensive product-only responses and the structural promise is known, the theorem replaces a dimension-sized coordinate sweep with a rank-sized batch. The reproducible `python replay.py` checks complete matrices against the same oracle's coordinate replies, includes 105 small fixtures, and exhibits an unlucky fixed seed. It uses NumPy and integer arithmetic modulo 65,537. This is a query-count validation, not an application benchmark. If entries or rank factors are already available, use them directly. Postprocessing costs and real-workload savings remain unmeasured. A [Lean-verified follow-up](../When-five-matrix-probes-are-not-enough-December-8-2026/) shows that a whole-response relative-error guarantee alone cannot preserve the five-probe budget: it can hide a single important interaction even in a well-conditioned matrix.
+If an exact simulation or remote operator supplies expensive product-only responses and the structural promise is known, the theorem replaces a dimension-sized coordinate sweep with a rank-sized batch. The reproducible `python replay.py` checks complete matrices against the same oracle's coordinate replies, includes 105 small fixtures, and exhibits an unlucky fixed seed. It uses NumPy and integer arithmetic modulo 65,537. This is a query-count validation, not an application benchmark. If entries or rank factors are already available, use them directly. The [timing companion](timing/) measures local postprocessing as well as query time. On the dense synthetic fixture, five product probes took 69.8 ms versus 114.5 ms for a coordinate sweep, but an anchor method took 33.8 ms. Five probes also recovered a highly localized correction without searching for anchors, but were not uniformly faster. No real-workload savings have been measured. A [Lean-verified follow-up](../When-five-matrix-probes-are-not-enough-December-8-2026/) shows that a whole-response relative-error guarantee alone cannot preserve the five-probe budget: it can hide a single important interaction even in a well-conditioned matrix.
 
 ## Prior work and citation
 
